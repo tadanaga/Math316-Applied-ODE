@@ -67,7 +67,7 @@ x'=f(t,x), \qquad x(t_0)=x_0.
 \]
 In words, the problem asks:
 \begin{quote}
-    "Find a continuous function $x(t)$ on the $tx$-plane that passes through $(t_0,x_0)$ and satisfies the DE $x'=f(t,x)$."
+    "Find a differentiable function $x(t)$ on the $tx$-plane that passes through $(t_0,x_0)$ and satisfies the DE $x'=f(t,x)$."
 \end{quote}
 There are three basic questions we can ask:
 \begin{enumerate}
@@ -87,7 +87,7 @@ define some of the mathematical jargon behind these phrases.
 
 The \textbf{smoothness} or \textbf{regularity} of a function describes,
 roughly speaking, how many times we can differentiate the function while
-maintaining continuity. \textbf{Smooth} is usually a word to describe a function that is continuously differentiable, although mathematicians disagree on the precise definition. We prefer to work with functions that are smooth.
+maintaining continuity. \textbf{Smooth} usually means infinitely differentiable. For the existence and uniqueness theorem below, continuity of $f$ and its partial derivative $f_x$ will suffice. We prefer to work with functions that are smooth.
 
 A function \textbf{blows up} if it becomes unbounded in finite time. For
 example, $x(t)=e^t$ is unbounded as $t\to\infty$, but we do not say that it
@@ -144,26 +144,26 @@ This is the only function in the family that passes through the point $(0,4)$. T
 \begin{scope}
     % Axes
     \draw[->,thick] (-1.2,0) -- (4.5,0) node[right] {$t$};
-    \draw[->,thick] (0,-3) -- (0,3) node[above] {$x$};
+    \draw[->,thick] (0,-3) -- (0,4.8) node[above] {$x$};
 
     % Curves x(t) = C e^{-t}
-    \draw[thick,domain=-0.3:4,samples=100] plot (\x,{ 2*exp(-\x)});
-    \draw[thick,domain=-0.3:4,samples=100] plot (\x,{ 1*exp(-\x)});
-    \draw[thick,domain=-0.3:4,samples=100] plot (\x,{-1*exp(-\x)});
-    \draw[thick,domain=-0.3:4,samples=100] plot (\x,{-2*exp(-\x)});
+    \draw[thick,domain=0:4,samples=100] plot (\x,{ 2*exp(-2*\x)});
+    \draw[thick,domain=0:4,samples=100] plot (\x,{ 1*exp(-2*\x)});
+    \draw[thick,domain=0:4,samples=100] plot (\x,{-1*exp(-2*\x)});
+    \draw[thick,domain=0:4,samples=100] plot (\x,{-2*exp(-2*\x)});
 \end{scope}
 
 \begin{scope}[xshift=7cm]
     % Axes
     \draw[->,thick] (-0.2,0) -- (4.5,0) node[right] {$t$};
-    \draw[->,thick] (0,-0.5) -- (0,3) node[above] {$x$};
+    \draw[->,thick] (0,-0.5) -- (0,4.8) node[above] {$x$};
 
     % Particular solution
-    \draw[thick,domain=-0.3:4,samples=100] plot (\x,{ 2*exp(-\x)});
+    \draw[thick,domain=0:4,samples=100] plot (\x,{ 4*exp(-2*\x)});
 
     % Initial condition point
-    \fill (0,2) circle (2pt);
-    \node[left] at (0,2) {$x_0=4$};
+    \fill (0,4) circle (2pt);
+    \node[left] at (0,4) {$x_0=4$};
 
     % Label
     \node[right] at (1.2,1.2) {$x(t)=4e^{-2t}$};
@@ -201,34 +201,34 @@ The main problem is the location of the initial condition. Since
 \[
 f(t,x)=x\sqrt{t-3}
 \]
-is only defined for $t\geq 3$, an initial condition $(t_0,x_0)$ must lie in the region
+is only defined for $t\geq 3$, an initial condition for a solution on an open interval around $t_0$ must lie in the region
 \[
 R=\{(t,x):t> 3\}
 \]
 shaded in the figure below. In other words, the possible initial conditions
 are restricted by the domain of $f(t,x)$. Our initial condition $(1,2)$ lies outside this region, so the IVP fails existence.
 \begin{figure}[H]
-    \centering
-\begin{tikzpicture}[scale=0.8]
-\begin{scope}
-    \fill[gray!20] (1,-3) rectangle (4.5,3);
-    % Axes
-    \draw[->,thick] (-1,0) -- (4.6,0) node[right] {$t$};
-    \draw[->,thick] (0,-3) -- (0,3) node[above] {$x$};
-    % Curves x(t) = C e^{-t}
-    \draw[thick,domain=1:3.7,samples=100] plot (\x,{0.6*exp(sqrt(\x-1))});
-    \draw[thick,domain=1:4,samples=100] plot (\x,{0.2*exp(sqrt(\x-1))});
-    \draw[thick,domain=1:4,samples=100] plot (\x,{-0.2*exp(sqrt(\x-1))});
-    \draw[thick,domain=1:3.7,samples=100] plot (\x,{-0.6*exp(sqrt(\x-1))});
-    % \draw[thick,domain=1:4,samples=100] plot (\x,{ 2*exp(\sqrt{\x-1})});
-    % \draw[thick,domain=1:4,samples=100] plot (\x,{ 2*exp(\sqrt{\x-1})});
-    % \draw[thick,domain=1:4,samples=100] plot (\x,{ 2*exp(\sqrt{\x-1})});
-    \draw[dashed] (1,-3) -- (1,3) node {$t=3$};
-    \fill (0.3,0.6) circle (2pt);
-    \node[above left] at (0.3,0.6) {$(1,2)$};
-    \node (Rlabel) at (3.9,2.5) {$R$};
-\end{scope}
-\end{tikzpicture}\caption{This is family of solutions to $x'=x\sqrt{t-3}$. If the IC is not in $R$ then the IVP fails existence.}
+\centering
+\begin{tikzpicture}[x=1cm,y=0.7cm]
+    \fill[gray!20] (3,-3) rectangle (5.5,3);
+    \draw[->,thick] (-0.3,0)--(5.8,0) node[right] {$t$};
+    \draw[->,thick] (0,-3.2)--(0,3.4) node[above] {$x$};
+    \begin{scope}
+        \clip (3,-3) rectangle (5.5,3);
+        \foreach \coef in {-0.6,-0.2,0.2,0.6}{
+            \draw[thick,domain=3:5.5,samples=100,variable=\tt]
+                plot ({\tt},{\coef*exp((2/3)*pow(\tt-3,1.5))});
+        }
+    \end{scope}
+    \draw[dashed] (3,-3)--(3,3);
+    \node[below left] at (3,0) {$3$};
+    \fill (1,2) circle (2pt);
+    \node[above] at (1,2) {$(1,2)$};
+    \node at (4.8,2.6) {$R:\ t>3$};
+\end{tikzpicture}
+\caption{The equation is not real-valued at the initial time $t=1$.
+The shaded region permits initial points with open time intervals
+around them. At $t=3$, only a one-sided solution can be considered.}
 \end{figure}
 
 % -------------------------
@@ -343,7 +343,7 @@ a unique solution on some interval containing $t_0$.
     % key t-locations
     \def\tA{1.1}
     \def\tAl{2.6}
-    \def\t0{4.2}
+    \def\tZero{4.2}
     \def\tBe{5.6}
     \def\tB{6.8}
     % y-axis labels c, x0, d
@@ -354,7 +354,7 @@ a unique solution on some interval containing $t_0$.
     % x-axis labels a, alpha, t0, beta, b
     \node[below] at (\tA,0) {$a$};
     % \node[below] at (\tAl,0) {$\alpha$};
-    \node[below] at (\t0,0) {$t_0$};
+    \node[below] at (\tZero,0) {$t_0$};
     % \node[below] at (\tBe,0) {$\beta$};
     \node[below] at (\tB,0) {$b$};
 
@@ -362,15 +362,15 @@ a unique solution on some interval containing $t_0$.
     \draw[dashed,thick] (\tA,\yC) rectangle (\tB,\yD);
 
     % dashed lines to (t0,x0)
-    \draw[dashed] (0,\yX) -- (\t0,\yX);
-    \draw[dashed] (\t0,0) -- (\t0,\yX);
+    \draw[dashed] (0,\yX) -- (\tZero,\yX);
+    \draw[dashed] (\tZero,0) -- (\tZero,\yX);
 
     % point (t0,x0)
-    \fill (\t0,\yX) circle (1.6pt);
-    \node[right] at (\t0+0.15,\yX+0.15) {$(t_0,x_0)$};
+    \fill (\tZero,\yX) circle (1.6pt);
+    \node[right] at (\tZero+0.15,\yX+0.15) {$(t_0,x_0)$};
     \draw[thick]
         plot[smooth,tension=0.8]
-        coordinates {(\tAl+0.65,\yC+1.0) (\t0,\yX)  (\tBe-0.55,\yD-0.55)};
+        coordinates {(\tAl+0.65,\yC+1.0) (\tZero,\yX)  (\tBe-0.55,\yD-0.55)};
 \end{tikzpicture}
     \caption{Draw the open rectangle $R=(a,b)\times(c,d)$ with a dashed boundary.}
 \end{figure}
@@ -387,7 +387,7 @@ To apply the theorem:
 
 \begin{example}[1]{
 
- Explain why the IVP $x'=2\sqrt{x}$ with $x(0)=0$ fails uniqueness.
+ Explain why the theorem does not guarantee uniqueness for $x'=2\sqrt{x}$ with $x(0)=0$, and show directly that uniqueness fails.
 
 }
  
@@ -395,7 +395,7 @@ To apply the theorem:
     $$
     R = (-\infty,\infty)\times (0,\infty).
     $$
-    In order for this IVP to have existence and uniqueness, we need the initial point $(t_0,x_0)$ to be \emph{strictly inside} the box, but $(0,0)$ right on the boundary of $R$. The theorem cannot guarantee  
+    To apply this theorem, we need an open rectangle around the initial point where both $f$ and $f_x$ are continuous. No such rectangle contains $(0,0)$, so the theorem gives no conclusion. Failure of a hypothesis does not prove nonuniqueness. Here, nonuniqueness follows directly from two different solutions: $x(t)=0$ and the function equal to $0$ for $t\le0$ and $t^2$ for $t\ge0$. Both satisfy the DE and $x(0)=0$.
 
 \begin{figure}[H]
 \centering
@@ -562,17 +562,17 @@ For a linear IVP
 \[
 x'+p(t)x=q(t),\qquad x(t_0)=x_0,
 \]
-we can determine the interval of existence without actually solving the DE.
+we can determine an interval on which existence and uniqueness are guaranteed without actually solving the DE.
 
 \begin{enumerate}
     \item Find where both $p(t)$ and $q(t)$ are continuous.
 
     \item Express the region of continuity as unions of \textit{open subintervals}.
 
-    \item The interval of existence is the subinterval that contains the initial time $t_0$.
+    \item Choose the subinterval containing $t_0$; this is the interval guaranteed by the theorem.
 \end{enumerate}
 The theorem guarantees that the IVP has a unique solution throughout this
-entire interval. The initial value $x_0$ does not affect the interval. What matters is the
+entire interval. The initial value $x_0$ does not affect this guaranteed interval. What matters is the
 initial time $t_0$ and where the coefficient functions $p(t)$ and $q(t)$
 are continuous.
 \begin{example}[3]{
@@ -581,11 +581,11 @@ State the interval of existence of the following IVP
 x' + \frac{1}{t-2}x = \sin t,\qquad x(0)=1.
 \]
 }
-Notice that this is a liner DE with
+Notice that this is a linear DE with
 \[
 p(t)=\frac{1}{t-2},\qquad q(t)=\sin t.
 \]
-The function $q(t)$ is continuous everywhere, but $p(t)$ is not continuous at $t=2$, so their common domain is $(-\infty,2,)\cup(2,\infty)$. 
+The function $q(t)$ is continuous everywhere, but $p(t)$ is not continuous at $t=2$, so their common domain is $(-\infty,2)\cup(2,\infty)$.
 Since $t_0=0$, the largest open interval containing $0$ that avoids $t=2$ is
 \[
 \boxed{(-\infty,2).}

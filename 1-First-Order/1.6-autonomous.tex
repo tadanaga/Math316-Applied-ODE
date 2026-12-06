@@ -41,7 +41,7 @@ The RHS has no explicit dependence on time $t$. For example,
 \[
 x' = (4-x)(2-x)^3.
 \]
-is an autonomous equation. Autonomous equations are useful for modeling population dynamics (This is the topic of Day 07). 
+is an autonomous equation. Autonomous equations are useful for modeling population dynamics (the topic of Day 07). In the phase-line analysis below, we assume $f$ is continuously differentiable on the interval being studied, so solutions through each point are unique.
 
 \subsection{Equilibrium Solutions}
 There are a couple of solutions to 
@@ -225,7 +225,7 @@ x(t)=2
 \qquad \text{and} \qquad
 x(t)=4
 \]
-are part of this family. Since solution curves cannot cross an equilibrium solution, these two equilibria divide the $tx$-plane into three distinct \textit{zones}. If a solution $x(t)$ begins in one zone, then it must remain in that zone for all time.
+are part of this family. Since solution curves cannot cross an equilibrium solution, these two equilibria divide the $tx$-plane into three distinct \textit{zones}. If a solution $x(t)$ begins in one zone, then it must remain in that zone for as long as it exists.
 
 Furthermore, within each zone, the sign of $x'$ is fixed. Therefore, solutions in each zone must be either increasing or decreasing. The figure below illustrates the three zones.
 
@@ -295,8 +295,8 @@ In zone 3, sketch increasing curves that approach $x=2$.
         plot (\x,{2.0 - 0.9*exp(-0.7*\x)});
 
     % solutions approaching x=2 from above (but below 4)
-    \draw[thick,domain=-0:7,samples=100] plot (\x,{2+2/(1+exp(\x-2)});
-    \draw[thick,domain=-0:7,samples=100] plot (\x,{2+1.5/(1+exp(\x-2)});
+    \draw[thick,domain=-0:7,samples=100] plot (\x,{2+2/(1+exp(\x-2))});
+    \draw[thick,domain=-0:7,samples=100] plot (\x,{2+1.5/(1+exp(\x-2))});
 
     % solutions above 4 increasing away (qualitative growth)
     \draw[thick,domain=0:7.0,samples=200]
@@ -495,7 +495,7 @@ $$
 I'll avoid stating the real definition of stability because I want to avoid unnecessary confusion. A more detailed explanation of stability can be found in the textbook.
 
 \subsection{Informal Definition}
-\textbf{Stability} describes how solutions behave near an equilibrium $x^*$. If nearby solutions move toward $x^*$, the equilibrium is \textbf{stable}.  If nearby solutions move away from $x^*$, the equilibrium is \textbf{unstable}.
+\textbf{Stability} describes how solutions behave near an equilibrium $x^*$. An equilibrium is \textbf{stable} if solutions starting sufficiently close remain close for all future time. It is \textbf{unstable} if arbitrarily small perturbations can lead away from it. For the isolated equilibria studied here, inward-pointing arrows indicate stability.
 
 \subsection{Phase Line and Stability}
 
@@ -505,7 +505,7 @@ We will use the phase line to classify the type of stability of the equilibria. 
     \[
     \longrightarrow\ \CIRCLE \longleftarrow
     \]
-    \item \textbf{Unstable:} at least one arrow points \emph{away from} $x^*$.
+    \item \textbf{Unstable (repelling):} both arrows point \emph{away from} $x^*$.
     \[
     \longleftarrow\ \Circle \longrightarrow
     \]

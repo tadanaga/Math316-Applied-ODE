@@ -35,7 +35,7 @@
 \section{Linear vs. Nonlinear}
 
 \subsection{Definitions}
-The most general first-order differential equation (DE) has the form
+A first-order differential equation (DE) solved for its derivative has the form
 \[
 x' = f(t,x),
 \]
@@ -98,7 +98,7 @@ The antiderivative technique does not work. Separation of variables does not wor
 \begin{align*}
 x'+\frac2tx &= 3e^{t^3}\\
 \mu(x'+\frac2t x) &= \mu(3e^{t^3}) && \com{mult. by $\mu$}\\
-t^2(x'+\frac2t)x &= 3t^2e^{t^3}\\
+t^2(x'+\frac2t x) &= 3t^2e^{t^3}\\
 t^2x'+2tx &= 3t^2e^{t^3}. &&\com{distribute}
 \end{align*}
 There is something special about the LHS that is related to the product rule for derivatives. 
@@ -160,7 +160,7 @@ By comparing the left sides of line 3 and line 4, we can derive an equation for 
         \mu\, x' + \mu\,p\,x &= (\mu\,x)'\\
         \mu\, x' + \mu\,p\,x &= \mu'x + \mu \,x'  && \com{product rule}\\
         \cancel{\mu\, x'} + \mu\,p\,x &=\mu'x + \cancel{\mu \,x'} && \com{cancel common term}\\
-        \mu\,p\, \cancel{x} &=   \mu'\cancel{x} && \com{divide by $x$}
+        \mu\,p &= \mu' && \com{match the coefficients of $x$}
 \end{align*}
 Finally, we get the simplified equation for $\mu$
 $$
@@ -178,7 +178,7 @@ This can be done using separation of variables
     \ln|\mu| &= \int p\,dt+C\\
     \mu &= C e^{\int p\,dt}
 \end{align*}
-Although there is an arbitrary constant in $\mu$, it is not needed when solving linear DEs. This is because we multiply both sides of the equation by $\mu$. Therefore, the formula for the integrating factor is 
+Any nonzero constant multiple of an integrating factor works, so we choose $C=1$. This is because we multiply both sides of the equation by $\mu$. Therefore, the formula for the integrating factor is
 $$
     \mu(t) = e^{\int p(t)\,dt}.
 $$
@@ -270,6 +270,7 @@ x(1)=0.
 \]
 }
 \paragraph{Step 1: Put DE in normal form.}
+Since the initial time is $t=1$, we work on $t>0$.
 \begin{align*}
 tx' &= x + t^3\\
 tx'-x &=  + t^3\\

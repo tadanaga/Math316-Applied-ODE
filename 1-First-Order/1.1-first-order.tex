@@ -88,8 +88,8 @@ We proved that the function $x=e^t$ solves the DE $x'-x=0$, but there's another 
 %     3e^t-3e^t&=0\\
 %     0&=0 \quad \checkmark
 % \end{align*}
-There is nothing special about the $3$; notice that $x=6e^t$ and $x=7e^t$ are also solutions. In fact, DEs have an \textit{infinite} number of solutions. We can collectively write all solutions as \[x(t) = Ce^{t}\] 
-where $C$ represents an arbitrary constant. This function $x(t)=Ce^{t}$ is called the \textbf{general solution} to $x'-x=0$ because it encapsulates the entire set of solutions. General solutions to first-order DEs are always expressed in terms of one arbitrary constant.
+There is nothing special about the $3$; notice that $x=6e^t$ and $x=7e^t$ are also solutions. In fact, this DE has an \textit{infinite} number of solutions. We can collectively write all solutions as \[x(t) = Ce^{t}\]
+where $C$ represents an arbitrary constant. This function $x(t)=Ce^{t}$ is called the \textbf{general solution} to $x'-x=0$ because it encapsulates the entire set of solutions. For the first-order equations we solve, the general solution typically contains one arbitrary constant. Some equations also have additional solutions that must be checked separately.
 
 %-------------------------------------------------------------
 \section{Solving $x'=f(t)$}
@@ -108,7 +108,7 @@ x' = \underbrace{3t^2+\cos t+e^t}_{\text{only has }t},
 \qquad \text{and}\qquad
 x' = \underbrace{x^2+\sin t+e^t}_{\text{contains } x\text{ and }t}.
 \]
-The first is solvable, but the second is impossible.
+The first can be solved by direct integration. The second cannot be solved by this technique because its right-hand side contains the unknown function $x(t)$.
 
 \subsection{Antiderivative Technique}
 To solve $x'=f(t)$, integrate both sides of the equation with respect to $t$:
@@ -232,7 +232,7 @@ x(1) &=2\ln (1)-2\ln2+C\\
 Finally, we write the solution with the value of $C$:
 \[
 \boxed{
-x(t) =2\ln t-2\ln|t+1|-2\ln 2.
+x(t) =2\ln t-2\ln(t+1)+2\ln 2, \qquad t>0.
 }
 \]
 \end{example}
@@ -256,7 +256,7 @@ Next, rewrite the derivative in terms of $x$:
 \[
 x' = te^t + \frac{1}{t} te^t = x + \frac{1}{t}x.
 \]
-Lastly, we need an IC. We may choose any initial time, such as $t_0=1$. $x(1)=e$. Therefore, an example of an IVP for $x(t)$ is
+This equation is defined only for $t\ne0$; we use the interval $t>0$. Lastly, we need an IC. We may choose any initial time, such as $t_0=1$. $x(1)=e$. Therefore, an example of an IVP for $x(t)$ is
 \[
 \boxed{
 \begin{dcases}
@@ -275,7 +275,7 @@ It allows us to build functions directly from integrals and plays an important r
 
 \subsection{Theorem Statement}
 
-\begin{theorem}{Fundamental Theorem of Calculus}
+\begin{theorem}[Fundamental Theorem of Calculus]
 Let $f$ be continuous on $[a,b]$ and define
 \[
 F(t):=\int_a^t f(s)\,ds.
@@ -339,7 +339,7 @@ is the antiderivative of $f(t)$. Using the FTC, we may write the general solutio
 \[
 x(t) = \int_a^t f(s)\,ds+C. 
 \]
-The lower limit $a$ can be any number as long as $f(a)$ is well-defined, so we let $a=t_0$. That way, when we apply the initial condition, we get:
+Assuming $f$ is continuous on an interval, the lower limit $a$ can be any point in that interval, so we let $a=t_0$. That way, when we apply the initial condition, we get:
 \begin{align*}
     x(t_0)&=\int_{t_0}^{t_0} f(s)\,ds +C\equiv x_0\\
           &\implies0 +C = x_0
@@ -361,7 +361,7 @@ Find the formal solution to the initial value problem
 \end{dcases}.
 \]
 }
-Note that the function $f(t) = e^{-t^2}$ famously has no closed-form antiderivative. That means it is impossible to write a formula for $\int e^{-t^2}\,dt$. However, we can still write the "formal" antiderivative as 
+Note that the function $f(t) = e^{-t^2}$ has no elementary antiderivative: it cannot be expressed using a finite combination of the usual elementary functions. However, we can still write the "formal" antiderivative as
 \[
     x(t) = \int_a^t e^{-s^2}\,ds +C.
 \]
@@ -461,7 +461,7 @@ The solution to this IVP is
 \[
 x(t) = 50 - \frac{1}{2}gt^2.
 \]
-This is a powerful function. We know the position of the rock at \textit{any given second}. We can plot the position of the rock as a function of time. We can also determine the time $T$ at which the rock hits the ground. This is a glimpse of what modeling can do.
+This is a powerful function. We know the position of the rock at any time before it hits the ground. We can plot the position of the rock as a function of time. We can also determine the time $T$ at which the rock hits the ground. This is a glimpse of what modeling can do.
 
 
 \subsection{\textit{Applied} ODEs}

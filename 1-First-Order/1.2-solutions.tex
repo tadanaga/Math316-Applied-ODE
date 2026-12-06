@@ -143,7 +143,7 @@ This function $x(t)=Ce^{-kt}$ also captures discrete solutions for each value of
 $$
 \mathcal{F}=\{\ldots,-e^{-kt},-0.5e^{-kt},0.5e^{-kt},e^{-kt}\,\ldots\}
 $$
-We refer to this set $\mathcal{F}$ as a \textbf{family of solutions}. We can plot a few members of the family in one graph to visualize them. Here is an interesting fact: \textbf{a family of solutions can never intersect}.
+We refer to this set $\mathcal{F}$ as a \textbf{family of solutions}. We can plot a few members of the family in one graph to visualize them. For this equation, \textbf{distinct solution curves never intersect}. More generally, this holds when the IVP has a unique solution through each point; we will study that condition in Lecture 1.8.
 
 \begin{figure}[H]
     \centering
@@ -154,16 +154,16 @@ We refer to this set $\mathcal{F}$ as a \textbf{family of solutions}. We can plo
     \draw[->,thick] (0,-3) -- (0,3) node[above] {$x$};
 
     % Curves x(t) = C e^{-t}
-    \draw[thick,domain=-0.3:4,samples=100] plot (\x,{ 2*exp(-\x)});
     \draw[thick,domain=-0.3:4,samples=100] plot (\x,{ 1*exp(-\x)});
+    \draw[thick,domain=-0.3:4,samples=100] plot (\x,{ 0.5*exp(-\x)});
+    \draw[thick,domain=-0.3:4,samples=100] plot (\x,{-0.5*exp(-\x)});
     \draw[thick,domain=-0.3:4,samples=100] plot (\x,{-1*exp(-\x)});
-    \draw[thick,domain=-0.3:4,samples=100] plot (\x,{-2*exp(-\x)});
 
     % Labels
-    \node[left] at (-0.1,2) {$C=1$};
-    \node[left] at (-0.1,1) {$C=0.5$};
-    \node[left] at (-0.1,-1) {$C=-0.5$};
-    \node[left] at (-0.1,-2) {$C=-1$};
+    \node[left] at (-0.1,1) {$C=1$};
+    \node[left] at (-0.1,0.5) {$C=0.5$};
+    \node[left] at (-0.1,-0.5) {$C=-0.5$};
+    \node[left] at (-0.1,-1) {$C=-1$};
 \end{scope}
 
 % =======================
@@ -175,16 +175,16 @@ We refer to this set $\mathcal{F}$ as a \textbf{family of solutions}. We can plo
     \draw[->,thick] (0,-0.5) -- (0,3) node[above] {$x$};
 
     % Particular solution
-    \draw[thick,domain=-0.2:4,samples=100] plot (\x,{ 2*exp(-\x)});
+    \draw[thick,domain=-0.2:4,samples=100] plot (\x,{ 1*exp(-\x)});
 
     % Initial condition point
-    \fill (0,2) circle (2pt);
-    \node[left] at (0,2) {$x(0)=1$};
+    \fill (0,1) circle (2pt);
+    \node[left] at (0,1) {$x(0)=1$};
 
     % Label
     \node[right] at (2.8,0.8) {$x(t)$};
 \end{scope}
-\end{tikzpicture}\caption{The left figure shows a family of solutions to $x'=-kx$. The right figure shows the one particular solution corresponding to an initial condition $x(0)=1$.}
+\end{tikzpicture}\caption{The left figure shows a family of solutions to $x'=-kx$ with $k=1$. The right figure shows the one particular solution corresponding to an initial condition $x(0)=1$.}
 \end{figure}
 
 \subsection{Particular Solution}
@@ -227,9 +227,8 @@ In other words, the more you have, the faster the quantity grows.
 \subsection{Exponential Growth}
 The model $x'=kx$ is appropriate for:
 \begin{itemize}
-    \item $x(t)=$ amount of money in a bank account earning compound interest,
+    \item $x(t)=$ amount of money in a bank account earning continuously compounded interest,
     \item $x(t)=$ population of bacteria reproducing freely,
-    \item $x(t)=$ the size of a snowball rolling down a snowy hill.
 \end{itemize}
 In each case, the quantity $x(t)$ grows slowly at first, but then speeds up as the $x(t)$ itself becomes large. This leads to rapid accumulation due to a snowball effect. The way $x(t)$ increases with respect to time is called \textbf{exponential growth}.
 
@@ -296,19 +295,17 @@ or rather
 \[
 x' = -kx,
 \]
-where $k>0$. The parameter $k$ represents the percentage amount lost after each time step. This differential equation is called the \textbf{decay model}.  This DE can model:
+where $k>0$. The parameter $k$ is the continuous per-capita decay rate, with units of inverse time. Over one unit of time, the fraction lost is $1-e^{-k}$. This differential equation is called the \textbf{decay model}.  This DE can model:
 \begin{itemize}
     \item radioactive decay of a substance,
-    \item cooling of a hot object in a cooler environment,
+    \item the temperature difference between a hot object and its constant-temperature surroundings,
     \item discharge of a capacitor.
 \end{itemize}
 In the decay model, the quantity decreases quickly at first, but the rate of decay slows as less material remains. 
 
-Here is a quick example. Let's say a rubber ball bounces back up $\%50$ of its height from the previous bounce. If it's dropped from 1 meter, then it bounces up to $0.5$ meters, $0.25$ meters, etc. If $x$ is the bounce height and $t$ is the number of bounces, we may write
-$$
-x' = -0.5 x,\quad x(0)=1
-$$
-to model the ball.
+Here is a discrete example of decay. A rubber ball returns to $50\%$ of its previous height after each bounce. If dropped from 1 meter, its successive bounce heights are $0.5$, $0.25$, and $0.125$ meters. After $n$ bounces,
+\[h_n=(1/2)^n.\]
+Here $n$ counts bounces, so the model is a sequence. A continuous exponential curve through these values is $h(t)=e^{-(\ln 2)t}$, satisfying $h'=-(\ln 2)h$. This curve describes the bounce heights, not the ball's position between bounces.
 
 
 %-----------------------------------------------------
@@ -425,7 +422,7 @@ The figure below illustrates these ideas geometrically. We may obtain a rough id
 % ---------------------------------------------
 
 \subsection{Slope Analysis}
-There are two interesting slopes: $x'=0$ and $x'=\pm\infty$. If a certain combination of $(t,x)$ forces $x'=f(t,x)$ to be zero, then we know there's a \textit{horizontal tangent} located at $(t,x)$. If the slope is $\pm\infty$ (in the limit), then there must be a vertical tangent. Let's see an example. 
+If $f(t,x)=0$ at a point on a solution curve, the curve has a \textbf{horizontal tangent} there. Large values of $|f(t,x)|$ indicate steep slopes. An unbounded slope alone does not establish a vertical tangent or a vertical asymptote; we must examine the solution's limiting behavior. Let's see an example.
 
 
 \begin{example}[4]{
@@ -452,15 +449,13 @@ Next, let us examine how the slope behaves for large values of $x$. Since
 \[
 \lim_{x\to\infty} -x^2 = -\infty,
 \]
-the slope becomes extremely negative when $x$ is large. As we move \emph{north} from $(2,1)$, the curve becomes a vertical asymptote. Since
+the slope becomes extremely negative when $x$ is large. Following the curve backward from $(2,1)$, we expect it to become increasingly steep. Since
 \[
 \lim_{x\to 0^+} -x^2 = 0,
 \]
-the curve should flatten out as we move \emph{south} from $(2,1)$ towards the $t$-axis. The general solution is
-\[
-x(t)=\frac{1}{t+C},
-\]
-and is plotted below. The function curve of the function is as predicted.
+the curve should flatten out as we move \emph{south} from $(2,1)$ towards the $t$-axis. The nonzero solutions have the form $x(t)=1/(t+C)$. Applying $x(2)=1$ gives
+\[x(t)=\frac{1}{t-1},\qquad t>1.\]
+This confirms a vertical asymptote at $t=1$ and a horizontal asymptote at $x=0$ as $t\to\infty$.
 
 \begin{figure}[H]
 \centering
@@ -491,7 +486,7 @@ and is plotted below. The function curve of the function is as predicted.
 \node[right] at (4.5,0.5) {\small $x\to 0$};
 
 \end{tikzpicture}
-\caption{The general solution to $x'=-x^2$ is $x(t)=\frac{1}{t+C}$. The plot above shows the particular solution $x(t) = \frac{1}{t-1}$.}
+\caption{The nonzero solution family for $x'=-x^2$ is $x(t)=\frac{1}{t+C}$. The plot above shows the particular solution $x(t) = \frac{1}{t-1}$.}
 \end{figure}
 \end{example}
 

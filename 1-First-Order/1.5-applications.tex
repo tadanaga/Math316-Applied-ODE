@@ -45,7 +45,7 @@ We make the following assumptions:
     \item The surrounding environment is held at a constant temperature $T_e$.
     \item The initial temperature of the object is $T_0$. 
     \item The object has a uniform temperature throughout (a.k.a. lumped thermal model).
-    \item Heat is exchanged instantaneously and uniformly.
+    \item The heat-transfer rate is proportional to the temperature difference, with a constant cooling coefficient.
 \end{itemize}
 
 \subsection{Constant Cooling}
@@ -53,7 +53,7 @@ Imagine a freshly poured coffee, initially $T_0=200\degree $F, is placed in room
 $$
     \frac{dT}{dt} = -5, \quad T(0)=200.
 $$
-Notice that $T'<0$ which indicates cooling. The solution is $T(t)=200-5t$. There is an issue with this model. This solution says after 26 minutes, the coffee reaches room temperature. Then it gets colder and colder. The coffee reaches freezing temperature after 40 minutes. There are two reasons why this model is not realistic:
+Notice that $T'<0$ which indicates cooling. The solution is $T(t)=200-5t$. There is an issue with this model. This solution says after 26 minutes, the coffee reaches room temperature. Then it gets colder and colder. The model predicts freezing temperature, $32\degree$F, after $33.6$ minutes. There are two reasons why this model is not realistic:
 \begin{enumerate}
     \item the coffee shouldn't continue to get colder after reaching $70\degree $F.
     \item the environment temperature should affect the rate of cooling.
@@ -73,7 +73,7 @@ Mathematically, this gives the differential equation
 \frac{dT}{dt} = -h\,(T - T_e),
 }
 \]
-where $h>0$ is the \textbf{heat transfer coefficient}. Let's examine each component of this model:
+where $h>0$ is the \textbf{cooling coefficient} (with units of inverse time). Let's examine each component of this model:
 \[
 \underbrace{\frac{dT}{dt}}_{
   \begin{array}{c}
@@ -168,7 +168,7 @@ You have about 12 minutes to finish your coffee before it reaches $120\degree$.
 
 \subsection{Heating versus Cooling}
 
-Newton's law of cooling assumes the initial temperature $T_0$ is hotter than the environment. But what if the object is \textit{colder} than the environment? We would expect the object to dynamically warm up to environment temperature. It turns out that the model for heating is \textit{exactly the same} as the model for cooling
+So far, we have applied Newton's law of cooling when the initial temperature $T_0$ is hotter than the environment. But what if the object is \textit{colder} than the environment? We would expect the object to dynamically warm up to environment temperature. It turns out that the model for heating is \textit{exactly the same} as the model for cooling
 \[
 T' = -h(T - T_e),
 \]
@@ -265,9 +265,9 @@ where $T_0=T(0)$ is the initial temperature of the object. When plotted on a gra
     % Label
     \node at (4.0,1.2) {\small heating: $T_0<T_e$};
 \end{tikzpicture}
-    \caption{The solution to the heat transfer model is always an exponential decay. The left shows the an object cooling down to $T_e$. The right shows the }
+    \caption{The temperature difference $T-T_e$ decays exponentially in magnitude. The left shows cooling toward $T_e$; the right shows heating toward $T_e$.}
 \end{figure}
-The parameter $T_e$ represents the temperature of the environment, but it is also the final temperature of the object. For instance, if a hot cup of coffee is sitting in room temperature for a long time, then the coffee will eventually reach room temperature. For this reason, we call $T_e$ the \textbf{steady state} temperature. It is \textit{steady} in the sense that the object's temperature stops changing after it reaches $T_e$. 
+The parameter $T_e$ represents the temperature of the environment, but it is also the final temperature of the object. For instance, if a hot cup of coffee is sitting in room temperature for a long time, then the coffee will approach room temperature. For this reason, we call $T_e$ the \textbf{steady state} temperature. If the object starts at $T_e$, its temperature remains constant. Otherwise, its temperature approaches $T_e$ as $t\to\infty$, without reaching it in finite time.
 
 \subsection{Variable Environment Temperature}
 Lastly, let us consider a non-static environmental temperature. Suppose you wanted to model $T(t)=$ the temperature of a pond after $t$ days. The model
@@ -300,12 +300,12 @@ There is nothing mathematically incorrect about this approximation, but physical
 \subsection{Net Flux}
 There is a more clever way to approximate $x'$. You can stand by the entrance of the store and then count the number of customers that come in and out over a time interval $\Delta t$. Then you have the approximation 
 $$
-x' \approx   x_{in} -x_{out},
+x' \approx \frac{N_{\text{in}}-N_{\text{out}}}{\Delta t},
 $$
-where $x_{in}$ and $x_{out}$ have units number of customers per $\Delta t$. This is simpler to count physically and is less error prone. The difference between the rate in and the rate out is called the \textbf{net flux}. 
+where $N_{\text{in}}$ and $N_{\text{out}}$ count the customers entering and leaving during $\Delta t$. Dividing each count by $\Delta t$ gives a rate in customers per unit time. This is simpler to count physically and is less error prone. The difference between the rate in and the rate out is called the \textbf{net flux}.
 
 \subsection{Law of Conservation}
-Scientists figured out long ago that calculating the rate of change of some material in a region can be done by observing the flux around the \textit{boundary} rather than measuring quantities of the \textit{interior}. Put simply, the law of conservation says
+Scientists figured out long ago that calculating the rate of change of some material in a region can be done by observing the flux around the \textit{boundary} rather than measuring quantities of the \textit{interior}. When the quantity is neither created nor destroyed inside the region, the law of conservation says
 $$
 \frac{d}{dt}(\text{quantity in a region}) = \text{rate in} - \text{rate out}. 
 $$
@@ -344,7 +344,7 @@ $$C(t)  \;(\text{units }kg/m^3)$$
 which represents the concentration of the substance in the mixing tank at time $t$. These are the other fixed parameters
 \begin{itemize}
     \item $V$ ($m^3$) = volume of fluid in the tank.
-    \item $q$ ($m^3/s$) = speed of fluid coming in and out of the tank.
+    \item $q$ ($m^3/s$) = volumetric flow rate of fluid coming in and out of the tank.
     \item $C_{\text{in}}$ ($kg/m^3$)  = concentration of material in the fluid flowing in.
     \item $C_{0}$ ($kg/m^3$)  = initial concentration of material in the tank.
 \end{itemize}
@@ -511,13 +511,13 @@ outgoing fluid also has concentration $C(t)$.}
 
 We will derive the differential equation for $C(t)$ using the Law of Conservation. The total amount of salt \emph{inside} the mixing tank at time $t$ is
 \[
-\text{mass} \;(m) = \text{volume} \;(m^3) \times \text{concentration} \;(kg/m^3)= V\,C(t).
+\text{mass} \;(kg) = \text{volume} \;(m^3) \times \text{concentration} \;(kg/m^3)= V\,C(t).
 \]
-Water enters the tank at a speed $q$ with a salt concentration $C_{\text{in}}$, so the rate in is
+Water enters the tank at a volumetric flow rate $q$ with a salt concentration $C_{\text{in}}$, so the rate in is
 \[
-\text{rate in} \;(kg/s) = \text{fluid velocity}\;(m^3/s)\times \text{concentration}\;(kg/m^3)  = q\;\,C_{\text{in}}.
+\text{rate in} \;(kg/s) = \text{volumetric flow rate}\;(m^3/s)\times \text{concentration}\;(kg/m^3)  = q\;\,C_{\text{in}}.
 \]
-Water leaves the tank at speed $q$ with concentration $C(t)$, so
+Water leaves the tank at volumetric flow rate $q$ with concentration $C(t)$, so
 $\text{rate out} = q\,C(t).$
 Applying conservation of mass,
 \begin{align*}    
@@ -615,8 +615,8 @@ Consider the chemostat model for the concentration of material in the tank at ti
 \begin{itemize}
     \item $V(t)$ ($m^3$) = volume of fluid in the tank.
     \item $V_0$  $(m^3)$ = initial volume of fluid. 
-    \item $q_{\text{in}}$ ($m^3/s$) = speed of fluid coming into the tank.
-    \item $q_{\text{out}}$ ($m^3/s$) = speed of fluid going out of the tank.
+    \item $q_{\text{in}}$ ($m^3/s$) = volumetric flow rate of fluid coming into the tank.
+    \item $q_{\text{out}}$ ($m^3/s$) = volumetric flow rate of fluid going out of the tank.
     \item $C_{\text{in}}$ ($kg/m^3$)  = concentration of material in the fluid flowing in.
     \item $C_{0}$ ($kg/m^3$)  = initial concentration of material in the tank.
 \end{itemize}
@@ -635,7 +635,7 @@ We may use the initial condition $V(0)=V_0$ to solve for $K$. We get $K=V_0$ whi
 \[
 V(t) = (q_{\text{in}} - q_{\text{out}})t +V_0.
 \]
-When the tank is fully drained, the model is no longer relevant. We only care about the time range from $0<t<t_{fin}$. We can use this to determine when the become becomes empty by setting $V(t_{fin})=0$ and solving for $t_{fin}$. 
+When the tank is fully drained, the model is no longer relevant. We only care about the time range from $0<t<t_{fin}$. We can use this to determine when the tank becomes empty by setting $V(t_{fin})=0$ and solving for $t_{fin}$.
 
 \subsection*{The New Model}
 In the original model with equal flow rates, the conservation law gave us the equation $(VC)' = qC_{in} - qC$. In our new model with variable volume $V(t)$ and differing flow rates, the equation is 

@@ -124,10 +124,11 @@ Exponentiating both sides gives
 |x| &= e^{\frac12 t^2 + C} = e^C e^{\frac12 t^2} \\
 x &= \pm e^C e^{\frac12 t^2}.
 \end{align*}
-The value of $\pm e^{C}$ is arbitrary. To clean up the answer, we introduce a new constant $\tilde{C}=\pm e^C$ so we end up with
+The value of $\pm e^{C}$ can be any nonzero real number. To clean up the answer, we introduce a new constant $\tilde{C}=\pm e^C$ so we end up with
 \[
 \boxed{x(t) = \tilde{C} e^{\frac12 t^2}.}
 \]
+The constant solution $x=0$ also satisfies the DE. Including it allows $\tilde C$ to be any real number.
 \end{example}
 
 \subsection{Why Separation Works}
@@ -155,7 +156,7 @@ If $C$ is an arbitrary constant, then the following expressions
 \[
 2C, \quad -C, \quad e^C, \quad C+5, 
 \]
-are also arbitrary. After all, anything multiplied by a constant is still anything. In practice, we often \textbf{create new constants} (e.g. $\tilde{C}=2C$) to simplify expressions. Creating new constants should never affect the solution to a DE.
+are also constants, but their possible values must be tracked. For example, $2C$, $-C$, and $C+5$ range over all real numbers, while $e^C$ is always positive. In practice, we often \textbf{create new constants} (e.g. $\tilde{C}=2C$) to simplify expressions. Creating new constants should never affect the solution to a DE.
 
 \subsection{Demonstration}
 Consider the IVP
@@ -180,7 +181,7 @@ We can solve this two ways: the standard way and one renaming the constant.
     C&=2 && &  \tilde{C}&=4 \\
     && x&=\sqrt{t^2+4}  && 
 \end{align*}
-Both methods yield the same solution. This should be expected because there can only be one particular solution. 
+Both methods yield the same solution. This should be expected because this IVP has a unique solution near $(0,2)$.
 
 
 \subsection{Absorbing Constants}
@@ -209,10 +210,10 @@ We will solve it step while absorbing constants along the way
       x  &= Ce^{\ln |t+1|^2} &&\com{use property of logs}\\
     x  &= C (t+1)^2  &&\com{log is canceled out by $e$}
 \end{align*}
-In its most simplified form, the solution is 
+The solution $x=0$ must also be included, so we allow $C=0$. On any interval that does not contain $t=-1$, the solution is
 $$
 \boxed{
-x(t) = C (t+1)^2.
+x(t) = C (t+1)^2, \qquad t\ne-1.
 }
 $$
 
@@ -224,7 +225,7 @@ Absorbing constants is very convenient for solving DEs, but it can lead to incor
     \item $C$ can absorb constants if $C$ remains a constant.
     \begin{itemize}
         \item $-2C \rightarrow C \quad \checkmark$ 
-        \item $e^C \rightarrow  C \quad \checkmark$
+        \item $e^C \rightarrow C \quad \checkmark$ with the restriction $C>0$
         \item $\pm C \to C \quad \checkmark $
     \end{itemize}
     \item $C$ cannot absorb variables. 
@@ -318,7 +319,7 @@ is $x=0$. You can verify this by substitution.
 \textit{Partial fraction decomposition} (PFD) is a technique that allows us to rewrite fractions as a sum of simpler fractions. It is a necessary technique for some integrals.
 
 \subsection{Rational Function} 
-A \textbf{rational function} is a polynomial divided by a higher order polynomial such as 
+A \textbf{rational function} is a ratio of polynomials, with a nonzero denominator. It is \textbf{proper} when the numerator has lower degree than the denominator, as in
 $$
 f(x)=\frac{1}{x(3-x)} \quad \left(\frac{\text{zeroth order in } x}{\text{second order in }x}\right). 
 $$
@@ -350,7 +351,7 @@ $$
 \textbf{Step D:} Equate factors on either side of the equation according to the orders of $x$ and then solve the linear system:
 $$
 \begin{dcases}
-    6A=3\\
+    3A=6\\
     -A+B=0\\
 \end{dcases} \implies  A=2, B=2.
 $$
@@ -381,7 +382,7 @@ x(0)=6.
 \textbf{Step 2: Integrate both sides.} 
 \begin{align*}
 \int\frac{6}{x(3-x)}\,dx &= \int dt\\
-\int \left( \frac{2}{x} + \frac{2}{3-x} \right)dx &= \int dt && \com{PDF}\\
+\int \left( \frac{2}{x} + \frac{2}{3-x} \right)dx &= \int dt && \com{PFD}\\
 2\ln|x| - 2\ln|3-x| &= t + C && \com{Integrate}
 \end{align*}
 \textbf{Step 4: Solve for $x$.} 

@@ -42,7 +42,7 @@ where $P(t)$ is the population at time $t$ and $r$ is a constant.
 \subsection{Model Assumption}
 
 Let $P(t)$ denote the population of a species at time $t$. The time variable
-$t$ may be measured in minutes, days, years, etc. Suppose the population grows at a fixed percentage rate $r$ per unit time.
+$t$ may be measured in minutes, days, years, etc. Suppose the population has a fixed continuous per-capita growth rate $r$.
 Over a small time interval $\Delta t$, we approximate the change in
 population by
 \[
@@ -80,14 +80,14 @@ the net per-capita growth rate of the population and may be interpreted as $r = 
 \[
 r=0.15\;\text{month}^{-1}
 \]
-corresponds to a growth rate of $15\%$ per month.
+is a continuous growth rate of $15\%$ per month. The actual increase over one month is $100(e^{0.15}-1)\%\approx16.2\%$, rather than exactly $15\%$.
 We should now be able to translate descriptions of population growth into
 differential equation models.
 
 \begin{example}[1]{
 For each species, write the basic growth model that describes its population.
 \begin{itemize}
-    \item A population of rabbits grows at a rate of $30\%$ per
+    \item A population of rabbits has a continuous per-capita growth rate of $30\%$ per
     month.
 
     \item A population of bacteria roughly triples per
@@ -106,10 +106,10 @@ R'=0.3R.
 }
 \]
 
-\item Let $B(t)$ be the bacteria population after $t$ minutes. Population tripling means the same as a $200\%$ growth rate. Therefore, the intrinsic growth rate is $r=200\%=2$. The model is
+\item Let $B(t)$ be the bacteria population after $t$ minutes. Tripling in one minute means $B(t+1)=3B(t)$. Since $B(t)=B_0e^{rt}$, we need $e^r=3$, so $r=\ln 3$. The model is
 \[
 \boxed{
-B'=2B.
+B'=(\ln 3)B.
 }
 \]
 \end{itemize}
@@ -122,7 +122,7 @@ Suppose we model a growing population by
 \[
 P'=rP, \qquad P(0)=P_0,
 \]
-where $r>0$. The solution is
+where $r>0$ and $P_0>0$. The solution is
 $$
 P(t)=P_0e^{rt}.
 $$
@@ -158,7 +158,7 @@ in an ecosystem. Let $K>0$ represent a sustainable population level. The
 parameter $K$ is called the \textbf{carrying capacity}, and it has the same
 units as population. We want three things to be true:
 \begin{itemize}
-    \item If the population is below $K$, the population should rise.
+    \item If $0<P<K$, the population should rise.
     \item As the population approaches $K$, its growth should slow down.
     \item If the population is above $K$, the population should fall.
 \end{itemize}
@@ -290,7 +290,7 @@ Thus, in either case,
 \[
 \boxed{\lim_{t\to\infty}P(t)=10000.}
 \]
-The fish population stabilizes at 10,000 fish regardless of the starting condition. The carrying capacity is therefore a sustainable population level, not a hard upper bound. 
+The fish population stabilizes at 10,000 fish for every positive starting population. If $P(0)=0$, it remains zero. The carrying capacity is therefore a sustainable population level, not a hard upper bound.
 \end{example}
 
 
@@ -359,7 +359,7 @@ of the current fish population. Combining intrinsic growth with constant harvest
 \[
 P'=rP-h.
 \]
-The parameter is called the \textbf{harvesting rate}, and it has units of population per unit time. Let's practice setting up a model. 
+The parameter $h$ is called the \textbf{harvesting rate}, and it has units of population per unit time. If the population reaches zero, harvesting must stop; the model is not physically meaningful for negative populations. Let's practice setting up a model.
 
 \begin{example}[3]{
 A deer population has an intrinsic growth rate of $12\%$ per year.
@@ -569,22 +569,22 @@ The equations will depend on how individuals move between groups $A$ and $B$.
 
 \begin{example}[4]{
 A company has $1000$ customers divided between two subscription plans:
-Basic and Premium. Each month, $10\%$ of Basic customers upgrade to Premium,
-while $5\%$ of Premium customers downgrade to Basic. Develop a fixed population model for
+Basic and Premium. Customers switch continuously: the per-capita upgrade rate is $0.10$ per month for Basic customers,
+and the per-capita downgrade rate is $0.05$ per month for Premium customers. Develop a fixed population model for
 the number of Basic and Premium customers.
 }
 
 Let $B(t)$ and $P(t)$ be the number of Basic and Premium customers, respectively.
 Since the total number of customers is fixed, we let $B(t)+P(t)=1000$. 
 
-Each month, $10\%$ of the Basic customers upgrade to Premium. Therefore,
+Basic customers upgrade at a continuous per-capita rate of $0.10$ per month. Therefore,
 $B$ decreases at a rate of $0.10B$, while $P$ increases at the same rate:
 \[
 B'=-0.10B+\ldots,
 \qquad
 P'=0.10B+\ldots.
 \]
-Similarly, $5\%$ of the Premium customers downgrade to Basic. Therefore,
+Similarly, Premium customers downgrade at a continuous per-capita rate of $0.05$ per month. Therefore,
 $P$ decreases at a rate of $0.05P$, while $B$ increases at the same rate:
 \[
 B'=-0.10B+0.05P,
@@ -619,14 +619,14 @@ Differentiating $A+B=N$ gives
 \[
 A'(t)+B'(t)=0 \implies A' =-B'.
 \]
-For instance, in Example 3, we had $B'=-0.10B+0.05P = -P'$.  
+For instance, in Example 4, we had $B'=-0.10B+0.05P = -P'$.
 This means that a model with two subpopulations can be reduced to a single differential equation. In the previous example, the number of Premium customers is 
 \[
 P(t)=1000-B(t).
 \]
 Substituting $P$ into the equation for $B'$ yields 
 $$
-B'=-0.10B+0.05P =-0.10B+0.05(1000-B)=500-0.15B.
+B'=-0.10B+0.05P =-0.10B+0.05(1000-B)=50-0.15B.
 $$
 This new DE has the form 
 $$
