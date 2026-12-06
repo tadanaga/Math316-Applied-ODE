@@ -9,8 +9,8 @@
   lang=en-US
 }
 \documentclass[11pt,letterpaper]{article}
-\usepackage[widemargin]{notes}
-% \usepackage{notes}
+% \usepackage[widemargin]{notes}
+\usepackage{notes}
 
 %----------------------------------------------------------------------
 % PDF PROPERTIES
@@ -44,248 +44,313 @@ motivated studying solutions without explicit formulas.
 
 \subsection{From Calculus to Differential Equations}
 
-\textbf{Main idea: A rate law turns a physical assumption into a differential equation.}
+\textbf{Main idea: Differential equations were created for mathematical modeling.}
 
-In the late seventeenth century, Isaac Newton and
-Gottfried Wilhelm Leibniz independently developed
-calculus. Derivatives gave mathematicians a language
-for instantaneous change. Differential equations
-asked a related question: if we know how a quantity
-changes, can we determine the quantity itself?
+In the late seventeenth century, English and German mathematicians Isaac Newton and Gottfried Wilhelm Leibniz independently developed calculus. Derivatives gave mathematicians a language for instantaneous change. Differential equations asked a related question: if we know how a quantity changes, can we determine the quantity itself? 
 
-Some of the earliest problems concerned moving bodies
-and curves defined by their tangents. In 1701, Newton
-published work on the cooling of hot objects; a modern
-idealization is $T'=-k(T-T_a)$. Later, Thomas Malthus
-argued in 1798 that unchecked population growth could
-be geometric. The equation below is a modern formulation
-of proportional growth, not an equation Malthus wrote.
-
-% Historical sources: U. Besson, European Journal of Physics (2011),
-% DOI 10.1088/0143-0807/32/2/007 (Newton's 1701 cooling work).
-% MacTutor biography of Verhulst and historical work on Malthus (1798).
-For example, suppose a population grows at a rate
-proportional to its size:
-\[
-P'=rP.
-\]
-Separation of variables gives the family
-\[
-P(t)=Ce^{rt}.
-\]
-The initial condition $P(0)=P_0$ selects one member:
-\[
-\boxed{P(t)=P_0e^{rt}.}
-\]
-
-The differential equation describes the growth rule.
-The initial condition tells us where that growth begins.
-
-\textbf{Segue: A rate law gives us an equation. How can we recover the unknown function?}
+Some of the earliest problems concerned moving bodies and curves defined by their tangents. 
+\begin{itemize}
+    \item  In 1701, Newton published work on the cooling of hot objects; a modern idealization is $T'=-k(T-T_a)$
+    \item Later, Thomas Malthus argued in 1798 that unchecked population growth could grow at a rate proportional to its size 
+    $ P'=rP$
+\end{itemize}
+These equations describe rates of change. To predict a temperature or population at a later time, we need to determine the corresponding solution. This motivated the search for techniques that turn differential equations into formulas.
 
 %----------------------------------------------------------------------
-\subsection{Finding a Method That Fits}
+\subsection{Solution Techniques}
 
-\textbf{Main idea: Recognize a useful structure before choosing an exact solution method.}
+\textbf{Main idea: The structure of a DE helps us choose a solution method.}
 
-Leibniz and the Bernoulli brothers, Jacob and Johann,
+Leibniz and the Swiss brothers Jacob and Johann Bernoulli
 were central figures in the early development of
-differential equations. Many early problems involved
-curves, motion, and geometry. Solving them required
-recognizing useful forms and making clever substitutions.
-Leibniz treated first-order linear equations in 1694;
-Johann Bernoulli and, later, Euler helped turn such
-individual insights into more systematic methods.
-Our integrating-factor formula condenses that history
-into one reliable procedure.
+differential equations. Problems involving curves,
+motion, and geometry encouraged them to develop
+substitutions and integration techniques.
 
-% Historical source: Mathematical Association of America,
-% "Solving First-Order Linear Differential Equations:
-% Three Mini-Primary Source Projects" (Leibniz, Bernoulli, Euler).
+Leibniz treated first-order linear equations in 1694.
+Johann Bernoulli and, later, the Swiss mathematician
+Leonhard Euler helped develop more systematic methods.
+The integrating-factor formula we use today packages
+these ideas into a procedure that applies to an entire
+class of equations.
 
-That is also how we approached first-order equations.
-Before calculating, we identified the structure.
+We learned how to solve two important types:
+\begin{itemize}
+    \item A \textbf{separable equation} has the form
+    \[
+    x'=f(t)g(x).
+    \]
+    Wherever $g(x)\ne0$, we separate the variables:
+    \[
+    \frac{1}{g(x)}\,dx=f(t)\,dt.
+    \]
+    We then integrate both sides and solve for $x$
+    when possible. 
 
-A \textbf{separable equation} has the form
-\[
-x'=f(t)g(x).
-\]
-We separate the variables and integrate. When dividing
-by $g(x)$, we must also check whether $g(x)=0$ gives
-equilibrium solutions.
+    \item A \textbf{first-order linear equation}
+    has the form
+    \[
+    x'+p(t)x=q(t).
+    \]
+    Multiplying by the \textbf{integrating factor}
+    \[
+    \mu(t)=e^{\int p(t)\,dt}
+    \]
+    turns the left-hand side into a product derivative:
+    \[
+    (\mu x)'=\mu q.
+    \]
+    We can then integrate and isolate $x$.
+\end{itemize}
 
-A \textbf{first-order linear equation} has the form
-\[
-x'+p(t)x=q(t).
-\]
-The integrating factor
-\[
-\mu(t)=e^{\int p(t)\,dt}
-\]
-turns the equation into
-\[
-(\mu x)'=\mu q.
-\]
-
-Both methods make the equation easier to integrate,
-but they use different features of its structure.
+Both techniques make integration possible, but they
+use different features of the equation.
 
 \begin{example}{
-Classify both equations, then solve the linear one.
+Find the general solution of each equation using
+an appropriate technique:
 \[
-x'=t(1+x^2),
+\text{(a)}\quad P'=rP,
 \qquad
-x'+2x=t.
+\text{(b)}\quad x'+2x=t,
 \]
+where $r>0$ is constant.
 }
-The first is separable. For the second, $\mu=e^{2t}$ gives
+
+\textbf{(a) Separation of variables.}
+For $P\ne0$,
+\begin{align*}
+    \frac{dP}{dt}&=rP,\\
+    \frac{1}{P}\,dP&=r\,dt,\\
+    \ln|P|&=rt+C_0.
+\end{align*}
+Exponentiating and absorbing the sign into a
+new constant gives
 \[
-(e^{2t}x)'=te^{2t},\qquad
-e^{2t}x=e^{2t}\left(\frac t2-\frac14\right)+C.
+\boxed{P(t)=Ce^{rt}.}
 \]
-Hence
+The equilibrium solution $P=0$ is included by
+allowing $C=0$. For a population model, we use
+$C\ge0$.
+
+If $P(0)=P_0$, then $C=P_0$. Thus the initial
+population selects one member of the solution family.
+
+\medskip
+\textbf{(b) Integrating factor.}
+Since $p(t)=2$,
 \[
-\boxed{x(t)=\frac t2-\frac14+Ce^{-2t}.}
+\mu(t)=e^{\int2\,dt}=e^{2t}.
+\]
+Multiplying the equation by $e^{2t}$ gives
+\[
+e^{2t}x'+2e^{2t}x=te^{2t},
+\]
+so
+\[
+(e^{2t}x)'=te^{2t}.
+\]
+Integrating and using integration by parts,
+\begin{align*}
+e^{2t}x
+&=\int te^{2t}\,dt\\
+&=\frac{t}{2}e^{2t}-\frac12\int e^{2t}\,dt\\
+&=e^{2t}\left(\frac{t}{2}-\frac14\right)+C.
+\end{align*}
+Therefore,
+\[
+\boxed{x(t)=\frac{t}{2}-\frac14+Ce^{-2t}.}
 \]
 \end{example}
 
-
 %----------------------------------------------------------------------
-
 \subsection{Existence, Uniqueness, and Behavior}
 
-\textbf{Main idea: Existence, uniqueness, and long-term behavior are separate from finding a formula.}
+\textbf{Main idea: We can establish that solutions
+exist and predict their behavior without finding
+explicit formulas.}
 
-Finding a formula is only one part of understanding
-a differential equation. We also asked:
+The methods above work for particular classes of
+equations. When an equation does not fit one of
+those classes, failing to find a formula does not
+mean that no solution exists. This leads to three different questions:
 \begin{itemize}
-    \item Does a solution exist?
-    \item Does the initial condition determine a
-    unique solution?
-    \item How does the solution behave over time?
+    \item \textbf{Existence:} Does the IVP have
+    a solution?
+    \item \textbf{Uniqueness:} Does the initial
+    condition determine only one solution?
+    \item \textbf{Behavior:} Does the solution grow,
+    decrease, or approach an equilibrium?
 \end{itemize}
 
-During the nineteenth century, Cauchy advanced
-existence arguments, while Lipschitz, Peano, and
-Picard clarified the assumptions behind existence
-and uniqueness. In particular, continuity alone can
-give local existence without guaranteeing uniqueness.
-This separated the question of whether a solution exists
-from whether we can write it down.
+During the nineteenth century, the French mathematician
+Augustin-Louis Cauchy advanced existence arguments.
+Later work by Rudolf Lipschitz, Giuseppe Peano,
+and \'Emile Picard clarified the assumptions needed
+for existence and uniqueness. These developments
+provided ways to justify solutions without first
+obtaining their formulas.
 
-% History: Cauchy's work in the 1820s; Peano's existence
-% results in the late 1880s; Picard's iterations around 1890.
-% See Trefethen et al., Exploring ODEs, historical notes,
-% https://people.maths.ox.ac.uk/trefethen/Exploring.pdf
+For an autonomous equation $x'=f(x)$, a
+\textbf{phase line} helps answer the question about
+behavior. We locate the equilibria and use the
+sign of $f(x)$ to determine the direction of motion.
+Uniqueness explains why a nonconstant solution
+cannot cross an equilibrium.
 
-Recall a sufficient condition from our course:
-if $f$ and $f_x$ are continuous near $(t_0,x_0)$,
-then the IVP
-\[
-x'=f(t,x),\qquad x(t_0)=x_0
-\]
-has a unique solution on some interval around $t_0$.
-This is a local conclusion; it does not automatically
-guarantee a solution for all future time.
-
-We also studied autonomous equations using phase lines.
-For example, Pierre-Fran\c{c}ois Verhulst proposed a
-logistic population model in 1838 to account for
-limits on unchecked growth:
+A familiar example comes from population modeling.
+In 1838, the Belgian mathematician
+Pierre-Fran\c{c}ois Verhulst proposed a model that
+accounts for limits on population growth:
 \[
 P'=rP\left(1-\frac{P}{K}\right),
 \qquad r,K>0.
 \]
-The equilibria are $P=0$ and $P=K$. Without solving:
+Here, $K$ is the \textbf{carrying capacity}.
+Unlike exponential growth, this model allows the
+growth rate to decrease as the population becomes
+large.
+
+\begin{example}{
+Consider the logistic model
+\[
+P'=rP\left(1-\frac{P}{K}\right),
+\qquad P(0)=P_0\ge0,
+\]
+where $r,K>0$. Without finding an explicit solution, determine
+whether the population increases, decreases,
+or remains constant. Describe its long-term behavior.
+}
+
+\textbf{Step 1. Find the equilibria.}
+Setting $P'=0$ gives
+\[
+rP\left(1-\frac{P}{K}\right)=0,
+\]
+so the equilibrium populations are
+\[
+\boxed{P=0\quad\text{and}\quad P=K.}
+\]
+
+\textbf{Step 2. Determine the signs.}
+For nonnegative populations,
 \[
 \begin{aligned}
 0<P<K &\quad\Longrightarrow\quad P'>0,\\
 P>K   &\quad\Longrightarrow\quad P'<0.
 \end{aligned}
 \]
-Positive populations move toward the carrying
-capacity $K$.
+The phase line therefore points toward $K$
+on both sides within the positive population range.
 
-We could find an explicit solution, but the signs
-already tell us the main long-term behavior.
+\textbf{Step 3. Interpret the initial population.}
+\begin{itemize}
+    \item If $P_0=0$, then $P(t)=0$:
+    an extinct population stays extinct.
 
-\textbf{Segue:} A growth law involves the first
-derivative. Newton's force law involves acceleration,
-so mechanics naturally leads to second-order equations.
+    \item If $0<P_0<K$, the population increases
+    toward $K$.
 
-% BLUE TRANSITION BOX: From Rates to Forces
-% Growth naturally involves a first derivative.
-% Acceleration naturally involves a second derivative.
+    \item If $P_0=K$, then $P(t)=K$:
+    the population remains at carrying capacity.
+
+    \item If $P_0>K$, the population decreases
+    toward $K$.
+\end{itemize}
+
+Thus, every positive initial population approaches
+the carrying capacity:
+\[
+\boxed{P(t)\longrightarrow K
+\quad\text{as }t\longrightarrow\infty.}
+\]
+The nonconstant solutions approach $K$ without
+crossing it.
+\end{example}
+
+This model can also be solved by separation of
+variables. However, the phase line already answers
+the main question: what happens to the population
+over time? A formula and a qualitative picture
+are two complementary w
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Chapter 2: Second-Order Equations}
 
-% SIDE NOTE: 9:12 | Forces Produce Motion
-% a) Newton's law connects force and acceleration.
-% b) Identify mass, damping, stiffness, and forcing.
-% c) The same equation can describe different physical systems.
-
 \subsection{Newton's Law and the Spring Model}
 
-\textbf{Main idea: Force laws naturally give equations involving acceleration.}
-
+\textbf{Main idea: Force laws naturally lead to
+equations involving acceleration.}
 
 Newton's laws of motion, published in the
 \textit{Principia} in 1687, connected forces to
-changes in motion. Together with Hooke's earlier
-work on elastic restoring forces, they provide
-building blocks for the modern spring model.
-For constant mass,
-\[
-F=mx''.
-\]
+changes in motion. Together with the English
+scientist Robert Hooke's earlier work on elastic
+restoring forces, they provide the building blocks
+for the modern spring model.
 
-For a spring-mass system, the forces lead to
+For an object with constant mass, Newton's second
+law states that the net force equals mass times
+acceleration:
+\[
+F_{\mathrm{net}}=mx''.
+\]
+For a spring-mass system, we combine three forces:
+\[
+mx''
+=
+\underbrace{-kx}_{\text{restoring force}}
+\underbrace{-\gamma x'}_{\text{damping force}}
++
+\underbrace{F(t)}_{\text{external force}}.
+\]
+Rearranging gives
 \[
 \boxed{mx''+\gamma x'+kx=F(t).}
 \]
-Here,
-\begin{itemize}
-    \item $m$ is the mass;
-    \item $\gamma$ is the damping coefficient;
-    \item $k$ is the spring constant;
-    \item $F(t)$ is the applied external force.
-\end{itemize}
+Here, $x$ is displacement from equilibrium,
+$m>0$ is the mass, $k>0$ is the spring constant,
+and $\gamma\ge0$ is the damping coefficient.
 
-The restoring force is $-kx$, and the damping force
-is $-\gamma x'$. Moving these terms to the left
-gives the equation above.
+Solving this equation lets us predict the motion
+described by the model. Since the equation is
+second order, we need both an initial position
+and an initial velocity to select a particular motion.
 
-The same mathematical structure appears in electrical
-circuits. Studying one equation can therefore help us
-understand several kinds of physical systems.
-
-\textbf{Segue:} Given a force law, can we predict the motion by finding an explicit formula?
+Our first-order techniques do not directly solve
+the general spring equation. We need a method
+that accounts for $x$, $x'$, and $x''$ together.
 
 %----------------------------------------------------------------------
-\subsection{Euler and Exponential Solutions}
-\textbf{Main: Exponential trial solutions transform linear differential equations into algebraic problems. }
+\subsection{Exponential Solutions}
 
-Leonhard Euler helped organize and extend the methods
-of differential equations during the eighteenth century.
-In the 1730s and 1740s, Euler and Johann Bernoulli
-studied higher-order linear equations; Euler's published
-treatment connected constant-coefficient differential
-equations to algebraic ones.
+\textbf{Main idea: Exponential trial solutions turn
+constant-coefficient linear differential equations
+into algebraic problems.}
 
-% Historical source: MAA, "Solving Linear Higher Order
-% Differential Equations with Euler and Johann Bernoulli,"
-% discussing their correspondence (1739) and Euler's 1743 work.
+The Swiss mathematician Leonhard Euler helped
+organize and extend the methods of differential
+equations during the eighteenth century.
+In correspondence with Johann Bernoulli and in
+his published work of 1743, Euler developed methods
+for higher-order linear equations with constant
+coefficients.
 
 The key observation is familiar:
 differentiating an exponential preserves its form.
-For
+For the unforced spring equation
 \[
 mx''+\gamma x'+kx=0,
 \]
 try
 \[
 x=e^{\lambda t}.
+\]
+Then
+\[
+x'=\lambda e^{\lambda t},
+\qquad
+x''=\lambda^2e^{\lambda t}.
 \]
 Substitution gives
 \[
@@ -297,117 +362,234 @@ Since the exponential is never zero,
 \]
 
 This is the \textbf{characteristic equation}.
-Its roots determine the forms of the solutions:
+Its roots are
+\[
+\lambda_{1,2}
+=\frac{-\gamma\pm\sqrt{\gamma^2-4mk}}{2m}.
+\]
+For a damped spring with $\gamma>0$, the
+discriminant determines the type of motion:
 \begin{itemize}
-    \item Distinct real roots give two exponential terms.
-    \item A repeated real root introduces a factor of $t$.
-    \item Complex roots give sine and cosine terms
-    multiplied by an exponential.
+    \item \textbf{Overdamped:}
+    $\gamma^2>4mk$ gives two distinct negative
+    real roots. The solution is a sum of
+    decaying exponentials.
+
+    \item \textbf{Critically damped:}
+    $\gamma^2=4mk$ gives a repeated negative
+    root $\lambda$. The solution has the form
+    \[
+    x=(c_1+c_2t)e^{\lambda t}.
+    \]
+
+    \item \textbf{Underdamped:}
+    $\gamma^2<4mk$ gives complex roots with
+    negative real parts. The solution oscillates
+    with a decaying amplitude.
 \end{itemize}
 
-The connection between complex exponentials and
-oscillations is expressed by Euler's formula:
+If $\gamma=0$, the spring is \textbf{undamped}.
+Its roots are purely imaginary, and nonzero
+solutions oscillate with constant amplitude.
+
+Euler's formula explains the connection between
+complex exponentials and oscillations:
 \[
 e^{i\beta t}=\cos\beta t+i\sin\beta t.
 \]
 
 \begin{example}{
-Compare the general solutions of
+Find the general solution and classify the motion
+for each unforced spring equation:
 \[
-x''+4x=0,
+\text{(a)}\quad x''+4x=0,
 \qquad
-x''+2x'+4x=0.
+\text{(b)}\quad x''+2x'+4x=0.
 \]
 }
-The characteristic roots are $\lambda=\pm2i$
-and $\lambda=-1\pm i\sqrt3$, respectively. Thus
+
+\textbf{(a) Undamped motion.}
+The characteristic equation is
 \[
-x_1=c_1\cos2t+c_2\sin2t,
+\lambda^2+4=0,
 \]
+so $\lambda=\pm2i$. Therefore,
 \[
-x_2=e^{-t}\bigl(c_1\cos(\sqrt3 t)
-                   +c_2\sin(\sqrt3 t)\bigr).
+\boxed{x(t)=c_1\cos2t+c_2\sin2t.}
 \]
-The first oscillates with constant amplitude;
-the second has a decaying amplitude.
+There is no damping term. Every nonzero solution
+oscillates with constant amplitude and angular
+frequency $2$.
+
+\medskip
+\textbf{(b) Underdamped motion.}
+The characteristic equation is
+\[
+\lambda^2+2\lambda+4=0,
+\]
+so
+\[
+\lambda=-1\pm i\sqrt3.
+\]
+Therefore,
+\[
+\boxed{
+x(t)=e^{-t}
+\bigl(c_1\cos(\sqrt3\,t)+c_2\sin(\sqrt3\,t)\bigr).
+}
+\]
+The sine and cosine produce oscillation, while
+$e^{-t}$ makes its amplitude decay. The spring
+approaches equilibrium as $t\to\infty$.
 \end{example}
 
 %----------------------------------------------------------------------
-% SIDE NOTE: 9:18 | Natural Motion and Forcing
+% SIDE NOTE: Natural Motion and Forcing
 % a) Write x = x_h + x_p.
-% b) Recall why a duplicate trial fails.
-% c) Connect the repaired trial to resonance.
+% b) A duplicate trial produces zero forcing.
+% c) The repaired trial explains resonance.
 
-\subsection{Superposition, Forcing, and Resonance}
-\textbf{Main idea: Superposition separates natural motion from the response to a force.}
+\subsection{Electrical Circuits and External Inputs}
 
-The characteristic equation describes a spring
-left to move on its own, with $F(t)=0$. But a
-periodic push changes the model to
-$mx''+\gamma x'+kx=F(t)$. What must we add to
-the natural motion to account for that push?
-Linearity supplies the answer.
+\textbf{Main idea: Springs and electrical circuits obey the same
+type of differential equation. The input determines how we drive
+the system.}
 
-For a nonhomogeneous equation, we used
+One remarkable feature of differential equations is that the same
+equation can describe very different physical systems. We studied
+the spring equation
+\[
+mx''+\gamma x'+kx=F(t).
+\]
+An electrical circuit containing a resistor, an inductor, and a
+capacitor satisfies a similar equation:
+\[
+Lq''+Rq'+\frac{1}{C}q=V(t).
+\]
+Here, $q(t)$ is the electric charge, $L$ is the inductance,
+$R$ is the resistance, $C$ is the capacitance, and $V(t)$ is
+the applied voltage. Current is the rate of change of charge:
+$i(t)=q'(t)$.
+
+The physical quantities are different, but the mathematical
+structure is identical. Our methods for springs also describe
+electrical oscillations, damping, and resonance.
+
+%----------------------------------------------------------------------
+
+This connection became especially important in communication
+technology. Telegraphs transmitted electrical pulses, telephones
+transmitted signals representing speech, and radio systems used
+electrical oscillations to transmit and receive signals.
+Engineers needed to understand how circuits respond to these inputs.
+
+The forcing term now represents an electrical input.
+A constant voltage, an oscillating voltage, and a voltage that
+switches on suddenly can produce very different responses.
+In radio receivers, tuned circuits use \textbf{resonance} to
+respond more strongly to signals near a selected frequency.
+Changing the circuit parameters changes the frequency it favors.
+
+Thus, we are interested in more than the circuit's natural motion.
+We want to know how the applied input affects its response.
+
+%----------------------------------------------------------------------
+
+This brings us back to \textbf{superposition}. For a linear
+nonhomogeneous equation, the general solution has the form
 \[
 \boxed{x=x_h+x_p.}
 \]
-The homogeneous solution contributes zero to the
-forcing, while the particular solution contributes
-$F(t)$. Their sum therefore solves the required equation.
+The homogeneous solution $x_h$ describes the natural motion.
+A particular solution $x_p$ accounts for the external input.
+The initial conditions determine the constants in the complete
+solution.
 
-The method of undetermined coefficients finds $x_p$
-by choosing a trial and determining its coefficients.
-Our failed trials taught us something important:
-a trial already belonging to the homogeneous family
-cannot produce a nonzero forcing term.
+The \textbf{method of undetermined coefficients} finds $x_p$
+by choosing a trial that matches the form of the input.
+Our resonance example shows why the relationship between
+the input and the natural motion matters.
 
-For example,
+\begin{example}{
+Find the general solution of
 \[
-x''+4x=\cos2t
+x''+4x=\cos2t.
 \]
-has homogeneous solution
+Explain how the forcing affects the solution.
+}
+
+\paragraph{Step 1. Find the natural motion.}
+The characteristic roots are $\lambda=\pm2i$, so
 \[
 x_h=c_1\cos2t+c_2\sin2t.
 \]
-The usual sine/cosine trial is a duplicate.
-Multiplying the trial group by $t$ leads to
+The natural angular frequency is $2$, which is also
+the angular frequency of the input $\cos2t$.
+
+\paragraph{Step 2. Find a particular solution.}
+The usual trial
 \[
-x_p=\frac{t}{4}\sin2t.
+x_p=A\cos2t+B\sin2t
+\]
+belongs to the homogeneous family, so
+$x_p''+4x_p=0$. It cannot produce the required forcing.
+
+Multiply the trial by $t$:
+\[
+x_p=t(A\cos2t+B\sin2t).
+\]
+Substitution gives
+\[
+x_p''+4x_p=-4A\sin2t+4B\cos2t.
+\]
+Matching coefficients gives $A=0$ and $B=1/4$.
+Therefore,
+\[
+\boxed{
+x(t)=c_1\cos2t+c_2\sin2t+\frac{t}{4}\sin2t.
+}
 \]
 
-The growing factor $t$ also has a physical meaning.
-In this ideal undamped model, forcing at the natural
-frequency produces \textbf{resonance}: oscillations
-with a growing amplitude.
+\paragraph{Step 3. Interpret the response.}
+Although the input $\cos2t$ remains bounded, the response
+has an envelope that grows without bound.
+This is \textbf{resonance} in an ideal undamped system:
+the input matches the natural frequency and builds
+increasingly large oscillations.
 
-For damped systems, we also distinguished the
-decaying \textbf{transient response} from the
-long-term response driven by the external force.
+The same equation could describe an ideal electrical
+circuit with $L=1$, $R=0$, and $C=1/4$.
+In that setting, $x$ represents charge rather than displacement.
+\end{example}
 
-\textbf{Segue:} Polynomial, exponential, and sinusoidal
-forcing work well with MOUC. What if a voltage
-switches on suddenly or an input acts almost
-instantaneously?
+Resistance dissipates energy in a circuit, just as damping
+does in a spring. With positive resistance, the natural
+response decays. This is the \textbf{transient response}.
+For sinusoidal forcing, the remaining long-term response
+oscillates at the input frequency. Resonance can still
+produce a strong response, but the amplitude remains bounded.
+
+Undetermined coefficients handles inputs built from
+polynomials, exponentials, sines, and cosines.
+However, communication signals often switch on and off
+or arrive as short pulses. How can we solve equations
+with these inputs efficiently?
+
+This leads to our next topic: the \textbf{Laplace transform}.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Chapter 3: Laplace Transforms}
 
-
-
 \subsection{Transform, Solve, and Invert}
-\textbf{Main idea: Transforms turn differentiation into algebra while retaining the initial data.}
 
-Pierre-Simon Laplace used related integral methods
-in probability and mathematical physics in the late
-eighteenth and early nineteenth centuries.
-The streamlined transform technique we use today
-was systematized much later; Laplace did not
-work from our modern table of transforms.
+\textbf{Main idea: The Laplace transform turns a
+linear initial value problem into an algebraic equation.}
 
-% History: C. C. Gillispie, Pierre-Simon Laplace, 1749--1827
-% (Princeton University Press); see discussion of the
-% subsequent development of the Laplace transform.
+The French mathematician Pierre-Simon Laplace used
+related integral methods in probability and mathematical
+physics in the late eighteenth and early nineteenth
+centuries. The transform technique we use today
+was developed and systematized much later.
 
 The \textbf{Laplace transform} assigns a new function
 to $x(t)$:
@@ -426,109 +608,176 @@ and
 \mathcal{L}\{x''\}
 =s^2X(s)-sx(0)-x'(0).
 \]
-Derivatives become algebraic expressions involving
-$X(s)$, and the initial conditions enter directly.
+These formulas replace derivatives with algebraic
+expressions involving $X(s)$. They also incorporate
+the initial conditions directly.
+
+The procedure has three steps:
+\begin{enumerate}
+    \item \textbf{Transform} the differential equation.
+    \item \textbf{Solve} the algebraic equation for $X(s)$.
+    \item \textbf{Invert} the transform to recover $x(t)$.
+\end{enumerate}
 
 \begin{example}{
-Solve this IVP using the Laplace transform.
+Solve the initial value problem using the
+Laplace transform:
 \[
 x'+2x=1,\qquad x(0)=0.
 \]
 }
-The equation
+
+\textbf{Step 1. Transform.}
+Taking the Laplace transform of both sides gives
 \[
-(s+2)X=\frac1s.
+sX(s)-x(0)+2X(s)=\frac1s.
 \]
-Therefore,
+Using $x(0)=0$,
 \[
-X=\frac{1}{s(s+2)}
-=\frac12\left(\frac1s-\frac1{s+2}\right),
+(s+2)X(s)=\frac1s.
 \]
-so
+
+\textbf{Step 2. Solve for $X(s)$.}
+We obtain
+\[
+X(s)=\frac{1}{s(s+2)}.
+\]
+Partial fractions give
+\[
+X(s)=\frac12\left(\frac1s-\frac1{s+2}\right).
+\]
+
+\textbf{Step 3. Invert.}
+Using the standard transforms,
 \[
 \boxed{x(t)=\frac12(1-e^{-2t}).}
 \]
-An integrating factor would also solve this problem.
-The value of the transform method becomes especially
-clear when the input is piecewise or impulsive.
 \end{example}
 
 %----------------------------------------------------------------------
 \subsection{Switches and Impulses}
 
-\textbf{Main idea: Steps and impulses represent real switching and short-duration inputs.}
+\textbf{Main idea: The Laplace transform handles
+discontinuous and impulsive forcing in one calculation.}
 
 As telegraph and telephone networks expanded in the
-late nineteenth century, Oliver Heaviside studied
-electrical signals propagating through wires.
-His operational calculus replaced differentiation
-by algebraic manipulation, making transient circuit
-problems easier to tackle, though the rules still
-needed rigorous justification.
-
-% History: MacTutor biography of Oliver Heaviside;
-% "On Heaviside's contributions to transmission line theory"
-% (Philosophical Transactions A, 2018).
+late nineteenth century, the English scientist
+Oliver Heaviside studied electrical signals and
+developed operational methods for differential
+equations. His approach treated differentiation
+algebraically, although its justification required
+further work.
 
 Heaviside's original operational calculus was not
-identical to the Laplace-transform method we learned.
-However, both illustrate the same useful ambition:
-turn a differential equation into an algebraic problem.
+identical to our Laplace-transform method. However,
+both pursued the same goal: make differential
+equations easier to solve through algebra.
+
+Electrical switching provides a natural application.
+Turning on a voltage source changes the input suddenly,
+while a very short pulse can be modeled as an impulse.
 
 The \textbf{unit step function}
 \[
 H(t-a)
 \]
 describes an input that switches on at $t=a$.
+For $a>0$,
+\[
+\boxed{\mathcal{L}\{H(t-a)\}=\frac{e^{-as}}s.}
+\]
 
 The \textbf{Dirac delta}
 \[
 \delta(t-a)
 \]
-represents an idealized instantaneous impulse.
-It is not an ordinary function with a finite spike.
-The notation became widespread through Dirac's
-work in quantum mechanics in the twentieth century;
-impulse-like mathematical ideas are older than Dirac.
-
-% History: Stanford Encyclopedia of Philosophy,
-% "Quantum Theory and Mathematical Rigor," section on
-% Dirac's delta and his 1930 textbook.
-
-Their Laplace transforms are
+represents an idealized instantaneous impulse
+of unit strength. It is not an ordinary function
+with a finite spike. Paul Dirac popularized its use
+in quantum mechanics during the twentieth century,
+although related ideas appeared earlier.
+Its transform is
 \[
-\mathcal{L}\{H(t-a)\}=\frac{e^{-as}}{s},
-\qquad
-\mathcal{L}\{\delta(t-a)\}=e^{-as}.
+\boxed{\mathcal{L}\{\delta(t-a)\}=e^{-as}.}
 \]
 
-For example, in a series RLC circuit the charge $q$
-and current $i=q'$ satisfy
-\[
-Lq''+Rq'+\frac1Cq=V(t).
-\]
-A voltage $V_0H(t-a)$ models switching a source on
-at $t=a$. An ideal voltage impulse $J\delta(t-a)$
-models an extremely short pulse; it changes the
-inductor current by $J/L$ in the ideal circuit.
+Undetermined coefficients does not directly provide
+a single trial function for these inputs. For a
+piecewise forcing term, we can solve separate
+equations on separate intervals and match the
+solutions. The Laplace transform lets us account
+for the switching within one calculation.
 
-% OPTIONAL worked example if short on lecture time.
 \begin{example}{
-A series RL circuit has $L=1$, $R=2$, and $i(0)=0$.
-A 6-volt source switches on at $t=5$. Find $i(t)$.
+Solve the initial value problem
+\[
+x'+2x=H(t-5),\qquad x(0)=0.
+\]
+Compare the result with the previous example.
 }
-The equation is $i'+2i=6H(t-5)$.
-Transforming gives
+
+\textbf{Step 1. Interpret the forcing.}
+The input is zero before $t=5$ and one afterward:
 \[
-(s+2)I(s)=\frac{6e^{-5s}}s,\qquad
-I(s)=3e^{-5s}\left(\frac1s-\frac1{s+2}\right).
+H(t-5)=
+\begin{cases}
+0,&t<5,\\
+1,&t>5.
+\end{cases}
 \]
-Using the second shifting theorem,
+This is the same constant input as in the previous
+example, but it starts five time units later.
+
+\textbf{Step 2. Transform and solve.}
+Taking the Laplace transform gives
 \[
-\boxed{i(t)=3\bigl(1-e^{-2(t-5)}\bigr)H(t-5).}
+sX(s)-x(0)+2X(s)=\frac{e^{-5s}}s.
 \]
-The current is zero until the switch closes.
+Since $x(0)=0$,
+\[
+X(s)
+=\frac{e^{-5s}}{s(s+2)}
+=\frac12e^{-5s}
+\left(\frac1s-\frac1{s+2}\right).
+\]
+
+\textbf{Step 3. Apply the time-shifting rule.}
+Recall that
+\[
+\mathcal{L}^{-1}\{e^{-as}F(s)\}
+=H(t-a)f(t-a),
+\]
+where $f=\mathcal{L}^{-1}\{F\}$.
+
+The factor $e^{-5s}$ delays the previous response
+by five time units:
+\[
+\boxed{
+x(t)=\frac12
+\left(1-e^{-2(t-5)}\right)H(t-5).
+}
+\]
+Equivalently,
+\[
+x(t)=
+\begin{cases}
+0,&0\le t<5,\\[1mm]
+\displaystyle
+\frac12\left(1-e^{-2(t-5)}\right),&t\ge5.
+\end{cases}
+\]
+
+The solution remains zero until the input switches
+on. Afterward, it follows the same response as
+before, measured from the new starting time $t=5$.
 \end{example}
+
+The important difference is the type of input
+we can handle conveniently. Undetermined coefficients
+uses trial functions for particular forcing families.
+The Laplace transform incorporates initial conditions,
+switching times, and impulses into an algebraic
+calculation.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Chapter 4: Linear Systems}
@@ -542,17 +791,11 @@ The current is zero until the switch closes.
 
 \textbf{Main idea: Interacting quantities must be modeled together as a system.}
 
-Problems involving several interacting objects
-helped drive the development of differential equations.
-The eighteenth-century study of vibrations involved
-mathematicians such as Euler, Daniel Bernoulli,
-d'Alembert, and Lagrange. Their work on small
-oscillations and normal modes asked how coupled bodies
-move together. Celestial mechanics likewise required
-studying bodies that exert forces on one another.
+Imagine what happens when you a mass attached to a spring that is attached to another mass with a spring. Or, imagine a pendulum attached to another pendulum! In both of these examples there are two unknowns functions of time. The double spring has unknowns $x(t)$ and $y(t)$. The double pendulum has $\theta_1(t)$ and $\theta_2(t)$. The unknowns are inherently tied to each other. People began studying systems of differential equations. 
 
-The matrix notation below is modern shorthand for
-these coupled equations, not how eighteenth-century
+The eighteenth-century study of vibrations involved mathematicians such as Euler, Daniel Bernoulli, d'Alembert, and Lagrange. Their work on small oscillations and normal modes asked how coupled bodies move together. Celestial mechanics likewise required studying bodies that exert forces on one another.
+
+The matrix notation below is modern shorthand for these coupled equations, not how eighteenth-century
 mathematicians originally wrote them:
 \[
 \mathbf{x}'=A\mathbf{x}.
@@ -653,50 +896,56 @@ $x''+4x=0$. Its eigenvalues are the characteristic
 roots we found earlier.
 \end{example}
 
-% BLUE TRANSITION BOX: Understand Without a Formula
-% Linear systems let us connect formulas and pictures.
-% For nonlinear systems, the picture may be our main source of information.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Chapter 5: Nonlinear Systems}
 
-% SIDE NOTE: 9:38 | A Different Kind of Answer
-% a) Poincare studied the behavior of solutions.
-% b) Find equilibria and linearize nearby.
-% c) Local information does not determine the full portrait.
+\subsection{The Three-Body Problem}
 
-\subsection{Poincar\'e and Qualitative Questions}
+\textbf{Main idea: Qualitative techniques help us understand
+solutions even when explicit formulas are unavailable.}
 
-\textbf{Main idea: Geometry and stability can reveal behavior when explicit solutions are unavailable.}
+One of the great motivations for studying nonlinear systems
+came from celestial mechanics. Newton's laws explained the
+motion of two isolated bodies interacting through gravity.
+But what happens when we add a third body?
+For example, how do the Sun, Earth, and Moon move under
+their mutual gravitational attraction?
 
-Poincar\'e began a systematic study of trajectories
-defined by differential equations in the early 1880s.
-His later work on celestial mechanics, especially
-the three-body problem, showed how powerful that
-geometric viewpoint could be. Newton's laws gave
-the equations of interacting bodies, but not a
-general explicit formula for their motions.
-Poincar\'e instead studied the geometry of possible
-trajectories, periodic motion, and stability.
+This is the \textbf{three-body problem}. The physical laws
+are easy to state, but the resulting system of differential
+equations is nonlinear and remarkably difficult to solve.
+During the eighteenth century, Euler and Lagrange found
+special solutions: the bodies can remain on a line or
+at the vertices of an equilateral triangle.
+However, these special motions do not describe
+arbitrary initial conditions.
 
-% History: Poincare's "curves defined by differential
-% equations" memoirs (1880s) preceded his three-body work;
-% see the history of the three-body problem (1889 prize
-% and Methodes nouvelles, 1892--1899).
+In the late nineteenth century, French mathematician
+Henri Poincar\'e helped change the approach.
+Rather than only searching for explicit formulas,
+he studied the geometry and behavior of trajectories.
+His work on the three-body problem revealed complicated
+motion that helped lay the foundations of chaos theory.
 
-Instead of asking only for a solution formula,
-one could ask:
+The important lesson is that an explicit formula is
+not the only way to understand a solution.
+We can ask:
 \begin{itemize}
-    \item Does the motion remain bounded?
-    \item Does it approach an equilibrium?
-    \item Does it repeat?
-    \item What happens after a small change
-    in the initial condition?
+    \item Where are the equilibria?
+    \item Do nearby solutions approach an equilibrium
+    or move away?
+    \item Do solutions repeat, remain bounded,
+    or escape?
 \end{itemize}
 
-This viewpoint brings us back to the phase lines
-from Chapter 1, but now several quantities
-can change together.
+These questions reflect the approach we used in Chapter 5.
+We found equilibria, used linearization to sketch nearby
+trajectories, and combined that information with
+nullclines or conserved quantities to understand more
+of the phase portrait. Even when we could not solve the equations explicitly,
+we could still explain what their solutions do.
+
 
 %----------------------------------------------------------------------
 \subsection{Linearization Connects Two Chapters}
