@@ -86,7 +86,7 @@ Here, $x_h$ is the \textbf{general homogeneous solution},
 and $x_p$ is a \textbf{particular solution}: any one
 solution of the nonhomogeneous equation.
 
-\paragraph{Step 1. Find the homogeneous solution.}
+\examplestep{Step 1. Find the homogeneous solution.}
 Temporarily set the forcing term to zero:
 \[
 x'+2x=0.
@@ -96,7 +96,7 @@ The general solution is
 x_h(t)=Ce^{-2t}.
 \]
 
-\paragraph{Step 2. Choose a trial function.}
+\examplestep{Step 2. Choose a trial function.}
 Since the forcing term is $9e^t$, we guess a form for the particular solution
 \[
 x_p(t)=Ae^t,
@@ -104,7 +104,7 @@ x_p(t)=Ae^t,
 where $A$ is an unknown coefficient. Differentiating $e^t$
 preserves its form, so this is a reasonable guess.
 
-\paragraph{Step 3. Determine the coefficient.}
+\examplestep{Step 3. Determine the coefficient.}
 Substitute the trial function into the nonhomogeneous equation:
 \begin{align*}
 x_p'+2x_p&=9e^t\\
@@ -113,7 +113,7 @@ Ae^t+2Ae^t&=9e^t\\
 \end{align*}
 Thus, $A=3$ and $x_p(t)=3e^t$.
 
-\paragraph{Step 4. Combine the two pieces.}
+\examplestep{Step 4. Combine the two pieces.}
 The general solution is
 \[
 \boxed{x(t)=x_h(t)+x_p(t)=Ce^{-2t}+3e^t.}
@@ -395,7 +395,7 @@ exponential, and a wave, combine their trial forms.
 After expanding, give every distinct term its own
 unknown coefficient.
 
-\paragraph{Polynomial times exponential.}
+\examplestep{Polynomial times exponential.}
 For a forcing term such as
 \[
 f(t)=4te^{2t},
@@ -405,7 +405,7 @@ use a full linear polynomial multiplied by the exponential:
 x_p(t)=(At+B)e^{2t}.
 \]
 
-\paragraph{Exponential times wave.}
+\examplestep{Exponential times wave.}
 For
 \[
 f(t)=e^{-3t}\sin 2t,
@@ -415,7 +415,7 @@ include both sine and cosine:
 x_p(t)=e^{-3t}(A\cos 2t+B\sin 2t).
 \]
 
-\paragraph{Polynomial times wave.}
+\examplestep{Polynomial times wave.}
 For
 \[
 f(t)=t\cos t,

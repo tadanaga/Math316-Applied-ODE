@@ -218,14 +218,14 @@ Find the general solution to the DE using the method of integrating factors
 x' = e^{-t}-2x.
 \]
 }
-\paragraph{Step 1: Put DE in normal form.}
+\examplestep{Step 1: Put DE in normal form.}
 
 \begin{align*}
 x' &= e^{-t}-2x\\
 x' + 2x &= e^{-t}
 \end{align*}
 
-\paragraph{Step 2: Find the integrating factor.}
+\examplestep{Step 2: Find the integrating factor.}
 
 \begin{align*}
 \mu &= e^{\int p \,dt}\\
@@ -233,21 +233,21 @@ x' + 2x &= e^{-t}
     &= e^{2t}.
 \end{align*}
 
-\paragraph{Step 3: Multiply both sides by $\mu$ and rewrite the LHS.}
+\examplestep{Step 3: Multiply both sides by $\mu$ and rewrite the LHS.}
 
 \begin{align*}    
 e^{2t}(x' + 2x )&= e^{2t}e^{-t}\\
 (e^{2t}x)' &= e^{t}
 \end{align*}
 
-\paragraph{Step 4: Integrate both sides.}
+\examplestep{Step 4: Integrate both sides.}
 
 \begin{align*}    
 \int (e^{2t}x)'dt &= \int e^{t}\,dt\\
 e^{2t}x &=e^{t} + C.
 \end{align*}
 
-\paragraph{Step 5: Divide by $\mu$.}
+\examplestep{Step 5: Divide by $\mu$.}
 \begin{align*}
     x &= \frac{e^t +C}{e^{2t}}\\
       &= e^{-t} + Ce^{-2t}
@@ -272,7 +272,7 @@ x(1)=0.
 \end{dcases}
 \]
 }
-\paragraph{Step 1: Put DE in normal form.}
+\examplestep{Step 1: Put DE in normal form.}
 Since the initial time is $t=1$, we work on $t>0$.
 \begin{align*}
 tx' &= x + t^3\\
@@ -280,7 +280,7 @@ tx'-x &=  + t^3\\
 x'+\underbrace{\left(-\frac{1}{t}\right)}_{p(t)}x &=   t^2.
 \end{align*}
 
-\paragraph{Step 2: Find the integrating factor.}
+\examplestep{Step 2: Find the integrating factor.}
 \begin{align*}
     \mu &= e^{\int p\,dt}\\
      &= e^{\int -\frac{1}{t}\,dt}\\
@@ -288,25 +288,25 @@ x'+\underbrace{\left(-\frac{1}{t}\right)}_{p(t)}x &=   t^2.
 \end{align*}
 Don't include $+C$ when calculating $\mu$. 
 
-\paragraph{Step 2: Multiply the equation by $\mu$, and rewrite the LHS.}
+\examplestep{Step 2: Multiply the equation by $\mu$, and rewrite the LHS.}
 \begin{align*}
    \frac{1}{t}( x'-\frac{1}{t}x) &= \frac{1}{t}(t^2)          & \\
 \frac{d}{dt}\!\left(\frac{x}{t}\right) &=t
 \end{align*}
 
-\paragraph{Step 3: Integrate both sides.}
+\examplestep{Step 3: Integrate both sides.}
 \begin{align*}
    \int \frac{d}{dt}\!\left(\frac{x}{t}\right)\,dt &=\int t\,dt\\
 \frac{x}{t} &=\frac{1}{2}t^2 + C.
 \end{align*}
 This is the step where you include $+C$.
 
-\paragraph{Step 4: Solve for $x(t)$.}
+\examplestep{Step 4: Solve for $x(t)$.}
 \[
 x(t) = \frac{1}{2}t^3 + Ct.
 \]
 
-\paragraph{Step 5: Apply the initial condition.}
+\examplestep{Step 5: Apply the initial condition.}
 Using $x(1)=0$,
 \[
 0 = \frac{1}{2} + C
@@ -327,30 +327,30 @@ Find the general solution to the DE
 x' = 2e^{-t} - 3x.
 \]
 }
-\paragraph{Step 1: Put the DE in normal form.}
+\examplestep{Step 1: Put the DE in normal form.}
 \begin{align*}
 x' &= 2e^{-t} - 3x\\
 x' + \underbrace{(3)}_{p}x &= 2e^{-t}.
 \end{align*}
-\paragraph{Step 2: Compute the integrating factor.} 
+\examplestep{Step 2: Compute the integrating factor.} 
 \[
 \mu(t)=e^{\int p(t)\,dt}=e^{\int 3\,dt}=e^{3t}.
 \]
 
-\paragraph{Step 3: Multiply the DE by $\mu(t)$, then rewrite the LHS as the total derivative.} 
+\examplestep{Step 3: Multiply the DE by $\mu(t)$, then rewrite the LHS as the total derivative.} 
 \begin{align*}
     x' + 3x &= 2e^{-t}\\
     e^{3t}\,(x' + 3x) &= 2e^{-t}\,e^{3t}\\
 (e^{3t}\,x)' &= 2e^{2t}.
 \end{align*}
 
-\paragraph{Step 4: Integrate both sides.}
+\examplestep{Step 4: Integrate both sides.}
 \begin{align*}
 \int (e^{3t}\,x)'\,dt &= \int 2e^{2t}\,dt\\
 e^{3t}\,x &= e^{2t}+C
 \end{align*}
 
-\paragraph{Step 5: Solve for $x$.}
+\examplestep{Step 5: Solve for $x$.}
 \begin{align*}    
 e^{3t}\,x &= e^{2t}+C\\
 x&=e^{-t}+Ce^{-3t}.

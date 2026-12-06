@@ -275,6 +275,14 @@
     }{\textcolor{notesmuted}{\small Work space}\par\vspace{\solutionheight}}
   \end{tcolorbox}
 }{}
+
+% ---- Step labels inside worked examples ----
+% Use ordinary paragraphs rather than sectioning commands.
+\NewDocumentCommand{\examplestep}{m}{%
+  \par\addvspace{0.6\baselineskip}%
+  \noindent\textbf{#1}\par\nobreak
+}
+
 %---- Answers and work space ------------------------------------------
 % \answer{...} content disappears when showanswer is false.
 % Keep the question outside \answer so it remains visible.

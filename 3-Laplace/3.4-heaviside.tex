@@ -474,11 +474,11 @@ Find the transform
 \mathcal L[(t-3)^2H(t-3)].
 \]
 }
-\paragraph{Step 1.} Write down the formula.
+\examplestep{Step 1.} Write down the formula.
 \[
 \mathcal L[(t-3)^2H(t-3)] =\mathcal{L}\left[H(t-a)f(t-a)\right] =e^{-as}F(s).
 \]
-\paragraph{Step 2.} Identify the shift $a$ and the base transform. By comparison, 
+\examplestep{Step 2.} Identify the shift $a$ and the base transform. By comparison, 
 \begin{align*}    
 \mathcal L[H(t-3)(t-3)^2] &=\mathcal{L}\left[H(t-a)f(t-a)\right]
 \end{align*}
@@ -488,7 +488,7 @@ f(t)=t^2,
 \qquad
 F(s)=\mathcal L[t^2]=\frac{2}{s^3}.
 \]
-\paragraph{Step 3.} Substitute.
+\examplestep{Step 3.} Substitute.
 \[
 \mathcal L[(t-3)^2H(t-3)] =e^{-as}F(s)
 =e^{-3s}F(s)
@@ -506,7 +506,7 @@ $$
 x(t)=\underbrace{e^{3t}}_{\text{shift 0}}\underbrace{H(t-2)}_{\text{shift 2}} 
 $$
 the shifts do not match. There are two options to deal with this:
-\paragraph{Option 1:} Rewrite the exponential so that
+\examplestep{Option 1:} Rewrite the exponential so that
 its shift matches the step function:
 \begin{align*}
 e^{3t}H(t-2)
@@ -520,7 +520,7 @@ $F(s)=1/(s-3)$. Applying the switching property,
 &=e^6e^{-2s}\mathcal L[e^{3t}]\\
 &=\boxed{\frac{e^{-2s+6}}{s-3}.}
 \end{align*}
-\paragraph{Option 2:} Since this occurs frequently, you can use this convenient formula 
+\examplestep{Option 2:} Since this occurs frequently, you can use this convenient formula 
 \[
 \boxed{
 \mathcal L[f(t)H(t-a)]
@@ -600,20 +600,20 @@ e^{-2s}\frac{2}{s^2+49}
 \right].
 \]
 }
-\paragraph{Step 1.} Write down the formula.
+\examplestep{Step 1.} Write down the formula.
 \[
 \mathcal L^{-1}\left[
 e^{-2s}\frac{2}{s^2+49}
 \right]=\mathcal L^{-1}[e^{-as}F(s)]
 =H(t-a)f(t-a).
 \]
-\paragraph{Step 2.} Identify the delay $a$ and the
+\examplestep{Step 2.} Identify the delay $a$ and the
 base function. By comparison,
 \[
 a=2,\qquad F(s)=\frac{2}{s^2+49}\quad \implies\quad  f(t)=\mathcal L^{-1}\left[\frac{7}{7}\frac{2}{s^2+49}\right]
 =\frac{2}{7}\sin7t.
 \]
-\paragraph{Step 3.} Substitute.
+\examplestep{Step 3.} Substitute.
 \[
 x(t)=H(t-2)f(t-2)
 =\boxed{\frac{2}{7}\sin(7(t-2))H(t-2).}
@@ -673,13 +673,13 @@ We will do this in the next lecture. Naturally, we solve this equation with Lapl
 % \right].
 % \]
 % }
-% \paragraph{Step 1.} Write down the formula.
+% \examplestep{Step 1.} Write down the formula.
 % \[
 % \mathcal L^{-1}[e^{-as}F(s)]
 % =H(t-a)f(t-a).
 % \]
 
-% \paragraph{Step 2.} Identify the delay $a$ and the
+% \examplestep{Step 2.} Identify the delay $a$ and the
 % base function. By comparison,
 % \[
 % a=3,\qquad F(s)=\frac1{s(s+1)}.
@@ -691,7 +691,7 @@ We will do this in the next lecture. Naturally, we solve this equation with Lapl
 % f(t)=1-e^{-t}.
 % \]
 
-% \paragraph{Step 3.} Substitute.
+% \examplestep{Step 3.} Substitute.
 % \[
 % x(t)=H(t-3)f(t-3)
 % =\boxed{\bigl(1-e^{-(t-3)}\bigr)H(t-3).}

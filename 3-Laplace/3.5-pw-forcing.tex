@@ -126,7 +126,7 @@ p'=0.1p-30H(t-5),\qquad p(0)=100.
 \]
 }
 
-\paragraph{Step 1. Solve for $p_1$.}
+\examplestep{Step 1. Solve for $p_1$.}
 Before harvesting,
 \[
 p_1'=0.1p_1,\qquad p_1(0)=100,
@@ -137,7 +137,7 @@ p_1(t)=100e^{0.1t},
 \qquad p_1(5)=100e^{1/2}.
 \]
 
-\paragraph{Step 2. Solve for $p_2$.}
+\examplestep{Step 2. Solve for $p_2$.}
 The second sub-problem is
 \[
 p_2'-0.1p_2=-30,\qquad p_2(5)=100e^{1/2}.
@@ -159,7 +159,7 @@ p_2(t)=100e^{0.1t}
 +300\bigl(1-e^{0.1(t-5)}\bigr).
 \]
 
-\paragraph{Step 3. Combine $p_1$ and $p_2$.}
+\examplestep{Step 3. Combine $p_1$ and $p_2$.}
 Use each solution on its corresponding interval:
 \[
 \boxed{
@@ -189,7 +189,7 @@ p'=0.1p-30H(t-5),\qquad p(0)=100.
 Write the answer using Heaviside notation and in piecewise form.
 }
 
-\paragraph{Step 1. Transform and solve for $P(s)$.}
+\examplestep{Step 1. Transform and solve for $P(s)$.}
 Let $P(s)=\mathcal L[p(t)]$. Taking transforms gives
 \[
 sP(s)-100=0.1P(s)-30\frac{e^{-5s}}{s}.
@@ -201,7 +201,7 @@ P(s)=\frac{100}{s-0.1}
 \underbrace{\frac{1}{s(s-0.1)}}_{G(s)}.
 \]
 
-\paragraph{Step 2. Find the inverse of the rational part.}
+\examplestep{Step 2. Find the inverse of the rational part.}
 Ignore the $-30e^{-5s}$ factor for the time being, and focus on the rational factor $G(s)$. Using partial fractions,
 \[
 G(s)=-\frac{10}{s}+\frac{10}{s-0.1},
@@ -212,7 +212,7 @@ g(t)=\mathcal L^{-1}[G(s)]
 =10\bigl(e^{0.1t}-1\bigr).
 \]
 
-\paragraph{Step 3. Find the full inverse.}
+\examplestep{Step 3. Find the full inverse.}
 The switching property gives
 \[
 p(t)=100e^{0.1t}-30H(t-5)g(t-5).
@@ -294,7 +294,7 @@ Write the solution using Heaviside notation and in
 piecewise form.
 }
 
-\paragraph{Step 1. Transform the entire DE and solve for $X$.}
+\examplestep{Step 1. Transform the entire DE and solve for $X$.}
 \begin{align*}
    \mathcal{L}\left[  x''-x \right] &= \mathcal{L}\left[2\cos(t-2)H(t-2)\right] \\
 s^2X(s)-sx(0)-x'(0)-X(s) &=e^{-2s}\frac{2s}{s^2+1}\\
@@ -308,7 +308,7 @@ e^{-2s}
 \end{align*}
 Ignore $e^{-2s}$ for now, and focus on $X_1$ and $X_2$.
 
-\paragraph{Step 2. Invert the rational part.}
+\examplestep{Step 2. Invert the rational part.}
 I'll leave it as an exercise for you to verify the following partial fraction decomposition
 \[
 X_1(s)=\frac{1}{2(s-1)}+\frac{1}{2(s+1)},
@@ -328,7 +328,7 @@ x_1(t)=\mathcal L^{-1}[X_1(s)]
 x_2(t)=\mathcal L^{-1}[X_2(s)]
 =\frac12e^t+\frac12e^{-t}-\cos t.
 \]
-\paragraph{Step 3. Find the full inverse.}
+\examplestep{Step 3. Find the full inverse.}
 At this point, bring $e^{-2s}$ back into the picture. We need to utilize the switch property to find the full inverse:
 \begin{align*}
     x(t)&=\mathcal{L}^{-1}\left[ X_1(s) +e^{-2s}X_2(s)\right]\\
@@ -337,7 +337,7 @@ At this point, bring $e^{-2s}$ back into the picture. We need to utilize the swi
         \frac12e^t+\frac12e^{-t}+H(t-2)\left(\frac12e^{(t-2)}+\frac12e^{-(t-2)}-\cos (t-2)\right)}
 \end{align*}
 
-% \paragraph{Step 4. Write the answer in piecewise form.}
+% \examplestep{Step 4. Write the answer in piecewise form.}
 % Before $t=2$, the Heaviside term is zero.
 % Afterward, it adds $g(t-2)$:
 % \[
@@ -480,7 +480,7 @@ Use convolution to find
 Do not leave your answer in terms of integrals.
 }
 
-\paragraph{Step 1. Identify the two factors.}
+\examplestep{Step 1. Identify the two factors.}
 Write
 \[
 \frac{1}{s(s^2+4)}
@@ -489,7 +489,7 @@ Write
 \underbrace{\frac1{s^2+4}}_{G(s)}.
 \]
 
-\paragraph{Step 2. Find the inverse transforms.}
+\examplestep{Step 2. Find the inverse transforms.}
 From the transform table,
 \[
 f(t)=1,
@@ -497,7 +497,7 @@ f(t)=1,
 g(t)=\frac12\sin2t.
 \]
 
-\paragraph{Step 3. Evaluate the convolution integral.}
+\examplestep{Step 3. Evaluate the convolution integral.}
 Using $f(t-\tau)=1$ and
 $g(\tau)=\frac12\sin2\tau$,
 \begin{align*}
@@ -529,7 +529,7 @@ x''+9x=e^{-t^2},\qquad x(0)=1,\quad x'(0)=0.
 You may leave the answer as a convolution integral.
 }
 
-\paragraph{Step 1. Transform the DE.}
+\examplestep{Step 1. Transform the DE.}
 Let $X(s)=\mathcal L[x(t)]$ and denote the transform
 of the forcing by
 \[
@@ -541,13 +541,13 @@ Taking transforms and using the initial conditions gives
 s^2X(s)-s+9X(s)=F(s).
 \]
 
-\paragraph{Step 2. Solve for $X(s)$.}
+\examplestep{Step 2. Solve for $X(s)$.}
 \[
 X(s)=\frac{s}{s^2+9}
 +\underbrace{\frac{1}{s^2+9}}_{G(s)}F(s).
 \]
 
-\paragraph{Step 3. Invert using convolution.}
+\examplestep{Step 3. Invert using convolution.}
 The first term has inverse $\cos3t$. For the product,
 we know both base functions:
 \[

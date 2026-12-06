@@ -197,7 +197,7 @@ A fish population follows logistic growth with an intrinsic growth rate $r=0.4$ 
 Suppose the initial population of fish is $P(0)=2000$. What happens to the population in the long run? What if the initial population is $12000$?
 }
 
-\paragraph{Set up the model.} This is a logistic model with $r=0.4$ per year and $K=10000$ fish. The initial condition is $P(0)=2000$ fish. We may write the model as the following IVP: 
+\examplestep{Set up the model.} This is a logistic model with $r=0.4$ per year and $K=10000$ fish. The initial condition is $P(0)=2000$ fish. We may write the model as the following IVP: 
 $$
 \begin{dcases}
     P' = 0.4\,P\left(1-\tfrac{P}{10000}\right)\\
@@ -206,7 +206,7 @@ $$
 $$
 We can solve this equation, but we will instead use the graphical methods that we learned on Day 06.
 
-\paragraph{Find the equilibria and their stability}
+\examplestep{Find the equilibria and their stability}
 The equilibria can be found by setting the RHS equal to zero and solving for $P$:
 \begin{align*}
      f(P)&=0.4\,P\left(1-\tfrac{P}{10000}\right)\\
@@ -245,7 +245,7 @@ populations are not physically meaningful, we only consider $P\geq0$.
 
 The phase line shows that $P^*=0$ is unstable and $P^*=10000$ is stable.
 
-\paragraph{Interpret the solutions.}
+\examplestep{Interpret the solutions.}
 If $P(0)=2000$ fish, then $0<P_0<10000$, 
 so $P'>0$ and the population increases toward $10000$. If $P(0)=12000$, then $P_0>10000$, so $P'<0$ and the population decreases toward $10000$. The solution curves are plotted below. 
 
@@ -439,12 +439,12 @@ Thus, the equilibrium $P^*=\frac{h}{r}$ acts as a \textbf{critical population th
 % \subsection{Example}
 % Suppose a fish farm has a population that grows intrinsically by $20\%$ per month. The farmers plan to harvest the fish at a rate 100 fish per week. Write a model for the fish population and describe the long-term effects of harvesting based on the initial population of fish.
 
-% \paragraph{Write the model.}
+% \examplestep{Write the model.}
 % We let $P(t)$ = population of fish at $t$ months. The intrinsic growth rate is $r=0.2$ per month. The harvesting rate is given in $h=$100 fish per week. This has to converted to fish per months. Multiplying by four gives $h=400$ fish per month. Therefore, the model is 
 % $$
 % P' = 0.2\,P\,-400.
 % $$
-% \paragraph{Equilibria and Stability.} 
+% \examplestep{Equilibria and Stability.} 
 % The autonomous DE has only one equilibrium at $P^* = 400/0.2 =2000$. The RHS $f(P)=0.2 P-400$ is just a straight line. The $P'$ versus $P$ graph is plotted below. On the same plot, we can draw the phase line. The graph shows that $P'$ is negative for $P<2000$ and positive for $P>2000$ which makes $P^*=2000$ an unstable equilibrium.
 % \begin{figure}[H]
 %     \centering
@@ -469,7 +469,7 @@ Thus, the equilibrium $P^*=\frac{h}{r}$ acts as a \textbf{critical population th
 % \end{scope}
 % \end{tikzpicture}\caption{This is the $P'$ vs. $P$ graph and phase line combined in one. The one equilibrium point $P^*=2000$ is unstable.}
 % \end{figure}
-% \paragraph{Interpretation}
+% \examplestep{Interpretation}
 % According to this model, one of two things can happen. If the fish population is under 2000, then the fish population will be driven to extinction. The farmers would be sad if this happened. They should wait for the fish population to grow above $P=2000$ before they begin harvesting the fish. 
 
 % If the fish population is over $2000$ fish, then the farmers can harvest them sustainably. However, the phase line indicates that the fish population grows unboundedly! (Nice! Infinite fish!) This is obviously not realistic. It might be a realistic model for a short time span. If we want a more realistic model, some adjustments are needed.

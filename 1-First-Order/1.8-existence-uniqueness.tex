@@ -304,7 +304,7 @@ has a unique solution on some time interval containing $t_0$.
 \end{theorem}
 In plain English: "If the RHS $f(t,x)$ is nice enough at $(t_0,x_0)$, then we expect a unique solution, but we don't know if it blows up." More technically, the theorem gives us conditions that guarantee existence and uniqueness near the initial point. However, it does not tell us the maximal interval of existence.
 
-\paragraph{Partial Derivatives} Note that $\frac{\partial }{\partial x}f(t,x)$ represents the \textbf{partial derivative} of $f$ with respect to $x$. To find the partial derivative $f_x(t,x)$, treat all $t$ terms like constants and then take the regular $x$ derivative. For example,
+Note that $\frac{\partial }{\partial x}f(t,x)$ represents the \textbf{partial derivative} of $f$ with respect to $x$. To find the partial derivative $f_x(t,x)$, treat all $t$ terms like constants and then take the regular $x$ derivative. For example,
 $$
 \frac{\partial}{\partial x}(3tx^2 + (tx)^2)= 6tx +2xt^2.
 $$
@@ -624,70 +624,5 @@ It is perfectly possible that
 This is not a failure of the theorem. The endpoint $t=2$ is not contained
 in the open interval $I$, so the theorem makes no claim about what happens
 there. 
-
-% \begin{example}[]{
-% Consider
-% \[
-% x' + (\ln t)x = t,\qquad x(1)=3.
-% \]
-% }
-% Here $p(t)=\ln t$ is only defined for $t>0$.
-% Thus the largest open interval containing $t_0=1$ is
-% \[
-% \boxed{(0,\infty).}
-% \]
-% \end{example}
-
-% \section{Table}
-% Here is a table that summarizes the two theorems.
-% \begin{table}[H]
-% \centering
-% \renewcommand{\arraystretch}{1.35}
-% \begin{tabular}{|p{4.2cm}|p{5.1cm}|p{5.1cm}|}
-% \hline
-
-% & \textbf{General IVP Theorem} 
-% & \textbf{Linear IVP Theorem} \\ \hline
-
-% Type of equation 
-% & $x' = f(t,x)$ 
-% &  $x' + p(t)x = q(t)$ \\ \hline
-
-% Conditions on RHS 
-% & $f(t,x)$ and $\partial f/\partial x$ continuous 
-% & $p(t)$ and $q(t)$ continuous \\ \hline
-
-% What is guaranteed? 
-% & Existence and uniqueness 
-% & Existence, uniqueness, and interval of existence \\ \hline
-
-% Interval of existence 
-% & Some (unknown) interval around $t_0$ 
-% & Entire interval where $p(t),q(t)$ are continuous \\ \hline
-
-% Does it prevent blow-up? 
-% & No 
-% & Yes (within the interval) \\ \hline
-
-% Can the solution fail later? 
-% & Yes 
-% & Only at coefficient singularities \\ \hline
-
-% Typical conclusion 
-% & ``A unique solution exists locally somewhere in this region'' 
-% & ``A unique solution exists on this whole interval'' \\ \hline
-
-% How to find the interval 
-% & Not specified by the theorem 
-% & Find the domain of $p(t)$ and $q(t)$ \\ \hline
-
-% Common failure modes 
-% & Non-uniqueness, blow-up, short lifespan 
-% & Coefficient singularities only \\ \hline
-
-% \end{tabular}
-
-% \end{table}
-
 
 \end{document}

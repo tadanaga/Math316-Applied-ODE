@@ -114,7 +114,7 @@ You pour a freshly brewed cup of coffee at $200^\circ$F.
 The coffee cools down with a heat coefficient of $h=0.08$ per minute as you sip on the coffee in room temperature  70\degree F. You do not want the coffee to reach 120\degree F, at which point the flavors become muted and flat. How long do you have to drink the coffee? 
 }
 
-\paragraph{Step 1: Set up the model.} We let $T(t)$ be the temperature of the coffee after $t$ minutes. Let $T_e=70\degree$F be the room temperature. By Newton’s law of cooling, the temperature $T(t)$ satisfies
+\examplestep{Step 1: Set up the model.} We let $T(t)$ be the temperature of the coffee after $t$ minutes. Let $T_e=70\degree$F be the room temperature. By Newton’s law of cooling, the temperature $T(t)$ satisfies
 \[
 \begin{aligned}
 \frac{dT}{dt} &= -h\bigl(T - T_e\bigr)\\
@@ -122,7 +122,7 @@ The coffee cools down with a heat coefficient of $h=0.08$ per minute as you sip 
 \end{aligned}
 \]
 with the initial condition $T(0)=200\degree$F. 
-\paragraph{Step 2: Solve the model.} The DE can be solved with integrating factors or by separation. Let's do separation:
+\examplestep{Step 2: Solve the model.} The DE can be solved with integrating factors or by separation. Let's do separation:
 \begin{align*}
 \frac{dT}{dt} &= -0.08\bigl(T - 70\bigr)\\
 \frac{dT}{T - 70} &= -0.08\,dt\\    
@@ -141,7 +141,7 @@ Thus the temperature of the coffee is
 T(t) = 70 + 130e^{-0.08t}.
 }
 \]
-\paragraph{Step 3: Use the solution.}
+\examplestep{Step 3: Use the solution.}
 We now solve for the time when $T(t)=120$:
 \begin{align*}
 120 &= 70 + 130e^{-0.08t} \\
@@ -153,7 +153,7 @@ t &= -\frac{1}{0.08}\ln\!\left(\frac{50}{130}\right) \approx 11.94.
 You have about 12 minutes to finish your coffee before it reaches $120\degree$.
 \end{example}
 
-% \paragraph{Remark:} The solution to the model is an exponential decay $T(t) = 70 + 130e^{-0.08t}$. The solution curve $T(t)$ starts at $T_0=200$ and decays down to the room temperature $T_e=70$. There is a horizontal asymptote at $T=T_e$. The temperature of the coffee will never fall below $70\degree$F.
+% \examplestep{Remark:} The solution to the model is an exponential decay $T(t) = 70 + 130e^{-0.08t}$. The solution curve $T(t)$ starts at $T_0=200$ and decays down to the room temperature $T_e=70$. There is a horizontal asymptote at $T=T_e$. The temperature of the coffee will never fall below $70\degree$F.
 
 %-------------------------------------------------------------
 % \subsection{General Heat Transfer}
@@ -330,7 +330,7 @@ Generally, we are interested in any scenario in which a contaminated fluid enter
 
 \subsection{Setup}
 
-\paragraph{Assumptions}
+\examplestep{Assumptions}
 \begin{itemize}
     \item There is a mixing tank with a fixed volume of fluid.
     \item The mixing tank receives fluid from a source tank with a fixed concentration.
@@ -338,7 +338,7 @@ Generally, we are interested in any scenario in which a contaminated fluid enter
     \item Incoming fluid mixes \underline{instantly} with the fluid in the tank.
 \end{itemize}
 
-\paragraph{Quantities and SI Units}
+\examplestep{Quantities and SI Units}
 The goal is to determine 
 $$C(t)  \;(\text{units }kg/m^3)$$
 which represents the concentration of the substance in the mixing tank at time $t$. These are the other fixed parameters
@@ -554,7 +554,7 @@ A factory pumps brine into a mixing tank that initially contains pure water. The
 }
 
 
-\paragraph{Step 1: Set up the model.}
+\examplestep{Step 1: Set up the model.}
 \[
 C'=\frac{20}{1000}(80-C)=\frac{1}{50}(80-C)
 =1.6-\frac{1}{50}C,
@@ -566,7 +566,7 @@ Rewrite in linear form:
 C' + \frac{1}{50}C = 1.6.
 \]
 
-\paragraph{Step 2: Solve the model.}
+\examplestep{Step 2: Solve the model.}
 Using the integrating factor $\mu(t)=e^{t/50}$,
 \[
 \frac{d}{dt}\left(e^{t/50}C\right)=1.6e^{t/50}.
@@ -592,7 +592,7 @@ C(t)=80\left(1-e^{-t/50}\right)\ \text{g/L}.
 }
 \]
 
-\paragraph{Step 3: Use the solution.}
+\examplestep{Step 3: Use the solution.}
 Set $C(t)=10$:
 \begin{align*}
 10 &= 80\left(1-e^{-t/50}\right)\\
@@ -611,7 +611,7 @@ In previous mixing problems, we assumed that fluid enters and leaves the tank at
 
 \subsection*{The New Setup}
 Consider the chemostat model for the concentration of material in the tank at time $t$. This time we assume that the speed of the fluid coming into the tank is slower than the speed of the fluid going out of the tank. We again assume that the incoming fluid mixes instantly with the fluid in the tank. We will assume that the tank has some initial volume of fluid. Here are the parameters:
-\paragraph{Variables and SI Units}
+\examplestep{Variables and SI Units}
 \begin{itemize}
     \item $V(t)$ ($m^3$) = volume of fluid in the tank.
     \item $V_0$  $(m^3)$ = initial volume of fluid. 
