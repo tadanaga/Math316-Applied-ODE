@@ -397,8 +397,7 @@ To apply the theorem:
     $$
     To apply this theorem, we need an open rectangle around the initial point where both $f$ and $f_x$ are continuous. No such rectangle contains $(0,0)$, so the theorem gives no conclusion. Failure of a hypothesis does not prove nonuniqueness. Here, nonuniqueness follows directly from two different solutions: $x(t)=0$ and the function equal to $0$ for $t\le0$ and $t^2$ for $t\ge0$. Both satisfy the DE and $x(0)=0$.
 
-\begin{figure}[H]
-\centering
+\begin{center}
 \begin{tikzpicture}[scale=0.95]
     % shade admissible rectangle R = (-inf,inf) x (0,inf) in the viewing window
     \fill[gray!20] (-3,0) rectangle (3,3);
@@ -426,11 +425,10 @@ To apply the theorem:
     \node[align=center] at (-1.7,1.2) {\small need $(t_0,x_0)$\\ \small strictly inside $R$};
     \draw[->] (-0.7,0.7) --(-0.1,0.1);
 \end{tikzpicture}
-
-\end{figure}
+\end{center}
+\end{example}
 
     
-\end{example}
 
     
 
@@ -482,8 +480,8 @@ Equivalently, the acceptable initial conditions form the region
 \cup
 \{(t,x):x>1,\ t>2\}.
 \]
-\begin{figure}[H]
-\centering
+\begin{center}
+    
 \begin{tikzpicture}[scale=0.90]
     % axes
     \draw[->,thick] (-4.2,0) -- (4.6,0) node[right] {$t$};
@@ -514,10 +512,8 @@ Equivalently, the acceptable initial conditions form the region
 
     \fill (3.1,2.0) circle (2pt);
     \node[right] at (3.1,2.0) {\small $(t_0,x_0)$};
-
 \end{tikzpicture}
-
-\end{figure}
+\end{center}
 \end{example}
 
 
