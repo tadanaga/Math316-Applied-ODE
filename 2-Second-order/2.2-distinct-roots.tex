@@ -36,7 +36,7 @@ A general second-order DE has the form
 \[
 F(x,x',x'',t)=0.
 \]
-This is a very broad class of equations and, in general, they can be difficult to solve. We will simplify the problem by making two assumptions: the DE is \textit{linear} and has \textit{constant coefficients}. Thus, we will focus on equations of the form
+This is a very broad class of equations and, in general, they can be difficult to solve. We will simplify the problem by making three assumptions: the DE is \textit{linear}, has \textit{constant coefficients}, and is \textit{homogeneous}. Thus, we will focus on equations of the form
 \[
 ax''+bx'+cx=0,
 \]
@@ -76,7 +76,7 @@ This is a powerful result. It tells us three things:
 Thus, for any choice of $t_0,x_0,$ and $v_0$, and any constants $a,b,c$ with $a\neq0$, the problem is well-defined and has exactly one solution. Our task is to figure out how to find it.
 
 \subsection{The Method}
-We have learned the antiderivative method, separation of variables, and integrating factors for first order differential equations. However, none of these techniques will help us solve the second order equation. We need a new method called the \textbf{characteristic equation method}. We guess a solution of the form 
+We have learned the antiderivative method, separation of variables, and integrating factors for first order differential equations. These techniques do not directly give a general method for the second-order equations considered here. We need a new method called the \textbf{characteristic equation method}. We guess a solution of the form
 $$
     x = e^{\lambda t}
 $$
@@ -240,7 +240,7 @@ is called an \textbf{ansatz}. This is a German word for "approach" or "starting 
         \left(a\lambda^2+b\lambda+c\right) &= 0\\
 a\lambda^2+b\lambda+c&=0
 \end{align*}
-and end up with a quadratic that is called the \textbf{characteristic equation}. The roots of the characteristic equation are called the \textbf{eigenvalues}. The German word eigen means "own" or "proper"; think of eigenvalues as intrinsic numbers associated with the differential operator. 
+and end up with a quadratic that is called the \textbf{characteristic equation}. The roots are called \textbf{characteristic roots}; we will also call them \textbf{eigenvalues}, since they are the eigenvalues of the corresponding first-order system. The German word eigen means "own" or "proper".
 
 To save time, you should not substitute the ansatz $x=e^{\lambda t}$ into the DE. It is more efficient to copy the coefficients of the DE over to the characteristic equation:
 \[
@@ -326,7 +326,7 @@ For each of the following DEs, identify whether the eigenvalues are
     =25-24
     =1>0.
     \]
-    Therefore, the eigenvalues are \boxed{\textbf{real and distinct}}.\\
+    Therefore, the eigenvalues are \fbox{\textbf{real and distinct}}.\\
 
     \item[b)] The characteristic equation is $\lambda^2-6\lambda+9=0$ which has coefficients
     \[
@@ -339,7 +339,7 @@ For each of the following DEs, identify whether the eigenvalues are
     =36-36
     =0.
     \]
-    Therefore, the eigenvalues are \boxed{\textbf{real and repeated}}.\\
+    Therefore, the eigenvalues are \fbox{\textbf{real and repeated}}.\\
 
     \item[c)] The characteristic equation is $\lambda^2+4\lambda+13=0$ which has coefficients
     \[
@@ -352,7 +352,7 @@ For each of the following DEs, identify whether the eigenvalues are
     =16-52
     =-36<0.
     \]
-    Therefore, the eigenvalues are \boxed{\textbf{complex}}.
+    Therefore, the eigenvalues are \fbox{\textbf{complex}}.
 \end{enumerate}
 
 \end{example}
@@ -376,8 +376,8 @@ First, we must establish the convention that
 \[
 \lambda_1>\lambda_2.
 \]
-The eigenvalues may be both negative, both positive, or have opposite
-signs. In every case, we will label the larger eigenvalue $\lambda_1$. This ordering makes it easier to determine which exponential controls
+The eigenvalues may be both negative, both positive, have opposite
+signs, or include one zero root. In every case, we will label the larger eigenvalue $\lambda_1$. This ordering makes it easier to determine which exponential controls
 the behavior of the solution. We use the
 guiding principle:
 \begin{quote}
@@ -526,6 +526,10 @@ Thus, the graph has positive slope at $(0,0)$. Putting everything together, the 
 as $t\to-\infty$, eventually turns upward, passes through $(0,0)$ with
 positive slope, and grows to $\infty$ as $t\to\infty$.
 
+
+
+\end{example}
+
 \begin{figure}[H]
     \centering
   \begin{tikzpicture}[scale=0.8]
@@ -547,8 +551,6 @@ positive slope, and grows to $\infty$ as $t\to\infty$.
 \end{tikzpicture}
 \caption{$x(t)=e^{3t}-e^{2t}$.}
 \end{figure}
-
-\end{example}
 
 Try to sketch the solution using the technique outlined in this section. 
 After you plot it by hand, use a graphing calculator to check your work. If your sketch looks different, make sure you understand where you made the mistake.

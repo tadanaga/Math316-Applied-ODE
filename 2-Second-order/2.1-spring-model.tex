@@ -32,7 +32,7 @@
 \section{Dimensional Analysis}
 
 \subsection{Dimensions}
-Physical constants and variables often have units, like the gravitational constant $g= 9.8 \,\mathrm{m/s^2}$. The \textbf{unit} is the standardized quantity in which the variable is measured. For the constant $g$, the units is meters per second squared. But more fundamentally, $g$ is described in length per unit of time squared. A \textbf{dimension} describes the type of physical quantity being measured, independent of the particular units used. In this sense, dimensions are generalized units. For example, meters, feet, and miles are all units of the dimension \textit{length}.
+Physical constants and variables often have units, like the gravitational acceleration $g= 9.8 \,\mathrm{m/s^2}$. The \textbf{unit} is the standardized quantity in which the variable is measured. For the constant $g$, the units are meters per second squared. But more fundamentally, $g$ is described in length per unit of time squared. A \textbf{dimension} describes the type of physical quantity being measured, independent of the particular units used. In this sense, dimensions are generalized units. For example, meters, feet, and miles are all units of the dimension \textit{length}.
 
 \subsection{Notation}
 Many physical variables are composed of some combination of these global dimensions denoted by capital letters:
@@ -48,7 +48,7 @@ The full list of dimension letters is much longer, but we only use these for thi
 $$
 [ \text{ variable } ]  = \text{dimension of variable expressed in }L,M,T,\Theta, \text{etc}.
 $$
-For example, the dimensions of the gravitational constant is written
+For example, the dimensions of the gravitational acceleration are written
 $$
 [g] = LT^{-2}.$$ 
 This indicates that $g$ is measured in length per unit time squared. If harvesting rate $h$ = 100 fish per month, then we write
@@ -240,7 +240,7 @@ The mass is pulled $x_0$ units to the right of equilibrium and then released.
 \end{figure}
 
 \subsection{Hooke's Law}
-We assume that the spring attached to the ball is an \textit{ideal linear spring}. This means the spring has a restorative force that is proportional to the amount of compression or elongation. The spring wants to return the ball to the neutral position $x=0$. The forces exerted on the ball by the spring is given by \textbf{Hooke's Law}
+We assume that the spring attached to the ball is an \textit{ideal linear spring}. This means the spring has a restorative force that is proportional to the amount of compression or elongation. The spring wants to return the ball to the neutral position $x=0$. The force exerted on the ball by the spring is given by \textbf{Hooke's Law}
 $$F_s=-kx$$ for $k>0$. This equation captures both the pushing and pulling effects of the spring.
 \begin{itemize}
     \item If the ball is to the right of the equilibrium, then $x>0$. Then $F_s=-kx <0$. A negative force indicates that the spring is pulling the ball to the left. This makes sense because the spring is in a stretched position and wants to contract to its original length.
@@ -251,7 +251,7 @@ $$F_s=-kx$$ for $k>0$. This equation captures both the pushing and pulling effec
 
 \subsection{Forces on the Mass}
 
-Our goal is to use Newton's Second Law to derive an equation for $x(t)$. There are three forces acting on the mass:
+Our goal is to use Newton's Second Law to derive an equation for $x(t)$. For now, we neglect friction. There are three forces acting on the mass:
 \begin{enumerate}
     \item \textbf{Weight}: gravity pulls downward with magnitude $mg$.
     \item \textbf{Normal force}: the table pushes upward with equal magnitude $N=mg$.
@@ -484,7 +484,7 @@ There are three important features of the solution:
 The model predicts that the mass will oscillate between $-x_0$ and $x_0$ forever. This is not realistic. In a physical spring-mass system, the initial energy eventually dissipates, and the oscillations die out. What is missing from our model? We assumed that there was no friction. To obtain a more realistic model, we need to include a force that resists the motion of the mass.
 
 \subsection{Damped Oscillator}
-To make our model more realistic, we need to account for friction. As the ball slides across the table, it should feel a resistive force in the direction opposite to its movement. We model the \textbf{damping force} as
+To make our model more realistic, we need to account for friction. As the ball slides across the table, it should feel a resistive force in the direction opposite to its movement. We use a viscous-damping model (resistance proportional to velocity), rather than a model of dry sliding friction. The \textbf{damping force} is
 \[
 F_{\text{d}} = -\gamma\,x'(t),
 \qquad \gamma>0.
@@ -503,12 +503,12 @@ We do not yet know how to solve this equation. Depending on the amount of dampin
 Thus, unlike the undamped oscillator, the mass eventually approaches its equilibrium position.
 
 \subsection{Plotting a Damped Oscillation}
-If the damping is not too strong, the mass will continue to oscillate while gradually losing energy. A typical solution has the form
+If the damping is not too strong, the mass will continue to oscillate while gradually losing energy. One possible solution has the form
 \[
 x(t)=Ae^{-\lambda t}\cos(\omega t),
-\qquad \lambda>0.
+\qquad A>0,\quad \lambda>0,\quad \omega>0.
 \]
-We will derive this solution later. For now, we can use it to understand what damping does to the motion.
+This particular form has initial velocity $x'(0)=-\lambda A$, so it does not represent release from rest. More general initial conditions require a phase shift. We will derive that form later. For now, we can use it to understand what damping does to the motion.
 
 The cosine factor produces the oscillation, while the exponential factor
 \[
@@ -550,7 +550,7 @@ causes its amplitude to decrease over time. There are three important features o
     \def\A{2.0}          % initial amplitude
     \def\T{6.0}        % one period length (in picture units)
     \def\gam{0.18}       % decay rate (envelope)
-    \def\om{180/3}       % degrees per unit t (roughly period ~3)
+    \def\om{180/3}       % degrees per unit t (period 6)
     \def\xMax{12.2}
     \def\yMax{2.8}
     \def\yMin{-2.8}

@@ -159,7 +159,7 @@ and given a rightward velocity of $1$ m/s.
 Formulate the IVP and find the general form of the solution.
 Do not determine the coefficients.
 }
-Substituting into $mx''+\gamma x'+kx=f(t)$ gives $x''+3x'+2x=10\cos t,$. We treat displacement to the right of the equilibrium as positive. So the displacement $30$ cm $= 0.3$ m is written $x(0)=0.3$. Our model is
+Substituting into $mx''+\gamma x'+kx=f(t)$ gives $x''+3x'+2x=10\cos t$. We treat displacement to the right of the equilibrium as positive. So the displacement $30$ cm $= 0.3$ m is written $x(0)=0.3$. Our model is
 \[
 \begin{dcases}
 x''+3x'+2x=10\cos t,\\
@@ -245,7 +245,7 @@ We will always obtain transient and steady state solutions from the model
 mx''+\gamma x'+kx
 =F_0\cos(\omega t),
 \]
-if $\gamma\ne0$. If $\gamma =0$, then we may obtain more interesting solutions.
+if $m,k,\gamma>0$. If $\gamma =0$, then we may obtain more interesting solutions.
 
 % -----------------
 % \subsection{RLC Circuit}
@@ -475,7 +475,7 @@ a useful guideline is
 \frac{\text{smaller frequency}}{\text{larger frequency}}
 \ge 0.8,
 \]
-with the frequencies unequal. If the frequencies are within $80\%$ of each other, it is fair to call it a beat.
+with the frequencies unequal. This means the smaller frequency is at least $80\%$ of the larger one. It is a sketching guideline, not a mathematical threshold.
 
 %-------------------------------------------------------------
 \subsection{Envelope and Carrier}
@@ -531,6 +531,8 @@ T_e=2\pi,\qquad T_c=\frac{2\pi}{29}.
 Thus, the carrier completes $29$ cycles during one
 period of the slow cosine. Begin at $x(0)=2$ and
 draw the fast oscillation between the dashed curves.
+The amplitude is $2|\cos t|$, which repeats every $\pi$. Thus the
+\textbf{beat period} is $\pi$, while the signed slow cosine has period $2\pi$.
 
 \begin{center}
 \begin{tikzpicture}[x=0.85cm,y=0.6cm]
@@ -613,13 +615,13 @@ cancel this growth.
 %-------------------------------------------------------------
 \subsection{Recognizing Resonance}
 
-For unbounded resonance, we require no damping. Next, we must sinusoidal forcing term
+For unbounded resonance, we require no damping. Next, we must have a nonzero sinusoidal forcing term
 \[
 mx''+kx=F_0\cos(\omega t)
 \quad\text{or}\quad
 mx''+kx=F_0\sin(\omega t).
 \]
-Lastly, the innate frequency of the system $\sqrt{\frac{k}{m}}$must match the forcing frequency
+Lastly, the innate frequency of the system $\sqrt{\frac{k}{m}}$ must match the forcing frequency
 \[
 \boxed{\omega=\sqrt{\frac{k}{m}}=\omega_0.}
 \]

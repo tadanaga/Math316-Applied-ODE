@@ -43,7 +43,7 @@ We can write them both compactly using the $\pm$ symbol
 $$
 \lambda = 1\pm 2i.
 $$
-The complex eigenvalues always come in pairs in the form
+For equations with real coefficients, nonreal eigenvalues always come in conjugate pairs in the form
 \[
 \lambda=\alpha\pm i\beta,
 \qquad \alpha\in\mathbb{R},\quad \beta>0.
@@ -210,7 +210,7 @@ x(t)=e^{-t}(C_1\cos3t+C_2\sin3t).
 \]
 Apply the first initial condition:
 \[
-x(0)=e^0(C_1\cos0+C_2\sin0)=C_1\equiv1.
+x(0)=e^0(C_1\cos0+C_2\sin0)=C_1=1.
 \]
 With $C_1=1$, differentiate using the product rule:
 \begin{align*}
@@ -220,7 +220,7 @@ x'(t)
 \end{align*}
 The second initial condition gives
 \[
-x'(0)=-1+3C_2\equiv5
+x'(0)=-1+3C_2=5
 \quad\Rightarrow\quad C_2=2.
 \]
 Therefore,
@@ -298,8 +298,8 @@ x(t)=
 \underbrace{e^{\alpha t}}_{\text{exponential}}
 \underbrace{(C_1\cos\beta t+C_2\sin\beta t)}_{\text{wave}}.
 \]
-The parameter $\beta>0$ represents the frequency which controls how fast the wave oscillates.
-The parameter $\alpha$ determines its amplitude: growing when
+The parameter $\beta>0$ represents the angular frequency, which controls how fast the wave oscillates.
+The parameter $\alpha$ determines how its amplitude changes: growing when
 $\alpha>0$, decaying when $\alpha<0$, and remaining constant when $\alpha=0$. The sign of $\alpha$ determines the three main differences in the behavior of the solution. The three cases are shown in the figure below.
 
 \begin{figure}[H]

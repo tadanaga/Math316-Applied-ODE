@@ -151,19 +151,19 @@ ball repeatedly bounces back and forth. The four classifications are summarized 
 \hline
 Over- damped 
 & $D>0$
-& $x = e^{-t}$ 
+& $x = e^{-1.4t}$
 & \tikz[baseline=-0.5ex,scale=0.45]{
     \draw[->] (0,0) -- (2,0);
     \draw[->] (0,-1) -- (0,1.1);
     \draw[thick,domain=0:2,samples=60]
         plot (\x,{1.0*exp(-1.4*\x)});
-} &Too much & No swinging
+} &Too much & At most one crossing
 \\
 \hline
 
 Critically Damped 
 & $D=0$
-& $x = (-2t+1)e^{-t}$
+& $x = (0.5-4t)e^{-2t}$
 & \tikz[baseline=-0.5ex,scale=0.45]{
     \draw[->] (0,0) -- (2,0);
     \draw[->] (0,-1.1) -- (0,1.1);
@@ -171,13 +171,13 @@ Critically Damped
         plot (\x,{(0.5-4*\x)*exp(-2*\x)});
 }& Tipping point
 &
-One swing
+At most one crossing
 \\
 \hline
 
 Under- damped 
 & $D<0,$ $\gamma\neq0$
-& $x = e^{-t}\cos t$
+& $x = e^{-0.5t}\cos 6t$
 & \tikz[baseline=-0.5ex,scale=0.45]{
     \draw[->] (0,0) -- (2,0);
     \draw[->] (0,-1.1) -- (0,1.1);
@@ -189,12 +189,12 @@ Under- damped
         plot (\x,{-exp(-0.5*\x)});
 }& Too little
 &
-Few swings
+Infinitely many decaying swings
 \\
 \hline
 Undamped 
 & $\gamma=0$
-& $x = \cos t$
+& $x = \cos 6t$
 & \tikz[baseline=-0.5ex,scale=0.45]{
     \draw[->] (0,0) -- (2,0);
     \draw[->] (0,-1.1) -- (0,1.1);
@@ -254,7 +254,7 @@ a critically damped system remains critically damped regardless
 of the initial displacement or velocity. The damping classification depends purely on $m$, $\gamma$, and $k$.
 
 \begin{example}[2]{    
-Suppose you have a spring with stiffness $k=2$ kg/$s^2$. You are able to freely control the mass of the ball, but the damping coefficient scales with the mass: $\gamma=2m$. What would the mass of the ball need to be for underdamped oscillations? 
+Suppose you have a spring with stiffness $k=2$ kg/$s^2$. You are able to freely control the mass of the ball, but the damping coefficient scales with the mass: $\gamma=(2\,\mathrm{s}^{-1})m$. In the calculations below, use numerical values in SI units. What would the mass of the ball need to be for underdamped oscillations?
 }
 
 Start by writing the model:
@@ -274,7 +274,7 @@ m-2<0.
 \]
 Therefore, the system is underdamped when
 \[
-\boxed{0<m<2.}
+\boxed{0<m<2\text{ kg}.}
 \]
 \end{example}
 
@@ -343,8 +343,7 @@ axis. The curve $\gamma=4\sqrt{m}$ separates two regions:
     The system is \textbf{underdamped}.
 \end{itemize}
 
-\begin{figure}[H]
-\centering
+\begin{center}
 \begin{tikzpicture}[x=1.25cm,y=0.55cm]
     % Parameter regions
     \fill[blue!8]
@@ -379,7 +378,7 @@ axis. The curve $\gamma=4\sqrt{m}$ separates two regions:
     \draw[fill=white] (0,0) circle (2pt);
 \end{tikzpicture}
 
-\end{figure}
+\end{center}
 \end{example}
 
 %-------------------------------------------------------------
@@ -396,7 +395,7 @@ The characteristic roots are $\lambda=\pm i\omega$, where $\omega=\sqrt{\frac{k}
 \[
 x(t)=c_1\cos(\omega t)+c_2\sin(\omega t).
 \]
-We call $\omega$ the \textbf{frequency} of the wave. The function is difficult to plot in its current form. It is easier to sketch the function when it is rewritten in \textit{phase-amplitude form}. 
+We call $\omega$ the \textbf{angular frequency} of the wave. The function is difficult to plot in its current form. It is easier to sketch the function when it is rewritten in \textit{phase-amplitude form}.
 
 \begin{theorem}
 The function $x(t)=c_1\cos(\omega t)+c_2\sin(\omega t)$ can be written as
@@ -405,9 +404,9 @@ x(t) = A \cos(\omega t-\varphi),
 $$
 where 
 $$
-A = \sqrt{c_1^2+c_2^2}, \quad \varphi = \arctan\frac{c_2}{c_1}.
+A = \sqrt{c_1^2+c_2^2}, \quad \cos\varphi=\frac{c_1}{A},\quad \sin\varphi=\frac{c_2}{A}\qquad(A>0).
 $$
-$A$ is called the \textbf{amplitude}. $\varphi$ is called the \textbf{phase angle} (with the appropriate quadrant adjustment).
+$A$ is called the \textbf{amplitude}. $\varphi$ is called the \textbf{phase angle}. If $c_1\ne0$, use $\arctan(c_2/c_1)$ with the appropriate quadrant adjustment. If $c_1=0$ and $c_2\ne0$, choose $\varphi=\pi/2$ or $-\pi/2$ according to the sign of $c_2$. If $A=0$, the solution is zero and no phase angle is needed.
 \end{theorem}
 
 
@@ -447,13 +446,16 @@ The function in phase-amplitude is
 $$x(t)=2\cos (2t-\frac{\pi}{3})=2\cos(2(t-\frac{\pi}{6})).$$
 Next, lightly sketch the unshifted $2\cos(2t)$ on the $tx$-plane. Then sketch $2\cos(2(t-\frac{\pi}{6}))$ by shifting the wave $\frac{\pi}{6}$ units to the right.
 
+
+\end{example}
+
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=0.7]
     \def\A{2}
-    \def\T{3}        % 180 deg / 60 = 3
-    \def\Tau{0.5}    % 30 deg / 60 = 0.5
-    \def\uMax{10}    % shows 12*60 = 720 degrees
+    \pgfmathsetmacro{\T}{pi} % exact period
+    \pgfmathsetmacro{\Tau}{pi/6} % exact phase shift
+    \def\uMax{10}
     \def\yMax{2.8}
     \def\yMin{-2.8}
 
@@ -467,13 +469,13 @@ Next, lightly sketch the unshifted $2\cos(2t)$ on the $tx$-plane. Then sketch $2
     \node[left] at (0,\A) {$2$};
     \node[left] at (0,-\A) {$-2$};
 
-    % Main curve: x(u) = 2 cos(120u - 60 deg)
+    % Main curve: x(u) = 2 cos(2t - pi/3)
     \draw[thick,domain=0:\uMax,samples=600]
-        plot (\x,{\A*cos(120*\x - 60)});
+        plot (\x,{\A*cos(deg(2*\x - pi/3))});
 
-    % Reference curve: 2 cos(120u)
+    % Reference curve: 2 cos(2t)
     \draw[gray,dashed,domain=0:\uMax,samples=600]
-        plot (\x,{\A*cos(120*\x)});
+        plot (\x,{\A*cos(deg(2*\x))});
 
     % Initial point: t=0 -> u=0, x=1
     \fill (0,1) circle (2.5pt);
@@ -483,7 +485,7 @@ Next, lightly sketch the unshifted $2\cos(2t)$ on the $tx$-plane. Then sketch $2
     \draw[thin,gray] (0,1) -- ++(0.25,0.85);
     \draw[thin,gray] (0,1) -- ++(-0.25,-0.85);
 
-    % Phase shift line at tau = 0.5 (i.e., 30 deg)
+    % Phase shift is pi/6 time units
     % \draw[dashed] (\tau,0) -- (\tau,\A);
     % \node[below] at (\tau,0) {$\tau=30^\circ$};
 
@@ -501,7 +503,6 @@ Next, lightly sketch the unshifted $2\cos(2t)$ on the $tx$-plane. Then sketch $2
 \end{tikzpicture}
 \caption{This shows the plot of $x(t)=\cos 2t + \sqrt{3}\sin 2t$.}
 \end{figure}
-\end{example}
 
 
 %-------------------------------------------------------------
@@ -524,7 +525,7 @@ because it does \emph{not} automatically give the correct angle. You must check 
     \tan^{-1}\!\left(\frac{3}{-4}\right)
      \approx -0.6435,
     \]
-    which is \textbf{very wrong}!. Since the point is in the 2nd quadrant, you must subtract the \textit{reference angle} from $\pi$. The correct angle is
+    which is in the wrong quadrant. Since the point is in the 2nd quadrant, you must subtract the \textit{reference angle} from $\pi$. The correct angle is
     \[
     \varphi_2 = \pi - \underbrace{\tan^{-1}\!\left|\frac{3}{-4}\right|}_{\text{reference angle}}
     \approx 2.498.
@@ -582,7 +583,7 @@ In the underdamped case ($\gamma>0$ and $D<0$), the eigenvalues are
 \lambda=\alpha\pm i\omega
 \quad\text{with}\quad \alpha<0,\ \omega>0.
 \]
-So the solution has contains a sum of waves which can be rewritten in phase-amplitude form 
+So the solution contains a sum of waves which can be rewritten in phase-amplitude form
 \[
 x(t)=e^{\alpha t}\bigl(\underbrace{c_1\cos(\omega t)+c_2\sin(\omega t)}_{\text{rewrite in P.A. form}}\bigr) =A e^{\alpha t}\cos(\omega t-\varphi).
 \]
@@ -590,7 +591,7 @@ There are two differences from the undamped case: the wave is technically not pe
 \[
 T=\frac{2\pi}{\omega}.
 \]
-We sometimes call this a \textbf{quasi-period} because the wave repeats in time, but the amplitude is shrinking, so the graph is not truly periodic. The underdamped wave bounces back and forth between the two \textbf{envelopes}:
+We sometimes call this a \textbf{quasi-period} because the trigonometric factor repeats, but the amplitude is shrinking, so the graph is not truly periodic. The underdamped wave bounces back and forth between the two \textbf{envelopes}:
 $$
 E_+(t) = Ae^{\alpha t},\quad E_-(t)=-Ae^{\alpha t}.
 $$
@@ -626,13 +627,16 @@ A=\sqrt{c^2_1+c^2_2} = \sqrt{8},\quad \varphi =\pi - \arctan\frac{|c_2|}{|c_1|}=
 $$
 Note that the point $(c_1,c_2)=(-2,2)$ is in the 2nd quadrant, so we subtract the arctan angle from $\pi=180\degree$. Begin sketching the function by plotting the envelopes $ \pm\sqrt{8}e^{-t}$. Then label the initial position $(0,-2)$ with the slope $x'(0)=8$. Then draw the decaying wave bouncing between the envelopes. Finally, label the quasi-period $T$ as the horizontal distance between the peaks of the wave. 
 
+
+\end{example}
+
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=0.9]
 
     % Parameters
-    \def\A{2.828}    % 2sqrt(2)
-    \def\a{-0.4}       % alpha
+    \pgfmathsetmacro{\A}{sqrt(8)}
+    \def\a{-1}       % alpha
     \def\xMax{4.5}
 
     % Axes
@@ -648,23 +652,25 @@ Note that the point $(c_1,c_2)=(-2,2)$ is in the 2nd quadrant, so we subtract th
 
     % Actual function
     \draw[thick,domain=0:\xMax,samples=400]
-        plot (\x,{2.828*exp(\a*\x)*(cos(deg(5*\x-2.356)))});
+        plot (\x,{\A*exp(\a*\x)*cos(deg(3*\x-3*pi/4))});
 
     % Initial point
     \fill (0,-2) circle (2pt);
     % \node[left] at (0,-2) {$(-2)$};
 
     % Slope arrow at t=0
-    % \draw[->,thick] (0,-2) -- (0.4,-1.2);
+    \draw[->,thin,gray] (0,-2) -- (0.15,-0.8);
 
     % Quasi-period bracket
-    \draw[thick,|-|] (1.083,-2) -- (2.34,-2);
+    \pgfmathsetmacro{\peakTime}{(3*pi/4-rad(atan(1/3)))/3}
+    \draw[dotted,gray] (\peakTime,-2) -- (\peakTime,{\A*exp(-\peakTime)*cos(deg(3*\peakTime-3*pi/4))});
+    \draw[dotted,gray] ({\peakTime+2*pi/3},-2) -- ({\peakTime+2*pi/3},{\A*exp(-(\peakTime+2*pi/3))*cos(deg(3*\peakTime-3*pi/4))});
+    \draw[thick,|-|] (\peakTime,-2) -- ({\peakTime+2*pi/3},-2);
     \node at (1.7,-2.5) {$T=\frac{2\pi}{3}$};
 
 \end{tikzpicture}
 \caption{This is a complete sketch of an underdamped wave. It has the envelopes, the IC, and the quasi-period.}
 \end{figure}
-\end{example}
 
 
 \end{document}

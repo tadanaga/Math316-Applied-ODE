@@ -137,7 +137,7 @@ a(x_h+x_p)''+b(x_h+x_p)'+c(x_h+x_p)&=f(t)\\
 (0)+(f(t))&=f(t)\\
 f&=f \; \checkmark
 \end{align*}
-Therefore, $x_h+x_p$ solves the nonhomogeneous equation. This is basis of a techniuqe called the \textit{method of undetermined coefficients.}
+Therefore, $x_h+x_p$ solves the nonhomogeneous equation. This is the basis of a technique called the \textit{method of undetermined coefficients.}
 
 %-------------------------------------------------------------
 \subsection{Method of Undetermined Coefficients}
@@ -550,7 +550,7 @@ of undetermined coefficients when $F(t)$ has a suitable form.
 A mass of $1$ kg is attached to a spring with spring constant
 $2$ N/m and damping coefficient $2$ N\,s/m. An external
 force $F(t)=4t$ N acts on the mass. Initially, the mass is
-displaced $1$ m from equilibrium and released from rest.
+displaced $1$ m to the right of equilibrium and released from rest.
 
 Find the displacement $x(t)$.
 }
@@ -593,7 +593,7 @@ x(t)=e^{-t}(c_1\cos t+c_2\sin t)+2t-2.
 
 Apply the initial conditions to the complete solution:
 \[
-x(0)=c_1-2\equiv1
+x(0)=c_1-2=1
 \implies c_1=3.
 \]
 Differentiating gives
@@ -603,7 +603,7 @@ x'(t)=e^{-t}
 \]
 Therefore,
 \[
-x'(0)=c_2-c_1+2\equiv0
+x'(0)=c_2-c_1+2=0
 \implies c_2=1.
 \]
 The solution is
@@ -655,7 +655,7 @@ so the graph of $x(t)$ approaches the line $x=2t-2$.
     \draw[->] (0,-1) -- (0,3.8) node[above] {$x_h$};
 
     \draw[blue!70!black,thick,domain=0:8,samples=250]
-        plot (\x,{exp(-\x)*(3*cos(deg(4*\x))+sin(deg(4*\x)))});
+        plot (\x,{exp(-\x)*(3*cos(deg(\x))+sin(deg(\x)))});
 
     \fill[blue!70!black] (0,3) circle (2pt);
     \node[left] at (0,3) {$3$};
@@ -683,7 +683,7 @@ so the graph of $x(t)$ approaches the line $x=2t-2$.
     % Full solution
     \draw[blue!70!black,thick,domain=0:7.5,samples=250]
         plot (\x,{
-            exp(-\x)*(3*cos(deg(4*\x))+sin(deg(4*\x)))
+            exp(-\x)*(3*cos(deg(\x))+sin(deg(\x)))
             +2*\x-2
         });
 

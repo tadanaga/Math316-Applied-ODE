@@ -53,7 +53,7 @@ a\lambda^2+b\lambda+c=0.
     \]
     \item Use the initial conditions to solve for $C_1$ and $C_2$.\\
 \end{enumerate}
-\textbf{Warning}: these steps only apply when the two eigenvalue $\lambda_1$ and $\lambda_2$ are real and distinct.
+\textbf{Warning}: these steps only apply when the two eigenvalues $\lambda_1$ and $\lambda_2$ are real and distinct.
 
 % -----------
 
@@ -262,7 +262,7 @@ This is a useful prototype for understanding repeated-root solutions.
     \draw[->,thick] (-1,0) -- (5,0) node[right] {$t$};
     \draw[->,thick] (0,-2) -- (0,2) node[above] {$x$};
     \draw[thick,domain=-0.4:5,samples=200]
-    plot (\x,{3*\x*exp(-1.2*\x)});
+    plot (\x,{\x*exp(-\x)});
 \end{tikzpicture}\caption{ Sketch of $x(t)=t\,e^{-t}$. }
 \end{figure}
 
@@ -278,7 +278,7 @@ $x(0)=1$ and $x'(0)=0$.
 One of the intercepts is given $(0,1)$. To find the other intercept, factor out $e^{2t}$ and find the root of the linear factor:
 \begin{align*}
 x(t)&=    e^{2t} - 2te^{2t}\\
-&=e^{2t}(1-2t) \equiv0\\
+&=e^{2t}(1-2t) =0\\
 &\implies (1-2t)=0\\
 &\implies t=1/2
 \end{align*}
@@ -290,6 +290,9 @@ $$
  \lim_{t\rightarrow -\infty} x(t) =\lim_{t\rightarrow -\infty} e^{2t}(1-2t) = 0.
 $$
 Lastly, put all the information together. Draw a bump that peaks at $(0,1)$ which decays as we move left. To the right, it passes through $(0.5,0)$ and sinks to $-\infty$.
+
+\end{example}
+
 \begin{figure}[H]
     \centering
     \begin{tikzpicture}[scale=0.9]
@@ -309,7 +312,6 @@ Lastly, put all the information together. Draw a bump that peaks at $(0,1)$ whic
 \end{tikzpicture}\caption{ Sketch of $x(t)=(-2t+1)\,e^{2t}$}
     \label{fig:placeholder}
 \end{figure}
-\end{example}
 
 
 % --------------------------------------------------
@@ -520,7 +522,7 @@ e^{i\pi/2}
 The main use of Euler's formula for us is to write complex exponential functions in standard form so that we can identify their real and imaginary parts.
 
 
-\begin{example}[6]{
+\begin{example}[5]{
 Write the number
 $$
 z = e^{6+3i}
