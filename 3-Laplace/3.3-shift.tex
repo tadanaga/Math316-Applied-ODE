@@ -327,7 +327,7 @@ The denominator factors as $(s+2)^2$, so
 \[
 X(s)=\frac{s+4}{(s+2)^2}.
 \]
-We must deal with the $s$ in the numerator. One option is to partial fraction decomposition
+We must deal with the $s$ in the numerator. One option is to use partial fraction decomposition
 $$
 X(s)=\frac{s+4}{(s+2)^2} = \frac{A}{s+2}+\frac{B}{(s+2)^2},
 $$
@@ -335,11 +335,11 @@ but there is a simpler approach. You can add and subtract 2 in the numerator
 $$
 X(s)=\frac{s+4}{(s+2)^2} = \frac{s+4+2-2}{(s+2)^2}=\frac{(s+2)+2}{(s+2)^2} = \frac{1}{s+2}+\frac{2}{(s+2)^2}
 $$
-The base function in $\frac{2}{(s+2)^2}$ is $F(t)=\frac{1}{s^2}$ which has the inverse $f(t)=t$. The shift is $a=-2$. Therefore, the inverse of the entire function is 
+The base function in $\frac{2}{(s+2)^2}$ is $F(s)=\frac{1}{s^2}$ which has the inverse $f(t)=t$. The shift is $a=-2$. Therefore, the inverse of the entire function is
 \[
-x(t)=\mathcal{L}^{-1}\left[\frac{1}{s+2}+\frac{1}{(s+2)^2}\right]=
+x(t)=\mathcal{L}^{-1}\left[\frac{1}{s+2}+\frac{2}{(s+2)^2}\right]=
 \boxed{
-e^{-2t}+te^{-2t}.
+e^{-2t}+2te^{-2t}.
 }
 \]
 \end{example}

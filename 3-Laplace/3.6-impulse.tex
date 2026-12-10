@@ -69,10 +69,10 @@ When $d_\tau(t)$ is sketched, it appears as a rectangle with a width of $2\tau$ 
 This is true for any value of $\tau$.
 As $\tau\to0^+$, the pulse becomes narrower and taller
 while retaining the same area. This approximates an
-impulse at $t=0$. The \textbf{Dirac delta} function $\delta(t)$ is defined to be 
-$$
-    \delta(t)=\lim_{\tau\to 0^+} d_{\tau}(t).
-$$
+impulse at $t=0$. The \textbf{Dirac delta} $\delta(t)$ represents
+this idealized limit. It is not an ordinary function: the limit is
+understood through integration, not as an ordinary pointwise limit.
+The sifting property below makes this precise.
 
 \begin{figure}[H]
 \centering
@@ -180,14 +180,14 @@ t^2\delta(t+3)\,dt,
 \]
 }
 
-\paragraph{(a)}
+\examplestep{(a)}
 The impulse occurs at $t=\pi$, so
 \[
 \int_{-\infty}^{\infty}\cos t\,\delta(t-\pi)\,dt
 =\cos\pi=\boxed{-1}.
 \]
 
-\paragraph{(b)}
+\examplestep{(b)}
 Write $\delta(t+3)=\delta(t-(-3))$.
 The impulse occurs at $t=-3$:
 \[
@@ -203,7 +203,12 @@ Here is the formula for the Laplace transform of the delta function
 \[
 \mathcal L[\delta(t)]=1.
 \]
-This is formula number 10 in the Laplace table of transforms. For $a>0$, we have shifted delta function
+Here we use the convention that the Laplace transform includes the
+full unit impulse at $t=0$. Directly integrating the symmetric pulse
+$d_\tau(t)$ over $[0,\infty)$ would capture only half its area;
+that is not the endpoint convention used in this formula.
+This is formula number 10 in the Laplace table of transforms.
+For $a>0$, the impulse is inside the integration interval, so
 \[
 \mathcal L[\delta(t-a)]
 =\int_0^\infty e^{-st}\delta(t-a)\,dt
@@ -380,7 +385,7 @@ x''+2x'+5x=\delta(t-5),
 Write the solution in Heaviside and piecewise forms.
 }
 
-\paragraph{Step 1. Transform and solve for $X(s)$.}
+\examplestep{Step 1. Transform and solve for $X(s)$.}
 Using the zero initial conditions,
 \[
 (s^2+2s+5)X(s)=e^{-5s}.
@@ -391,7 +396,7 @@ X(s)=e^{-5s}
 \underbrace{\frac{1}{(s+1)^2+4}}_{G(s)}.
 \]
 
-\paragraph{Step 2. Invert the rational part.}
+\examplestep{Step 2. Invert the rational part.}
 The transform contains both an exponential shift
 and a time delay:
 \[
@@ -410,7 +415,7 @@ g(t)=\mathcal L^{-1}[G(s)]
 =\frac12e^{-t}\sin2t.
 \]
 
-\paragraph{Step 3. Apply the delay.}
+\examplestep{Step 3. Apply the delay.}
 Delay the entire function $g(t)$ by $5$:
 \[
 x(t)=H(t-5)g(t-5).
@@ -461,7 +466,7 @@ To sketch our solution:
     \item At $t=5$, keep the curve connected but
     change its slope from $0$ to $1$.
     \item After $t=5$, draw a decaying oscillation
-    with period $\pi$.
+    with oscillation period $\pi$ (the decaying solution itself is not periodic).
 \end{enumerate}
 
 % Place the existing figure here.

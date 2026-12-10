@@ -42,13 +42,13 @@ The \textbf{Laplace transform} converts a function of time into a function of th
 \]
 Let's parse this equation. $x(t)$ is the input, the function we want to transform. $\mathcal{L}[\cdot]$ is the symbol for the Laplace transform. $X(s)$ is the transformed version of $x(t)$. The definition involves an integral with an $\infty$ in the limit. 
 
-Notice that the integrand has two variables $s$ and $t$. It is a partial integral (which you learned in Calculus III). Partial integrals always eliminate the dummy variable, e.g.
+Notice that the integrand has two variables $s$ and $t$. We integrate with respect to $t$, treating $s$ as a constant. For a definite integral, the result can depend on the parameter that remains, for example
 $$
 \int_0^1 \underbrace{(2x +3y)}_{\text{contains }x\text{ and }y}\,dx=\left(x^2+3xy)\right|_0^1 = \underbrace{1+3y}_{\text{only } y}.
 $$
-The Laplace transform changes a function of $t$ into a function of $s$ through partial integration:
+The Laplace transform changes a function of $t$ into a function of $s$ by integrating with respect to $t$, treating $s$ as a constant:
 \[
-\mathcal{L}[\underbrace{x(t)}_{\text{only t}}] =  \underbrace{\int_0^\infty \underbrace{x(t)e^{-st}}_{\text{has both $s$ and $t$} }\,dt}_{\text{partial integral over }t} = \underbrace{X(s)}_{\text{only }s}
+\mathcal{L}[\underbrace{x(t)}_{\text{only t}}] =  \underbrace{\int_0^\infty \underbrace{x(t)e^{-st}}_{\text{has both $s$ and $t$} }\,dt}_{\text{integrate with respect to }t} = \underbrace{X(s)}_{\text{only }s}
 \]
 When we integrate with respect to $t$, the variable $t$ disappears and the result becomes a function of $s$. The originals $t$ and $x$ are called \textbf{time domain variables}. The resulting $s$ and $X$ are called \textbf{transform domain variables}. 
 
@@ -75,7 +75,7 @@ $$
 may depend on the value of $s$.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Transforms of Basic Funcions}
+\section{Transforms of Basic Functions}
 
 \subsection{Fundamental Examples}
 In this section, we will directly use the definition of the Laplace transform to calculate the transform of three fundamental functions:
@@ -219,7 +219,7 @@ X(s) &= -\frac{t}{s}e^{-st}\Big|_0^\infty + \frac{1}{s}\int_0^\infty e^{-st}dt\\
 &=(0-0)+ \frac{1}{s}\mathcal{L}[1]\\
 &=\frac{1}{s}\left(\frac{1}{s}\right)=\frac{1}{s^2}.
 \end{align*}
-The tranform of the linear function is
+The transform of the linear function is
 \[
 \boxed{\mathcal{L}[t]=\frac{1}{s^2},\quad s>0.}
 \]

@@ -150,7 +150,7 @@ p_2(t)=Ce^{0.1t}+300.
 \]
 Applying the initial condition,
 \[
-p_2(5)=Ce^{1/2}+300\equiv100e^{1/2}
+p_2(5)=Ce^{1/2}+300=100e^{1/2}
 \implies C=100-300e^{-1/2}.
 \]
 Therefore,
@@ -235,7 +235,9 @@ p(t)=
 \end{dcases}
 }
 \]
-This agrees with the solution obtained in pieces.
+This agrees with the solution obtained in pieces. The population reaches
+zero at approximately $t=12.98$ years; the population model applies only
+until extinction, since negative fish populations have no physical meaning.
 \end{example}
 
 
@@ -258,7 +260,7 @@ g(t)=
 2\cos(t-2), & t\ge2.
 \end{dcases}
 \]
-The first step to solving this equation is to rewrite $f(t)$ using the Heaviside function:
+The first step to solving this equation is to rewrite $g(t)$ using the Heaviside function:
 \[
 g(t)=2\cos(t-2)H(t-2).
 \]
@@ -339,17 +341,17 @@ At this point, bring $e^{-2s}$ back into the picture. We need to utilize the swi
 
 % \examplestep{Step 4. Write the answer in piecewise form.}
 % Before $t=2$, the Heaviside term is zero.
-% Afterward, it adds $g(t-2)$:
+% Afterward, it adds $r(t-2)$:
 % \[
 % \boxed{
 % x(t)=
 % \begin{dcases}
 % h(t), & 0\le t<2,\\
-% h(t)+g(t-2), & t\ge2.
+% h(t)+r(t-2), & t\ge2.
 % \end{dcases}
 % }
 % \]
-% Here, $h(t)$ and $g(t)$ are the functions defined above.
+% Here, $h(t)$ and $r(t)$ are defined in the following subsection.
 \end{example}
 
 %-------------------------------------------------------------
@@ -380,16 +382,16 @@ Define
 \[
 h(t)=\cosh t,
 \qquad
-g(t)=\cosh t-\cos t.
+r(t)=\cosh t-\cos t.
 \]
 Then both the Heaviside and piecewise forms are compact:
 \[
 \boxed{
-x(t)=h(t)+H(t-2)g(t-2)
+x(t)=h(t)+H(t-2)r(t-2)
 =
 \begin{dcases}
 h(t), & 0\le t<2,\\
-h(t)+g(t-2), & t\ge2.
+h(t)+r(t-2), & t\ge2.
 \end{dcases}
 }
 \]
