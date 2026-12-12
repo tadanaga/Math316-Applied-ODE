@@ -9,10 +9,9 @@
   pdfstandard=ua-2,
   lang=en-US
 }
-\documentclass[11pt,letterpaper]{article}
+\documentclass[10pt,letterpaper]{article}
 \usepackage{notes}
 % \usepackage[widemargin]{notes}
-
 
 %----------------------------------------------------------------------
 % PDF PROPERTIES -- title for this lecture; author/course from notes.sty
@@ -32,7 +31,6 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Inverse Transforms}
-
 
 \subsection{Goal}
 The goal of this lecture is to learn how to solve the initial value problem
@@ -173,6 +171,7 @@ We will prove that
 \[
 \mathcal{L}[x'(t)]=sX(s)-x(0).
 \]
+\par 
 \begin{proof}
 We begin by assuming this product vanishes $x(t)e^{-st}\to0$ as $t\to\infty$.
 For integration by parts, choose
@@ -181,12 +180,12 @@ u=e^{-st},\qquad dv=x'(t)\,dt,
 \qquad du=-se^{-st}\,dt,\qquad v=x(t).
 \]
 Then
-\begin{alignat*}{2}
+\begin{align*}    
 \mathcal{L}[x'(t)]&=\int_0^\infty x'(t)e^{-st}\,dt&&\com{Definition}\\
 &=\left[x(t)e^{-st}\right]_0^\infty+s\int_0^\infty x(t)e^{-st}\,dt\quad&&\com{Integration by parts}\\
 &=0-x(0)+sX(s)&&\com{Boundary term vanishes at $\infty$}\\
 &=sX(s)-x(0).
-\end{alignat*}
+\end{align*}
 \end{proof}
 
 
@@ -391,8 +390,6 @@ $$
 What kind of $X(s)$ can we expect from this equation based on what we know about the form of the solution?
 
 
-
-
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \subsection{Irreducible Quadratic}
@@ -471,8 +468,5 @@ x(t)&=\mathcal{L}^{-1}[X]\\
 +e^{t}.
 \end{align*}
 \end{example}
-
-
-
 
 \end{document}
