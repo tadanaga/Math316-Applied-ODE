@@ -82,7 +82,7 @@
 
 \begin{document}
 \lesson[Logan, Differential Equations, 3rd edition\enspace\textbullet\enspace Section 5.1\\
-Boyce \& DiPrima, Differential Equations, 11th edition \enspace\textbullet\enspace Sections 9.3 
+Boyce \& DiPrima, Differential Equations, 11th edition \enspace\textbullet\enspace Section 9.3
 ]
   {Day 35}{Linearization}
 
@@ -94,7 +94,7 @@ Boyce \& DiPrima, Differential Equations, 11th edition \enspace\textbullet\enspa
 \section{Rewriting Second-Order Equations}
 
 \subsection{Motivation}
-We have learned how to solve linear second-order equations with constant coefficients. Many important models contain nonlinear terms. For example,
+We can solve linear second-order equations with constant coefficients. Many important models contain nonlinear terms. For example,
 \[
 \begin{array}{ll}
 \text{Swinging Pendulum:} & x''+\gamma x'+\omega^2\sin x=0,\\[2pt]
@@ -155,15 +155,15 @@ x''+x'+\sin x=0,
 \qquad x(0)=1,\quad x'(0)=2.
 \]
 }
-\paragraph{Step 1. Introduce new variable.}
+\examplestep{Step 1. Introduce a new variable.}
 Let $y=x'$. The first equation in the system is $x'=y$.
 
-\paragraph{Step 2. Replace $x'$ with $y$.}
+\examplestep{Step 2. Replace $x'$ with $y$.}
 In the original DE, we can solve for $x''$ 
 $$
    \underbrace{ x''}_{\text{same as }y'} = -x'-\sin x.
 $$
-We know $x''=y'$ because $x'=y$. Finally, replace $x'$ with $y$ in the equation above. As for the initial condition, $x'(0)=1$ is fine as is. $x'(0)=y(0)=2$. Thus the nonlinear system is
+Since $y=x'$, we have $y'=x''=-y-\sin x$. The initial position stays $x(0)=1$, and the initial velocity gives $y(0)=x'(0)=2$. Thus the nonlinear system is
 \[
 \boxed{
 \begin{dcases}
@@ -183,8 +183,8 @@ To rewrite a second-order DE as a first-order system, introduce $y=x'$:
 x''=D(x,x')
 \quad\Longrightarrow\quad
 \begin{dcases}
-x'=f(x,y),\\
-y'=g(x,y).
+    x'=y,\\
+    y'=D(x,y).
 \end{dcases}
 }
 \]
@@ -211,7 +211,7 @@ x'=f(x,y),\\
 y'=g(x,y)
 \end{dcases}.
 \]
-This equation is \textbf{autonomous} because the right-hand side has no explicit dependence on $t$. A system is \textbf{nonlinear} when its right-hand side depends nonlinearly on the unknowns, through terms such as $x^2$, $xy$, or $\sin x$. An \textbf{equilibrium} is a point $\mathbf{x}(x^*,y^*)$ where the solution remains at rest: so $x'=f(x^*,y^*)=0$ and $y'=g(x^*,y^*)=0$ simultaneously.
+This system is \textbf{autonomous} because the right-hand side has no explicit dependence on $t$. A system is \textbf{nonlinear} when its right-hand side depends nonlinearly on the unknowns, through terms such as $x^2$, $xy$, or $\sin x$. An \textbf{equilibrium} is a point $\mathbf{x}^*=(x^*,y^*)$ where the solution remains at rest. Both $f(x^*,y^*)=0$ and $g(x^*,y^*)=0$ must hold.
 
 The goal of Chapter 5 is to study nonlinear systems using phase portraits. The phase portraits for nonlinear systems revolve around a few important coordinates in the $xy$-plane: the equilibrium points.
 
@@ -249,19 +249,19 @@ y'=2y(y-1).
 \end{dcases}
 \]
 }
-\paragraph{Step 1. Set both derivatives equal to zero.}
+\examplestep{Step 1. Set both derivatives equal to zero.}
 We need
 \[
 x-y=0,\qquad 2y(y-1)=0.
 \]
 The second equation gives $y=0$ or $y=1$.
 
-\paragraph{Step 2. Solve for combinations of $(x,y)$.}
+\examplestep{Step 2. Solve for combinations of $(x,y)$.}
 The first equation gives $x=y$. The second equation says either $y=0$ or $y=1$. If $y=0$ then $x=0$. But if $y=1$ then $x=1$. Therefore, we have two equilibria
 \[
 \boxed{\mathbf{x}_0^*=(0,0),\qquad \mathbf{x}_1^*=(1,1).}
 \]
-\paragraph{Step 3. (Optional) Check your work.}
+\examplestep{Step 3. (Optional) Check your work.}
 It is common for students to accidentally label additional points, such as $\textbf{x}=(0,1)$, as equilibrium points. To check whether it is truly an equilibrium, you may substitute $(0,1)$ into $f(x,y)=x-y$ and $g(x,y)=2y(y-1)$. If they are both zero, then it is a true equilibrium. Notice that $f(0,1)=-1\ne0$, so the point $(0,1)$ is not an equilibrium.
 
 \end{example}
@@ -326,7 +326,7 @@ We can then use eigenvalues and eigenvectors to sketch the nearby motion. For ex
     \end{scope}
 \end{tikzpicture}
 \end{center}
-\noindent If you know the exact numbers in the two matrices $A_0$ and $A_1$, then you can sketch the motion near each equilibrium. The next section is about how to find these matrices.
+\noindent How do we find the matrices $A_0$ and $A_1$ for a given nonlinear system?
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -360,7 +360,7 @@ Suppose the system $\textbf{x}'=\textbf{F}(\textbf{x})$ has an equilibrium $\mat
 $$
 \boxed{A^*=J(x^*,y^*)}
 $$
-give the local classification when their real parts are nonzero. Eigenvectors give the directions needed for the sketch. We will first use this rule, then explain why it works.
+determine stability when both real parts are nonzero. Real eigenvectors give tangent directions for the local sketch. We will first apply this rule and then explain why it works.
 
 \begin{example}[3]{
 Find the Jacobian and the linearization matrices at the two equilibria from Example 2:
@@ -397,7 +397,7 @@ f(x,y)=x-y,
 g(x,y)=2y(y-1)=2y^2-2y.
 \]
 
-\paragraph{Step 1. Calculate the partial derivatives.}
+\examplestep{Step 1. Calculate the partial derivatives.}
 
 For $f(x,y)=x-y$, we have
 \[
@@ -427,7 +427,7 @@ g_x & g_y
 \end{pmatrix}.
 \]
 
-\paragraph{Step 2. Evaluate at each equilibrium.}
+\examplestep{Step 2. Evaluate at each equilibrium.}
 
 At the equilibrium $\mathbf{x}_0^*=(0,0)$,
 \[
@@ -469,7 +469,7 @@ $$
         f_y & g_y
     \end{pmatrix}.
 $$
-Swapping these entries transposes the matrix. A matrix and its transpose have the same characteristic polynomial, so you still get the correct eigenvalues. However, the eigenvectors can change, and for centers and spirals the direction of rotation is reversed. Remember: differentiate each component across its own row. 
+Swapping these entries transposes the matrix. This preserves the eigenvalues. However, the eigenvectors can change, and for centers and spirals the direction of rotation is reversed. Remember: differentiate each component across its own row.
 
 
 %============================================
@@ -509,7 +509,7 @@ Find the equilibrium and sketch its nearby orbits:
 +\begin{pmatrix}2\\2\end{pmatrix}.
 \]
 }
-\paragraph{Step 1. Find the equilibrium.}
+\examplestep{Step 1. Find the equilibrium.}
 Solve
 \[
 -3x+y+2=0,\qquad -4x+2y+2=0.
@@ -519,7 +519,7 @@ The first equation gives $y=3x-2$. Substitution into the second gives $2x-2=0$, 
 \boxed{\mathbf{x}^*=(1,1).}
 \]
 
-\paragraph{Step 2. Find the local matrix.}
+\examplestep{Step 2. Find the local matrix.}
 Here $f(x,y)=-3x+y+2$ and $g(x,y)=-4x+2y+2$, so
 \[
 J(x,y)=\begin{pmatrix}-3&1\\-4&2\end{pmatrix},
@@ -528,7 +528,7 @@ A^*=J(1,1)=\begin{pmatrix}-3&1\\-4&2\end{pmatrix}.
 \]
 The constant forcing disappears when we differentiate.
 
-\paragraph{Step 3. Classify the equilibrium.}
+\examplestep{Step 3. Classify the equilibrium.}
 The characteristic equation is
 \[
 \lambda^2+\lambda-2=(\lambda+2)(\lambda-1)=0.
@@ -541,7 +541,7 @@ You should verify that the eigenpairs of the matrix are
 \]
 Since the eigenvalues have mixed signs, $(1,1)$ is a \textbf{saddle}.
 
-\paragraph{Step 4. Sketch near the equilibrium.}
+\examplestep{Step 4. Sketch near the equilibrium.}
 In a small disk centered at $(1,1)$, draw the eigenvector lines through the equilibrium
 \[
 \textbf{v}_1=\cvec{1,1} \quad\text{(inward)},\qquad
@@ -610,13 +610,13 @@ x'=x-y,\qquad y'=2y(y-1).
 \]
 Reuse the calculations from Examples 2 and 3.
 }
-\paragraph{Step 1. Find the equilibria.}
+\examplestep{Step 1. Find the equilibria.}
 Example 2 gives
 \[
 \mathbf{x}_0^*=(0,0),\qquad \mathbf{x}_1^*=(1,1).
 \]
 
-\paragraph{Step 2. Find the local matrices.}
+\examplestep{Step 2. Find the local matrices.}
 From Example 3,
 \[
 J(x,y)=\begin{pmatrix}1&-1\\0&4y-2\end{pmatrix},
@@ -628,7 +628,7 @@ A_0=J(0,0)=\begin{pmatrix}1&-1\\0&-2\end{pmatrix},
 A_1=J(1,1)=\begin{pmatrix}1&-1\\0&2\end{pmatrix}.
 \]
 
-\paragraph{Step 3. Classify each equilibrium.}
+\examplestep{Step 3. Classify each equilibrium.}
 Both matrices are triangular, so their eigenvalues are the diagonal entries.
 
 At $(0,0)$, the eigenpairs are
@@ -647,7 +647,7 @@ At $(1,1)$, the eigenpairs are
 \]
 Both eigenvalues are positive, so $(1,1)$ is an \textbf{unstable node}.
 
-\paragraph{Step 4. Sketch near each equilibrium.}
+\examplestep{Step 4. Sketch near each equilibrium.}
 
 \textbf{At the saddle $(0,0)$:} draw the horizontal direction with outward arrows and the direction $y=3x$ with inward arrows. Add curves entering along the attracting direction and bending away along the repelling direction.
 
@@ -690,7 +690,7 @@ The equilibrium is now at $\mathbf{u}=\mathbf{0}$. Keeping only the linear terms
 \[
 \boxed{\mathbf{u}'=A^*\mathbf{u},\qquad A^*=J(\mathbf{x}^*).}
 \]
-This explains our sketching procedure: use $A^*$ to sketch a familiar linear portrait, then place its origin at $\mathbf{x}^*$. This also explains why the local sketches must stay near the equilibria. Linearizations become increaseing less accurate the further you move away from its center of approximation.
+To sketch the linearization, draw the phase portrait for $A^*$ and shift its origin to $\mathbf{x}^*$. Farther away, the nonlinear terms we dropped can change the shape of the trajectories.
 
 % ==================================================
 
@@ -789,7 +789,7 @@ Now return to the nonlinear system
 \[
 x'=x-y,\qquad y'=2y(y-1).
 \]
-Near $(0,0)$ we have a saddle, and near $(1,1)$ we have an unstable node. Notice that both equilibria have a horizontal linear orbit, and they do not interfere with each other. However, their diagonal linear orbits do intersect if we try to extend them. This creates a problem. Orbits on the phase plane are not meant to intersect.
+Near $(0,0)$ we have a saddle, and near $(1,1)$ we have an unstable node. If we extend the two slanted eigenvector lines, they intersect. Distinct trajectories cannot cross, so we cannot simply extend both lines as straight orbits of the nonlinear system.
 
 The two schematic sketches below propose different extensions of the upper attracting branch of the saddle. The small local pictures are the same. The purple
 curves outside the circles are \textbf{tentative extensions}, not verified
@@ -837,15 +837,17 @@ The local pictures leave some connections undetermined. To guide the extension, 
     \item On $y=0$, we have $y'=0$ and $x'=x$. The horizontal rays point away from $(0,0)$.
     \item On $y=1$, we have $y'=0$ and $x'=x-1$. The horizontal rays point away from $(1,1)$.
 \end{enumerate}
-The lines $y=0$ and $y=1$ are called \textit{nullclines}. Nullclines are special lines that either satisfy $x'=0$ or $y'=0$. They help sketch the extended phase portrait. For this class, it is enough to draw one possible phase portrait. The real phase portrait can be computer-generated using the tool on the website \texttt{https://tadanagatakahashi.com/tools/nonlinear-systems/}. It turns out that the slanted linear orbit at $(0,0)$ and the horizontal unstable linear orbit at $(1,1)$ are connected.  
+The lines $y=0$ and $y=1$ are \textbf{nullclines} because $y'=0$ there. They are also invariant in this system. A solution starting on either line stays on it. Between the lines, $y'=2y(y-1)<0$, so trajectories move downward.
+
+The numerical portrait below shows connection A. One curved trajectory leaves the node $(1,1)$ tangent to $y=1$ and approaches the saddle $(0,0)$ tangent to $y=3x$. It stays in the strip $0<y<1$ for every finite time. You can explore this system with the \href{https://tadanagatakahashi.com/tools/nonlinear-systems/}{Nonlinear Phase Plane Tool}.
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.45\linewidth]{figs/phase_plane.png}
+    \includegraphics[alt={A trajectory between the horizontal invariant lines runs from the node at (1,1) toward the saddle at (0,0).},width=0.45\linewidth]{figs/phase_plane.png}
     \end{figure}
 You must be aware of the limitation of linearization.
 \begin{enumerate}
-    \item \textbf{Local information.} Linearization describes behavior near an equilibrium. Local linear orbits may continue to be linear.
-    \item \textbf{Exceptional eigenvalues.} Linearization is reliable for spirals, nodes, and saddles. The other four types need special care.
+    \item \textbf{Local information.} Eigenvector lines indicate tangent directions. Nonlinear orbits can bend away from these lines.
+    \item \textbf{Stability.} When both eigenvalues have nonzero real parts, linearization determines stability, including for stars and degenerate nodes. A zero or purely imaginary eigenvalue calls for a closer look at the nonlinear terms.
 \end{enumerate}
 For today's sketches, identify the equilibria, construct the local matrices, and draw the nearby motion. When extending those sketches, use additional information from the original system.
 

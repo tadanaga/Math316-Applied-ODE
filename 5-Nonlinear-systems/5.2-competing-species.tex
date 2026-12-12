@@ -45,17 +45,16 @@ Here $r$ is the \textbf{intrinsic growth rate}, and $K$ is
 the \textbf{carrying capacity}. A positive population grows when
 $x<K$ and declines when $x>K$, approaching $K$ over time. 
 
-Suppose $x(t)$ represents the population of rabbits living in a forest measured in thousands. To simplify the model we can let $r=3$ and $K=3$. Then we have 
+Suppose $x(t)$ measures the rabbit population in thousands. With $r=3$ and $K=3$, the model becomes
 $$
     x' = x(3-x). 
 $$
-There is a carrying capacity of $x^*=3000$ rabbits. This is an equilibrium solution. The other equilibrium is $x^*=0$ (extinction).
+The equilibrium $x^*=3$ represents the carrying capacity of 3000 rabbits. The other equilibrium, $x^*=0$, represents extinction.
 
 \subsection{Two Populations, One Ecosystem}
 Now imagine that in the same forest lives a population of deer. The rabbits and deer both graze on the same grass. Neither species eats the other, but both need the same limited food supply. Will one species disappear, or can both persist?
 
-Let $x(t)$ be the rabbit population and $y(t)$ be the deer population. We treat populations as continuous quantities, possibly measured in
-thousands of animals. Let's say the forest can sustain 2000 deer. The system
+Let $y(t)$ measure the deer population in thousands as well. Suppose the forest can sustain 2000 deer in the absence of rabbits. The system
 \begin{equation}\label{1}    
 \begin{dcases} 
     x' = x(3-x)\\[4pt]
@@ -72,7 +71,7 @@ Since both populations live in the same ecosystem, their system should have the 
 \end{dcases}
 \]
 A point $(x,y)$ records both populations at one time. This is an example of population dynamics.
-\textbf{Population dynamics} studies how multiple populations change within an ecosystem over time. 
+\textbf{Population dynamics} studies how one or more populations change over time.
 The goal of population dynamics is to develop models that realistically capture how populations of multiple species interact with one another and analyze the long-term behavior. The main tool for studying populations is the phase portrait. 
 
 \subsection{Population Phase Portrait}
@@ -128,7 +127,7 @@ First, we only care about the first quadrant of the phase plane. Negative popula
     {Solution curve};
 \draw[->,thin] (5.15,2.2) -- (5.3,1.45);
 \end{tikzpicture}
-\caption{A solution trajectory in the phase plane
+\caption{A schematic trajectory in the phase plane
 for a competing-species model. This one curve shows
 that the deer population falls and the rabbit population rises over time.}
 \label{fig:competing-species-trajectory}
@@ -154,8 +153,7 @@ The two new terms
 $$
     -2 xy \quad \text{and}\quad - xy
 $$
-are called \textbf{interaction terms}. Since $x$ and $y$ are never negative, the interaction terms are negative numbers. The competition between the rabbits and the deer hinder each other's growth rates. The coefficients of $xy$ measure the strength of competition
-in the chosen population units. The product itself $xy$ represents how often the rabbits and deer interact.
+are called \textbf{interaction terms}. Both are negative when both species are present, and both vanish if either species is absent. We assume the effect of competition is proportional to $xy$. The coefficients measure the strength of that effect on each species in the chosen units.
 
 This model assumes logistic growth in the absence of the other species,
 constant environmental conditions, and no migration. Unlike two
@@ -172,7 +170,7 @@ With both present, competition reduces both growth rates.
 First, we should begin by finding the equilibria. For this model, there are four equilibrium points.
 
 \begin{example}[1]{
-Find the equilibria and Jacobian of
+Find all equilibria of
 \[
 \begin{dcases}
 x'=x(3-x)-2xy,\\
@@ -181,7 +179,7 @@ y'=y(2-y)-xy.
 \]
 }
 
-\paragraph{Step 1. Set $x'=0$ and branch.}
+\examplestep{Step 1. Set $x'=0$ and branch.}
 Factoring the first equation gives
 \[
 x(3-x-2y)=0,
@@ -191,7 +189,7 @@ so there are two possibilities:
 x=0\qquad\text{or}\qquad 3-x-2y=0\ \ (\text{i.e. } x=3-2y).
 \]
 
-\paragraph{Step 2. Follow the branch $x=0$.}
+\examplestep{Step 2. Follow the branch $x=0$.}
 Substituting $x=0$ into $y'=0$ gives
 \[
 y(2-y)=0,
@@ -203,7 +201,7 @@ y=0 \;\Rightarrow\; (0,0),
 y=2 \;\Rightarrow\; (0,2).
 \]
 
-\paragraph{Step 3. Follow the branch $x=3-2y$.}
+\examplestep{Step 3. Follow the branch $x=3-2y$.}
 Substituting $x=3-2y$ into $y'=0$ gives
 \[
 y(2-y)-(3-2y)y=y(y-1)=0,
@@ -355,13 +353,13 @@ Next, we plug the four equilibrium points
 $$
 (0,0),\qquad(3,0),\qquad(0,2),\qquad(1,1)
 $$
-into the Jacobian matrix to the matrix $A=J(x^*,y^*)$. Then we find the eigenvalues and eigenvectors of $A$. Since this process is a bit time consuming, we will only show the calculations for equilibrium point $(1,1)$.  
+into the Jacobian to obtain $A=J(x^*,y^*)$. Then we find the eigenvalues and eigenvectors of $A$. Since this process is a bit time consuming, we will only show the calculations for equilibrium point $(1,1)$.
 
 \begin{example}[2]{
-Classify the equilibrium point $(1,1)$, and find its localized eigenvectors.
+Classify $(1,1)$ and find the eigenvectors of the linearization there.
 }
 
-\paragraph{Step 1. Evaluate the Jacobian.}
+\examplestep{Step 1. Evaluate the Jacobian.}
 At $(1,1)$,
 \[
 A=J(1,1)=
@@ -371,14 +369,14 @@ A=J(1,1)=
 \end{pmatrix}.
 \]
 
-\paragraph{Step 2. Find the eigenvalues.}
+\examplestep{Step 2. Find the eigenvalues.}
 The characteristic equation is
 \[
 \det(A-\lambda I)
 =
 \begin{vmatrix}
-1-\lambda &-2\\
--1&1-\lambda
+-1-\lambda &-2\\
+-1&-1-\lambda
 \end{vmatrix}
 =(\lambda+1)^2-2=0.
 \]
@@ -389,7 +387,7 @@ Therefore,
 \lambda_2=-1+\sqrt2>0.
 \]
 
-\paragraph{Step 3. Find the eigenvectors.}
+\examplestep{Step 3. Find the eigenvectors.}
 Corresponding eigenvectors are
 \[
 \mathbf{v}_1=
@@ -398,7 +396,7 @@ Corresponding eigenvectors are
 \mathbf{v}_2=
 \begin{pmatrix}-\sqrt2\\1\end{pmatrix}.
 \]
-Thus, near $(1,1)$:
+The eigenvalues have opposite signs, so $(1,1)$ is a \textbf{saddle}. Near this point,
 \begin{itemize}
     \item the stable direction has slope $1/\sqrt2$;
     \item the unstable direction has slope $-1/\sqrt2$.
@@ -445,7 +443,7 @@ Saddle
 \subsection{Sketching the Local Behavior}
 
 Begin by plotting the four equilibria. Draw short eigendirections
-through each point and add arrows. Near a stable node, curved trajectories approach tangent to the slow eigenvector line. Near the saddle, curves come in along the attracting direction and bend away along the repelling direction. Keep only the portions in the population phase plane.
+through each point and add arrows. At each stable node here, interior trajectories approach tangent to the slow eigenvector line. Near the saddle, curves come in along the attracting direction and bend away along the repelling direction. Keep only the portions in the population phase plane.
 
 \begin{center}
 \begin{tikzpicture}[scale=1.7]
@@ -643,14 +641,14 @@ Find and classify the positive equilibrium of
 x'=x(3-x-y),\qquad y'=y\left(2-y-\frac{x}{2}\right).
 \]
 }
-\paragraph{Step 1. Find the positive equilibrium.}
+\examplestep{Step 1. Find the positive equilibrium.}
 Since $x,y>0$, divide out the population factors:
 \[
 x+y=3,\qquad \frac{x}{2}+y=2.
 \]
 Subtracting gives $x/2=1$. Thus $(x^*,y^*)=(2,1)$.
 
-\paragraph{Step 2. Classify it.}
+\examplestep{Step 2. Classify it.}
 The Jacobian at this point is
 \[
 J(2,1)=
@@ -673,7 +671,7 @@ The figure below shows the phase portrait for
 \[
 x'=x(3-x-y),\qquad y'=y\left(2-y-\frac{x}{2}\right).
 \]
-The equilibrium point $(2,1)$ is stable. In the forest where rabbits and deer share the same resources, the two populations stabilize at 2000 rabbits and 1000 deer.
+With both species present initially, the populations approach $(2,1)$, or 2000 rabbits and 1000 deer. If one species is absent initially, it stays absent.
 
 \begin{center}
 \begin{tikzpicture}[scale=1.65,>=Stealth]

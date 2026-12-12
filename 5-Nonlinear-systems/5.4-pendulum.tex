@@ -238,7 +238,7 @@ In this form, we may find the equilibria and the Jacobian of the system. Then we
 \section{Pendulum without Friction}
 
 \subsection{Simplification}
-To make the analysis a bit simpler let's choose $\gamma=0$ and choose and $\omega^2=4$ so the model becomes 
+For the undamped pendulum, take $\gamma=0$ and $\omega^2=4$. The equation becomes
 \[
 \theta''+4\sin\theta=0.
 \]
@@ -267,7 +267,7 @@ y'=-4\sin x.
 \]
 }
 
-\paragraph{Step 1. Find the equilibria.}
+\examplestep{Step 1. Find the equilibria.}
 Set both derivatives equal to zero:
 \[
 y=0,\qquad \sin x=0.
@@ -280,7 +280,7 @@ $$
 \boxed{(-\pi,0), \quad (0,0),\quad (\pi,0)}.
 $$
 
-\paragraph{Step 2. Compute the Jacobian.}
+\examplestep{Step 2. Compute the Jacobian.}
 The Jacobian is
 \[
 \boxed{
@@ -297,7 +297,7 @@ Notice that $g_x(x,y)=-4\cos(x)$ changes signs depending on the equilibrium poin
 \]
 so we consider even and odd multiples separately.
 
-\paragraph{Step 3. Classify $(0,0)$.}
+\examplestep{Step 3. Classify $(0,0)$.}
 At $(0,0)$, the Jacobian is
 \[
 J(0,0)=
@@ -310,9 +310,9 @@ The characteristic equation is $\lambda^2+4=0,$ which means the eigenvalues are 
 $$
 \qquad \lambda=\pm2i.
 $$
-The eigenvalues indicate that $(0,0)$ is a center. Based on the structure of $J(0,0)$ we can more precisely say that it is a tall ellipse going clockwise. To be precise, this doesn't prove that $(0,0)$ has local closed orbits. We will justify this with more analysis.
+The \textbf{linearized system} has a center. Its trajectories satisfy $4x^2+y^2=C$, so they are tall ellipses. At $(1,0)$ the linearized velocity is $(0,-4)$, giving clockwise motion. We still need to check whether the nonlinear orbits close up.
 
-\paragraph{Step 4. Classify $(-\pi,0)$ and $(\pi,0)$.}
+\examplestep{Step 4. Classify $(-\pi,0)$ and $(\pi,0)$.}
 At either point, the Jacobian is 
 \[
 J=
@@ -342,9 +342,9 @@ and the stable tangent direction has slope $-2$.
 %-------------------------------------------------------------
 \subsection{Phase Portrait}
 
-To sketch the phase portrait, begin by marking the three equilibrium points $(-\pi,0)$, $(0,0)$, and $(\pi,0)$. Draw a few tall, clockwise ellipses centered at $(0,0)$. At $(-\pi,0)$ and $(\pi,0)$ draw X-shaped  linear orbits (these are called \textit{separatrices}) for the saddle. The positive slope orbit is unstable, and the negative slope orbit is stable. 
+Begin by marking $(-\pi,0)$, $(0,0)$, and $(\pi,0)$. Sketch small clockwise ellipses near the origin. At each saddle, draw short tangent lines of slope $2$ and $-2$. Orient the rays of slope $2$ outward and those of slope $-2$ inward.
 
-It turns out that the linear orbits at $(\pm \pi,0)$ are \textit{connected}! The unstable orbit from $(-\pi,0)$ is connected to the stable orbit at $(\pi,0)$. A picture of the phase is shown in the figure below.
+The curved trajectories connecting the saddles are \textbf{separatrices}. The upper branch goes from $(-\pi,0)$ toward $(\pi,0)$ because $x^\prime=y>0$. The lower branch runs in the opposite direction. The straight lines from the linearization give the tangents at the saddles.
 
 \begin{center}
 \begin{tikzpicture}[x=1cm,y=0.65cm,>=Stealth]
@@ -370,8 +370,9 @@ It turns out that the linear orbits at $(\pm \pi,0)$ are \textit{connected}! The
 
             % Clockwise orientation.
             \foreach \start in {45,225}{
+                \pgfmathsetmacro{\arrowend}{\start+25}
                 \draw[thick,->,
-                      domain=\start:{\start+25},
+                      domain=\start:\arrowend,
                       samples=25,variable=\q]
                     plot
                     ({2*rad(asin(\k*sin(\q)))},
@@ -426,15 +427,16 @@ It turns out that the linear orbits at $(\pm \pi,0)$ are \textit{connected}! The
                  {-sqrt(2*\energy-8*(1-cos(deg(\s))))});
 
             \foreach \start in {-2,1}{
+                \pgfmathsetmacro{\arrowend}{\start+0.5}
                 \draw[->,
-                      domain=\start:{\start+0.5},
+                      domain=\start:\arrowend,
                       samples=25,variable=\s]
                     plot
                     ({\s},
                      {sqrt(2*\energy-8*(1-cos(deg(\s))))});
 
                 \draw[->,
-                      domain={\start+0.5}:\start,
+                      domain=\arrowend:\start,
                       samples=25,variable=\s]
                     plot
                     ({\s},
@@ -455,11 +457,11 @@ It turns out that the linear orbits at $(\pm \pi,0)$ are \textit{connected}! The
 
 \subsection{Why the Orbits Are Closed}
 
-For our system, the \textbf{energy}
+For our system, the \textbf{energy} divided by $mL^2$ is
 \[
-E(x,y)=\frac12y^2+4(1-\cos x)
+E(x,y)=\frac12y^2+4(1-\cos x).
 \]
-stays constant along each trajectory. We can prove this showing $E'=0$:
+To see why this quantity stays constant, differentiate along a solution.
 \[
 \frac{dE}{dt}
 =yy'+4\sin x\,x'
@@ -467,11 +469,7 @@ stays constant along each trajectory. We can prove this showing $E'=0$:
 \]
 Thus, each trajectory stays on a level curve $E(x,y)=C$.
 
-Near $(0,0)$, these level curves are closed loops
-surrounding the minimum of $E$. Since there are no
-other equilibria on these loops, solutions keep
-moving around them and repeat. This confirms that
-$(0,0)$ is a \textbf{center} for the nonlinear system.
+The minimum energy at $(0,0)$ is $0$, and the energy at either saddle is $8$. For $0<C<8$, the equation $y=\pm\sqrt{2C-8(1-\cos x)}$ gives two arcs between the turning points in $-\pi<x<\pi$. They join to form a closed loop. The velocity never vanishes on that loop, so the motion repeats. Thus $(0,0)$ is a \textbf{center} for the nonlinear system.
 The same argument applies at every $(2n\pi,0)$.
 
 % ===========================================
@@ -480,9 +478,9 @@ The same argument applies at every $(2n\pi,0)$.
 
 \subsection{Meaning of the Equilibria}
 
-In our nonlinear system $x=\theta$ represents the angular displacement of the rod, and $y=\theta'$ represents the angular velocity. Intuitively, any equilibria of the system $(x^*,y^*)$ physically represents a position where the pendulum does not move. 
+An equilibrium $(x^*,y^*)$ describes a pendulum that remains at a fixed angle with zero angular velocity.
 
-The equilibrium $(0,0)$ represents $\theta=0$ with zero velocity. The angle $\theta=0$ physically corresponds to the bob handing straight down, motionless. This is stable position. 
+At $(0,0)$, the bob hangs straight down at rest. This is a \textbf{stable equilibrium}.
 
 The other equilibria $(\pm \pi,0)$ correspond to the bob standing straight above the pivot point in the 12 o'clock position! Since the pendulum is periodic, $\theta=\pi$ and $\theta=-\pi$ correspond to the same position. The pendulum is motionless in the upright position, but it is not stable. A slight nudge will cause the pendulum to swing away. 
 
@@ -492,14 +490,14 @@ The other equilibria $(\pm \pi,0)$ correspond to the bob standing straight above
 The horizontal axis records the angle $x=\theta$, and the
 vertical axis records the angular velocity $y=\theta'$.
 Above the horizontal axis, $\theta'>0$, so the angle increases.
-Below it, $\theta'<0$, so the angle decreases. We take positive angles to mean counterclockwise rotation. 
+Below it, $\theta'<0$, so the angle decreases. The sign of the angular velocity determines the direction of rotation of the bob.
 
 Look at the phase portrait below. There are four types of solution curves shown color coded in the figure.
 
 The \textbf{blue curves represent oscillations}.
 The pendulum swings back and forth around its downward
 position. Each curve crosses the horizontal axis at two
-turning points, where the pendulum momentarily stops and
+turning points, where the bob stops and
 reverses direction. Since there is no damping, the motion
 repeats without losing amplitude.
 
@@ -584,14 +582,15 @@ throughout the motion. These curves also represent endless swings over the top o
             ({\s},{-sqrt(2*\energy-8*(1-cos(deg(\s))))});
 
         \foreach \start in {-5,1,7}{
+            \pgfmathsetmacro{\arrowend}{\start+0.5}
             \draw[orange!85!black,thick,->,
-                  domain=\start:{\start+0.5},
+                  domain=\start:\arrowend,
                   samples=20,variable=\s]
                 plot
                 ({\s},{sqrt(2*\energy-8*(1-cos(deg(\s))))});
 
             \draw[purple,thick,->,
-                  domain={\start+0.5}:\start,
+                  domain=\arrowend:\start,
                   samples=20,variable=\s]
                 plot
                 ({\s},{-sqrt(2*\energy-8*(1-cos(deg(\s))))});
@@ -611,7 +610,7 @@ throughout the motion. These curves also represent endless swings over the top o
 \end{tikzpicture}
 
 \small
-Blue: small swings.
+Blue: oscillations.
 Green: separatrices.
 Orange: full counterclockwise rotations ($y>0$).
 Purple: full clockwise rotations ($y<0$).
@@ -660,7 +659,7 @@ Then use the phase portrait to determine the type of motion.
 \end{enumerate}
 }
 
-\paragraph{(a) Released from rest.}
+\examplestep{(a) Released from rest.}
 The pendulum starts at an angle $\pi/2$ counterclockwise
 from the downward position and is released from rest.
 The initial point on the phase plane is
@@ -673,7 +672,7 @@ then swings back and forth between
 $\theta=-\pi/2$ and $\theta=\pi/2$.
 The motion is an \textbf{oscillation}.
 
-\paragraph{(b) Given an initial push.}
+\examplestep{(b) Given an initial push.}
 The pendulum starts at the downward position with
 angular velocity $-5$ radians per unit time.
 The negative sign means it initially moves clockwise.
@@ -747,8 +746,9 @@ direction. The motion is a \textbf{clockwise rotation}.
 
     % Clockwise motion in the phase plane.
     \foreach \start in {20,110,200,290}{
+        \pgfmathsetmacro{\arrowend}{\start+18}
         \draw[oscillation,->,
-              domain=\start:{\start+18},
+              domain=\start:\arrowend,
               samples=25,variable=\q]
             plot
             ({2*rad(asin(sin(\q)/sqrt(2)))},
@@ -764,8 +764,9 @@ direction. The motion is a \textbf{clockwise rotation}.
 
     % Motion is to the left because theta' < 0.
     \foreach \start in {-2,0.8,3}{
+        \pgfmathsetmacro{\arrowend}{\start-0.5}
         \draw[rotation,->,
-              domain=\start:{\start-0.5},
+              domain=\start:\arrowend,
               samples=25,variable=\s]
             plot
             ({\s},{-sqrt(17+8*cos(deg(\s)))});
@@ -818,10 +819,12 @@ With friction, the pendulum equation becomes
 \qquad \gamma>0,\quad \omega>0.
 \]
 The coefficient $\gamma$ measures damping.
-When $\gamma=0$, oscillations and rotations can
-continue indefinitely. When $\gamma>0$, friction
-removes energy, so these motions cannot continue
-indefinitely.
+Without damping, oscillations of fixed amplitude and full rotations can continue indefinitely. With damping,
+\[
+\frac{d}{dt}\left[\tfrac12(\theta')^2+\omega^2(1-\cos\theta)\right]
+=-\gamma(\theta')^2.
+\]
+The pendulum loses energy whenever it moves. Full rotations eventually stop. With weak damping, the bob can keep swinging with ever smaller amplitude.
 
 The damped and undamped models have two things in common:
 \begin{itemize}
@@ -868,7 +871,7 @@ of the damped pendulum
 }
 Here, $\gamma=2$ and $\omega=2$.
 
-\paragraph{Step 1. Write the system and its Jacobian.}
+\examplestep{Step 1. Write the system and its Jacobian.}
 Let $x=\theta$ and $y=\theta'$. Then
 \[
 \begin{dcases}
@@ -883,7 +886,7 @@ J(x,y)=
 \end{pmatrix}.
 \]
 
-\paragraph{Step 2. Evaluate at the downward equilibria.}
+\examplestep{Step 2. Evaluate at the downward equilibria.}
 Since $\cos(2n\pi)=1$, every downward equilibrium
 has the same linearization:
 \[
@@ -902,7 +905,7 @@ which gives
 \lambda=-1\pm i\sqrt{3}.
 \]
 
-\paragraph{Step 3. Classify and interpret.}
+\examplestep{Step 3. Classify and interpret.}
 The eigenvalues are complex with negative real parts, so
 \[
 \boxed{\text{Every }(2n\pi,0)\text{ is a stable spiral}.}
@@ -922,8 +925,7 @@ equilibrium:
 
     \item \textbf{Critically damped}: the bob approaches
     equilibrium without repeated oscillations.
-    A crossing of equilibrium depends on the initial
-    conditions; there is not necessarily one oscillation.
+    Depending on the initial conditions, the bob may pass through the downward position once before settling.
 
     \item \textbf{Overdamped}: the bob approaches
     equilibrium without repeated oscillations.
@@ -934,14 +936,14 @@ equilibrium:
 \centering
 \begin{subfigure}[t]{0.48\textwidth}
     \centering
-    \includegraphics[width=\linewidth]
+    \includegraphics[alt={Trajectories spiral clockwise toward the downward equilibrium.},width=\linewidth]
         {figs/pend_under.png}
     \caption{Underdamped: $0<\gamma<2\omega$.}
 \end{subfigure}
 \hfill
 \begin{subfigure}[t]{0.48\textwidth}
     \centering
-    \includegraphics[width=\linewidth]
+    \includegraphics[alt={Trajectories approach a stable node along two distinct eigendirections or tangent to the slower one.},width=\linewidth]
         {figs/pend_over.png}
     \caption{Overdamped: $\gamma>2\omega$.}
 \end{subfigure}
@@ -950,7 +952,7 @@ equilibrium:
 
 \begin{subfigure}[t]{0.48\textwidth}
     \centering
-    \includegraphics[width=\linewidth]
+    \includegraphics[alt={The stable degenerate node has one eigenvector direction. Curves approach tangent to that line.},width=\linewidth]
         {figs/pend_crit.png}
     \caption{Critically damped: $\gamma=2\omega$.}
 \end{subfigure}
