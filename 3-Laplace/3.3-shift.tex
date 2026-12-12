@@ -36,6 +36,27 @@
 \noindent
 \begin{minipage}[t]{0.60\linewidth}
 \vspace{0pt}
+\begin{center}
+
+
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{|c|c|c|}
+\hline
+\multicolumn{3}{|c|}{%
+    \shortstack{\textbf{Current Table}\\\textbf{of Transforms}}}\\
+\hline
+&$x(t)$ & $X(s)$\\
+\hline
+1&$1$ & $\tfrac{1}{s}$\\
+2&$t$ & $\tfrac{1}{s^2}$\\
+3&$t^n$ & $\tfrac{n!}{s^{n+1}}$\\
+4&$e^{at}$ & $\tfrac{1}{s-a}$\\
+5&$\cos(\beta t)$ & $\tfrac{s}{s^2+\beta^2}$\\
+6&$\sin(\beta t)$ & $\tfrac{\beta}{s^2+\beta^2}$\\
+\hline
+\end{tabular}
+\end{center}
+
 Our goal is to use Laplace transforms to solve more
 types of second-order DEs. Our current table lets us
 recover constants, polynomials, exponentials,
@@ -98,6 +119,8 @@ but our table does not yet include their product $te^{-2t}$.
 \begin{minipage}[t]{0.55\linewidth}
 \vspace{0pt}
 \centering
+\begin{center}
+
 \renewcommand{\arraystretch}{1.4}
 \begin{tabular}{|l|c|c|}
 \hline
@@ -118,6 +141,17 @@ Complex ($\alpha\ne0$) & $x''+2x'+5x=0$ & \\
 \end{minipage}
 
 
+\end{center}
+Now consider an equation with a repeated root:
+\[
+x''+4x'+4x=0.
+\]
+which has the general solution
+\[
+x(t)=c_1e^{-2t}+c_2te^{-2t}.
+\]
+We know the transforms of $t$ and $e^{-2t}$ separately,
+but our table does not yet include their product $te^{-2t}$. 
 Similarly, consider an equation with complex roots
 having a nonzero real part:
 \[
