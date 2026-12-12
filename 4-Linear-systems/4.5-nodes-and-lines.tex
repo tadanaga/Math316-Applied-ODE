@@ -228,11 +228,11 @@ Sketch the linear orbits. Then sketch the trajectory through $(1,1)$
 and indicate its direction of motion.
 }
 
-\paragraph{Step 1. Draw and orient the linear orbits.}
+\examplestep{Step 1. Draw and orient the linear orbits.}
 The eigenvector lines are the coordinate axes. Since $\lambda_1=-1$
 and $\lambda_2=-2$, all four rays point toward the origin.
 
-\paragraph{Step 2. Find the curve through $(1,1)$.}
+\examplestep{Step 2. Find the curve through $(1,1)$.}
 The general solution is
 \[
     x=c_1e^{-t},\qquad y=c_2e^{-2t}.
@@ -383,7 +383,7 @@ $t$, the first term gives the direction of the solution:
     \mathbf{x}(t)\approx
     c_1e^{-t}\begin{pmatrix}1\\0\end{pmatrix}.
 \]
-The particle therefore enters the origin tangent to the direction $\textbf{v}_1=\cvec{1,0}$.
+The particle therefore approaches the origin tangent to the direction $\textbf{v}_1=\cvec{1,0}$.
 
 \paragraph{What happens at $t\to-\infty$?}
 Now trace the same curve backward, away from the origin. As
@@ -393,11 +393,11 @@ For large negative $t$, the second term gives the direction:
     \mathbf{x}(t)\approx
     c_2e^{-2t}\begin{pmatrix}0\\1\end{pmatrix}.
 \]
-The particle therefore escapes to infinity tangent to the direction $\textbf{v}_2=\cvec{0,1}$.
+Far from the origin, the tangent direction becomes nearly parallel to $\mathbf{v}_2=\cvec{0,1}$.
 
 \paragraph{Sketching rule.}
 For a node with two distinct negative eigenvalues, suppose $|\lambda_1|>|\lambda_2|$. 
-We will refer to $\lambda_1$ as the \textbf{dominant} eigenvalue. The curved trajectories have a
+We will refer to $\lambda_1$ as the \textbf{dominant eigenvalue far from the origin}. The curved trajectories have a
 \textbf{parabola-like shape that opens toward the eigenvector direction
 of the dominant eigenvalue}. Near the origin, draw each curve tangent
 to the other eigenvector line. Since both eigenvalues are negative,
@@ -415,19 +415,19 @@ Sketch the phase portrait for
 Mark the trajectory through $(3,-1)$ and indicate its direction of motion.
 }
 
-\paragraph{Step 1. Draw and orient the linear orbits.}
+\examplestep{Step 1. Draw and orient the linear orbits.}
 The eigenvector $(1,-1)^T$ gives the line $y=-x$, and the eigenvector
 $(4,1)^T$ gives the line $y=x/4$. Draw both lines through the origin.
 Since both eigenvalues are negative, all four rays point inward.
 
-\paragraph{Step 2. Decide which way the trajectories open.}
+\examplestep{Step 2. Decide which way the trajectories open.}
 Compare $|-3|=3$ with $|-1|=1$. The \textbf{dominant eigenvalue far
 from the origin} is $\lambda=-3$, paired with $(1,-1)^T$. Thus the
 curved trajectories have a \textbf{parabola-like shape that opens
 toward the $y=-x$ direction}. Near the origin, they are tangent to
 the other eigenvector line, $y=x/4$.
 
-\paragraph{Step 3. Draw the trajectory through $(3,-1)$.}
+\examplestep{Step 3. Draw the trajectory through $(3,-1)$.}
 Mark $(3,-1)$ between the two eigenvector lines. Starting near the
 origin, sketch a curve just below $y=x/4$. Bend it through $(3,-1)$
 so that it opens toward the lower-right ray of $y=-x$. Now place an
@@ -642,11 +642,11 @@ Sketch the phase portrait for the general solution from Example 3:
 \]
 }
 
-\paragraph{Step 1. Draw the line for $\lambda_1=0$.}
+\examplestep{Step 1. Draw the line for $\lambda_1=0$.}
 The eigenvector $\textbf{v}_1=\cvec{1,-1}$ gives the line $y=-x$.
 
-\paragraph{Step 2. Draw some lines $\lambda_2=-1$}
-Pick a few points that line, e.g. $(-1,1)$, $(-3,3)$ and draw lines parallel to $\textbf{v}_2=\cvec{2,-1}$. Since $\lambda_2<0$, orient the rays heading toward the points on the line $y=-x$.
+\examplestep{Step 2. Draw and orient the parallel rays.}
+Pick a few points on that line, e.g. $(-1,1)$, $(-3,3)$ and draw lines parallel to $\textbf{v}_2=\cvec{2,-1}$. Since $\lambda_2<0$, orient the rays heading toward the points on the line $y=-x$.
 
 \begin{center}
 \begin{tikzpicture}[scale=.72,>=Stealth]
@@ -790,7 +790,7 @@ Curved paths are tangent to one eigenvector line at the origin in the limit.
 % -----------------
 
 \subsection{Line of Equilibria}
-When one eigenvalue is zero, then you have an infinite number of equilibria all along a line. This line can be either stable or unstable depending on the sign of the non-zero eigenvalue.
+When exactly one eigenvalue is zero, there are an infinite number of equilibria all along a line. This line can be either stable or unstable depending on the sign of the non-zero eigenvalue.
 
 We have covered 3 out of the 7 phase portraits. Two of them involve complex eigenvalues. The last two involve repeated eigenvalues.
 \end{document}

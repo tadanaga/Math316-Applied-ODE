@@ -82,7 +82,7 @@ ax+by=f,\\
 cx+dy=g
 \end{dcases}
 \]
-have? Each equation describes a line in the $xy$-plane.
+have? Each equation with at least one nonzero coefficient describes a line in the $xy$-plane.
 A solution $(x,y)$ must lie on both lines, so solving
 the system means finding their intersection.
 
@@ -106,7 +106,7 @@ intersection, if any.
 \end{enumerate}
 }
 
-\paragraph{(a)}
+\examplestep{(a)}
 Set the two expressions for $y$ equal:
 \[
 3x-1=2x+1
@@ -142,7 +142,7 @@ Substituting gives $y=5$, so the intersection is
 \end{tikzpicture}
 \end{center}
 
-\paragraph{(b)}
+\examplestep{(b)}
 The lines have the same slope but different intercepts.
 They are \textbf{parallel}, so there is no intersection.
 
@@ -170,7 +170,7 @@ They are \textbf{parallel}, so there is no intersection.
 \end{tikzpicture}
 \end{center}
 
-\paragraph{(c)}
+\examplestep{(c)}
 Dividing the second equation by $2$ gives $y=x+2$.
 The lines are \textbf{coincident}, so there are
 infinitely many intersections. Every point on
@@ -219,8 +219,8 @@ v_1\\v_2
 \end{pmatrix}
 =
 \begin{pmatrix}
-u_1+v_1\\u_2+v_2.
-\end{pmatrix}
+u_1+v_1\\u_2+v_2
+\end{pmatrix}.
 \]
 For example,
 \[
@@ -514,7 +514,7 @@ A\mathbf{x}=\mathbf{b}.
 \end{equation}
 Let's call \eqref{expanded} the \textit{expanded form} and \eqref{matrix} the \textit{matrix form}. The objective is to find the vector $\textbf{x}$, given $A$ and $\textbf{b}$.
 
-Suppose we replace $A$, $\textbf{x}$, and $\textbf{b}$ with scalars. Then how would you solve for $x$? You can multiply both sides by the reciprocal of $A$, $A^{-1}$: 
+Suppose we replace $A$, $\textbf{x}$, and $\textbf{b}$ with scalars. Then how would you solve for $x$? If $A\ne 0$, you can multiply both sides by the reciprocal of $A$, $A^{-1}$:
 \begin{align*}
     Ax&=b\\
     A^{-1}Ax&=A^{-1}b\\
@@ -604,7 +604,7 @@ Find the solution to
 \end{dcases}
 \]
 }
-\paragraph{Step 1. Write the matrix equation.}
+\examplestep{Step 1. Write the matrix equation.}
 \[
 \underbrace{
 \begin{pmatrix}
@@ -618,7 +618,7 @@ Find the solution to
 \begin{pmatrix}-1\\1\end{pmatrix}}_{\mathbf{b}}.
 \]
 
-\paragraph{Step 2. Find the inverse.}
+\examplestep{Step 2. Find the inverse.}
 We calculate the inverse using the formula
 \[
 A^{-1}
@@ -639,7 +639,7 @@ d&-b\\
 \end{pmatrix}.
 \]
 
-\paragraph{Step 3. Multiply by the right-hand side.}
+\examplestep{Step 3. Multiply by the right-hand side.}
 \[
 \mathbf{x}=A^{-1}\mathbf{b}
 =
@@ -757,14 +757,14 @@ Find all solutions:
 \begin{pmatrix}3\\6\end{pmatrix}.
 \]
 }
-\paragraph{Step 1. Check the determinant.}
+\examplestep{Step 1. Check the determinant.}
 \[
 \det(A)=1(4)-2(2)=0.
 \]
 The matrix is singular, so we cannot use
 $A^{-1}\mathbf{b}$.
 
-\paragraph{Step 2. Compare the equations.}
+\examplestep{Step 2. Compare the equations.}
 Rewriting the system back in expanded form gives
 \[
 \begin{dcases}
@@ -780,7 +780,7 @@ Every point on
 \]
 solves the system. There are infinitely many solutions.
 
-\paragraph{Step 3. Solve for $y$.} If $x+2y=3$ then $y=-\tfrac{1}{2}x+\tfrac{3}{2}$. There is no restriction on $x$. Therefore, solution is all points on the line
+\examplestep{Step 3. Solve for $y$.} If $x+2y=3$ then $y=-\tfrac{1}{2}x+\tfrac{3}{2}$. There is no restriction on $x$. Therefore, the solutions are all points on the line
 \[
 \boxed{
 y=-\frac{1}{2}x+\frac{3}{2},
@@ -803,8 +803,8 @@ Find all solutions:
 \begin{pmatrix}3\\8\end{pmatrix}.
 \]
 }
-\paragraph{Step 1. Check the determinant.} We already know $\det(A)=0$.
-\paragraph{Step 2. Compare the equations.}
+\examplestep{Step 1. Check the determinant.} We already know $\det(A)=0$.
+\examplestep{Step 2. Compare the equations.}
 Writing the system in expanded form gives
 \[
 \begin{dcases}
@@ -893,7 +893,9 @@ $$
         f \\g
     \end{pmatrix}
 $$
-then you can follow this flowchart. 
+then you can follow this flowchart. A row that reduces to $0=0$ imposes no restriction.
+A row that reduces to $0=c$ with $c\ne0$ makes the system inconsistent.
+If $A$ is the zero matrix and $\mathbf b=\mathbf 0$, every point in the plane is a solution.
 
 \begin{center}
 \begin{tikzpicture}[
@@ -927,14 +929,14 @@ then you can follow this flowchart.
 
 \node[result] (homogeneous) at (-2,-4.3)
     {$\infty$ solutions\\
-     $y=mx$};
+     line or plane};
 
 \node[decision] (same) at (1.6,-4.3)
-    {Same line?};
+    {Consistent?};
 
 \node[result] (infinite) at (-2,-6)
     {$\infty$ solutions\\
-     $y=mx+k$};
+     on a line};
 
 \node[result] (none) at (1.6,-6)
     {No solution};

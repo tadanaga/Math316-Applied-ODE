@@ -42,7 +42,7 @@ We have the general solution when the eigenvalues are
     \item[a)] real and distinct $\lambda_1\ne \lambda_2$, and
     \item[b)] nonreal $\lambda_{1,2}=\alpha \pm i\beta$ with $\beta\ne0$.
 \end{enumerate}
-Today, we will study the \textbf{last case}: when the eigenvalue is repeated, $\lambda_1=\lambda_2$. This  separates into two subcases. To illustrate this point, we will examine two matrices with the same characteristic polynomial.
+Today, we will study the \textbf{last case}: when the eigenvalue is repeated and nonzero, $\lambda_1=\lambda_2$. This  separates into two subcases. To illustrate this point, we will examine two matrices with the same characteristic polynomial.
 
 \subsection{Compare the Matrices}
 Consider the two matrices
@@ -166,7 +166,7 @@ Find the solution to
 \end{pmatrix}
 \]
 }
-\paragraph{Step 1. Identify the eigenvalue and write the solution.}
+\examplestep{Step 1. Identify the eigenvalue and write the solution.}
     Since the diagonal elements of $A$ are $3$, we identify $\lambda=3$. Substitute this into the solution
 \begin{align*}
 \mathbf{x}(t) &= c_1 \mathbf{v}_1 e^{\lambda_1 t} + c_2 \mathbf{v}_2 e^{\lambda_2 t}\\
@@ -178,7 +178,7 @@ Find the solution to
 \end{align*}
 There is no need to deviate from our usual formula since the eigenvectors are independent.
 
-\paragraph{Step 2. Solve for $c_1$ and $c_2$.} Applying the initial condition gives the equation 
+\examplestep{Step 2. Solve for $c_1$ and $c_2$.} Applying the initial condition gives the equation
 $$
 \textbf{x}(0)=\begin{pmatrix}
     1\\2
@@ -310,6 +310,8 @@ This is a star node with an eigenvalue $\lambda=-2$. Every nonconstant trajector
 $$
 \boxed{\text{(0,0) is a stable star.}}
 $$
+\end{example}
+
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}
@@ -337,7 +339,7 @@ $$
 % y-axis orbit
 \addplot[blue,thick,domain=-4:4,samples=2] coordinates {(0,-4) (0,4)};
 
-% arrows pointing away from the origin
+% Arrows point toward the origin.
 \draw[blue,<-,thick] (axis cs:0.9,0) -- (axis cs:1.7,0);
 \draw[blue,<-,thick] (axis cs:-0.9,0) -- (axis cs:-1.7,0);
 \draw[blue,<-,thick] (axis cs:0,0.9) -- (axis cs:0,1.7);
@@ -358,7 +360,6 @@ $$
 \end{tikzpicture}
 \caption{A stable star.}
 \end{figure}
-\end{example}
 
 %============================================
 \pagebreak
@@ -368,14 +369,14 @@ $$
 
 \subsection{Generalized Eigenvector}
 
-Let's assume that $A$ has the repeated eigenvalue $\lambda$, but only one independent eigenvector $\mathbf{v}$. In this case, we say that the matrix is \textbf{deficient} (or \textbf{non-diagonalizable}) because it is missing an eigenvector. The issue with a missing eigenvector is that usual general solution does not work:
+Suppose $A$ has a repeated eigenvalue $\lambda$ and only one independent eigenvector $\mathbf v$. Such a matrix is \textbf{defective} (or \textbf{non-diagonalizable}). Using the same eigenvector twice gives only one independent solution, even if we start with two constants.
 \begin{align*}    
-\mathbf{x}(t) &= c_1 \mathbf{v}_1 e^{\lambda_1 t} + c_2 \mathbf{v}_2 e^{\lambda_1 t}\\
+\mathbf{x}(t) &= c_1 \mathbf{v}_1 e^{\lambda_1 t} + c_2 \mathbf{v}_2 e^{\lambda_2 t}\\
      &= c_1 \mathbf{v} e^{\lambda t} + c_2 \mathbf{v} e^{\lambda t}\\
     &=C\textbf{v}e^{\lambda t}.
 \end{align*}
 
-Deficient matrices have a second non-zero vector \textbf{w}, called the \textbf{generalized eigenvector}, which satisfies 
+To find a second independent solution, choose a \textbf{generalized eigenvector} $\mathbf w$ satisfying
     \[
     \boxed{(A-\lambda I)\mathbf{w}=\mathbf{v}.}
     \]
@@ -431,17 +432,17 @@ The formula \eqref{1} is simply a linear combination of $\textbf{x}_1$ and $\tex
 
 % --------------
 
-\begin{example}[4]{
+\begin{example}[3]{
 Find the general solution to 
 \[
 \mathbf{x}' = \begin{pmatrix}3&1\\-1&1\end{pmatrix}\mathbf{x}.
 \]
 }
-\paragraph{Step 1. Find the eigenvalue.}
+\examplestep{Step 1. Find the eigenvalue.}
 $$0=\det(A-\lambda I)=\begin{vmatrix}
     3-\lambda & 1\\-1 & 1-\lambda
 \end{vmatrix}=3-4\lambda +\lambda^2 +1=(\lambda-2)^2 \implies \lambda=2$$
-\paragraph{Step 2. Find the eigenvector.}
+\examplestep{Step 2. Find the eigenvector.}
 \[
 (A-2I)\mathbf{v}=\mathbf{0}
 \quad\Rightarrow\quad
@@ -450,7 +451,7 @@ $$0=\det(A-\lambda I)=\begin{vmatrix}
 \mathbf{v}=
 \begin{pmatrix}1\\-1\end{pmatrix}.
 \]
-\paragraph{Step 3. Generalized eigenvector.} Set up the system $(A-\lambda I)\textbf{w}=\textbf{v}$ and find any \textbf{w}. There are infinitely many choices for \textbf{w}, so pick the simplest non-zero vector. For example:
+\examplestep{Step 3. Generalized eigenvector.} Set up the system $(A-\lambda I)\textbf{w}=\textbf{v}$ and find any \textbf{w}. There are infinitely many choices for \textbf{w}, so pick the simplest non-zero vector. For example:
 \[
 \begin{pmatrix}1&1\\-1&-1\end{pmatrix}\mathbf{w}=\begin{pmatrix}1\\-1\end{pmatrix}
 \quad\implies\quad
@@ -458,7 +459,7 @@ $$0=\det(A-\lambda I)=\begin{vmatrix}
 \quad\implies 
 \mathbf{w}=\begin{pmatrix}0\\1\end{pmatrix}.
 \]
-\paragraph{Step 4. Apply the formula.} Write down the formula for the general solution and substitute $\lambda$, $\textbf{v}$, and $\textbf{w}$:
+\examplestep{Step 4. Apply the formula.} Write down the formula for the general solution and substitute $\lambda$, $\textbf{v}$, and $\textbf{w}$:
 \begin{align*}
     \mathbf{x}(t)&=c_1\mathbf{v}e^{\lambda t}+c_2e^{\lambda t}(\mathbf{v}t+\mathbf{w})\\
     &=\boxed{c_1\begin{pmatrix}
@@ -487,7 +488,7 @@ For this subcase, the type of equilibrium is called a \textbf{degenerate node}. 
 \subsection{Sketching a Degenerate Node}
 
 \begin{center}
-% The two systems are 2I +/- N, with N = B - 2I from Example 4.
+% The two systems are 2I +/- N, with N = B - 2I from Example 3.
 \foreach \sign/\sense in {1/Clockwise,-1/Counterclockwise}{
 \begin{tikzpicture}[scale=.48,>=Stealth]
 \draw[->,gray] (-4.5,0)--(4.5,0) node[right] {$x$};
@@ -513,7 +514,7 @@ For this subcase, the type of equilibrium is called a \textbf{degenerate node}. 
 \end{tikzpicture}\hspace{.4em}
 }
 
-\small Possible phase portrait of an unstable degenerate node ($\lambda>0$).
+\small Possible phase portraits of an unstable degenerate node ($\lambda>0$).
 \end{center}
 \paragraph{Rule} Degenerate nodes have curved trajectories that bend clockwise or counterclockwise and align with the eigenvector line near the origin. The two figures above illustrate the unstable case.
 Follow these steps to sketch the phase portrait for a degenerate node:
@@ -536,7 +537,7 @@ But if $c_2\ne0$, the term $c_2t\mathbf{v}$ dominates the constant vectors insid
 
 % --------------
 
-\begin{example}[5]{
+\begin{example}[4]{
 Classify the equilibrium at the origin and sketch the phase portrait for
 \[
 \mathbf{x}'=
@@ -545,7 +546,7 @@ Classify the equilibrium at the origin and sketch the phase portrait for
 0 & -2
 \end{pmatrix}\mathbf{x}.
 \]
-The eigenpair of this matrix is 
+One eigenpair of this matrix is
 $
     \lambda=-2,\quad \mathbf{v}=
 \begin{pmatrix}
@@ -555,14 +556,14 @@ $
 }
 
 
-\paragraph{Step 1. Draw the linear orbit.}
+\examplestep{Step 1. Draw the two linear orbits.}
 Draw inward arrows on both rays in the direction
 \[
 \mathbf{v}=\begin{pmatrix}1\\0\end{pmatrix}.
 \]
 
-\paragraph{Step 2. Choose a sample point.}
-We can $\textbf{x}=(0,1)$ as the sample point. Calculate the tangent vector
+\examplestep{Step 2. Choose a sample point.}
+We can choose $\textbf{x}=(0,1)$ as the sample point. Calculate the tangent vector
 $$
 \mathbf{x}'= \begin{pmatrix}
     -2&1\\0&-2
@@ -574,7 +575,10 @@ $$
 $$
 At the coordinate $(0,1)$ draw the vector $\cvec{1,-2}$. This indicates that the shear is clockwise.
 
-\paragraph{Step 3. Draw the swirls.} Above the linear orbit, draw a curve that sweeps from left to right, and then bends back left towards the origin. Below the linear orbit, draw a curve that starts at the 4th quadrant, sweeps across to the 3rd quadrant, and then bends towards the origin tangentially to the linear orbit.
+\examplestep{Step 3. Sketch the curved trajectories.} Above the linear orbit, draw a curve that sweeps from left to right, and then bends back left towards the origin. Below the linear orbit, draw a curve that starts at the 4th quadrant, sweeps across to the 3rd quadrant, and then bends towards the origin tangentially to the linear orbit.
+\examplestep{Classification.} The repeated eigenvalue $\lambda=-2$ is negative and has only one independent eigenvector. Thus the origin is a
+\[\boxed{\text{stable degenerate node.}}\]
+\end{example}
 
 \begin{figure}[H]
 \centering
@@ -643,10 +647,6 @@ At the coordinate $(0,1)$ draw the vector $\cvec{1,-2}$. This indicates that the
 \end{tikzpicture}
 \caption{Phase portrait of a stable degenerate node. The two linear orbits lie on the \(x\)-axis. The other solutions shear inward to $(0,0)$ in a clockwise orientation.}
 \end{figure}
-
-\paragraph{Classification.} Since there is only one eigenvector, $x^*$ is degenerate. Since the eigenvalue $\lambda=-2$ is negative the classification is 
-$$\boxed{\textbf{stable degenerate node.}}$$
-\end{example}
 
 %============================================
 \pagebreak
@@ -768,8 +768,9 @@ $$\boxed{\textbf{stable degenerate node.}}$$
             ({exp(\t)*cos(\a-deg(3*\t))},
              {exp(\t)*sin(\a-deg(3*\t))});
         \foreach \u in {-.65,.45}{
+            \pgfmathsetmacro{\arrowend}{\u+.14}
             \draw[motion]
-                plot[domain=\u:\u+.14,samples=12,variable=\t]
+                plot[domain=\u:\arrowend,samples=12,variable=\t]
                 ({exp(\t)*cos(\a-deg(3*\t))},
                  {exp(\t)*sin(\a-deg(3*\t))});
         }
@@ -816,7 +817,7 @@ $$\boxed{\textbf{stable degenerate node.}}$$
 % -------------------------------------------------------------
 
 \subsection{The Table}
-We have covered all seven types of phase portraits for linear systems. They are listed in the table below with an example. You should be able to classify the equilibrium based on the eigenvalue and the structure of the $A$ matrix. You should also be able to sketch each phase portrait.
+The table summarizes the seven types of phase portraits we studied for linear systems. It excludes the case of a repeated zero eigenvalue. For each example, classify the equilibria and sketch the phase portrait.
 
 \begin{center}
 \begingroup
@@ -910,13 +911,13 @@ To identify the eigenvalue case, calculate the \textbf{discriminant} of the char
 \[
 \det(A-\lambda I)=a\lambda^2+b\lambda+c=0.
 \]
-Then $D=b^2-4ac$ determines whether the eigenvalues are real and distinct ($D>0$), repeated ($D=0$), or nonreal ($D<0$). Use the quadratic formula to find the eigenvalues in terms of $\alpha$, and check their signs or real parts to determine stability. Also check when an eigenvalue becomes zero because that indicates the line of equilibria.
+Then $D=b^2-4ac$ determines whether the eigenvalues are real and distinct ($D>0$), repeated ($D=0$), or nonreal ($D<0$). Use the quadratic formula to find the eigenvalues in terms of $\alpha$, and check their signs or real parts to determine stability. If exactly one eigenvalue is zero, there is a line of equilibria.
 
 \subsection{Node to Spiral}
 A degenerate node can occur at the boundary between a \textbf{node} and a \textbf{spiral} as a parameter varies. 
 This is why degenerates exhibit features of both a spiral and a node. The following example shows how that happens.
 
-\begin{example}[6]{
+\begin{example}[5]{
 For the parameterized matrix
 \[
 A=\begin{pmatrix}3&1\\\alpha&1\end{pmatrix},
@@ -933,11 +934,11 @@ First, calculate the characteristic equation
 Next, calculate the discriminant $D=16-4(3-\alpha)=4(1+\alpha).$
 We also need the eigenvalues $\lambda = \frac{-b\pm\sqrt{D}}{2a} = 2\pm\sqrt{1+\alpha}$.
 \begin{itemize}
-\item If $\alpha<-1$, the eigenvalues are nonreal with real part $2$. The origin is an \textbf{unstable spiral}.
+\item If $-2\le\alpha<-1$, the eigenvalues are nonreal with real part $2$. At $(1,0)$ the velocity is $(3,\alpha)$, which points downward and to the right. The origin is a \textbf{clockwise unstable spiral}.
 \item At $\alpha=-1$, the repeated eigenvalue is $2$. The matrix has one independent eigenvector, so the origin is an \textbf{unstable degenerate node}.
-\item If $-1<\alpha<3$, the eigenvalues are real, distinct, and positive. The origin is an \textbf{unstable node}.
+\item If $-1<\alpha\le 2$, the eigenvalues are real, distinct, and positive. The origin is an \textbf{unstable node}.
 \end{itemize}
-At $\alpha=-1$, the degenerate node lies at the boundary between the spiral and node cases. At $\alpha=3$, the zero eigenvalue marks another change in the phase portrait.
+The only transition on $[-2,2]$ occurs at $\alpha=-1$, where the degenerate node separates the spiral and node cases.
 
 \end{example}
 \end{document}

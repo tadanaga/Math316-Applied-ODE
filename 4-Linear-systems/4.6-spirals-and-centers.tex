@@ -85,7 +85,7 @@ corresponding eigenvector $\mathbf{v}$:
 \]
 }
 
-\paragraph{Step 1. Find the eigenvalues.}
+\examplestep{Step 1. Find the eigenvalues.}
 The characteristic equation is
 \begin{align*}
     \det(A-\lambda I)
@@ -99,7 +99,7 @@ The characteristic equation is
 \end{align*}
 Thus, solving for $\lambda$ gives us two values $\lambda_{1,2}=1\pm i.$ However, we only need one, so choose $\lambda=1+i.$
 
-\paragraph{Step 2. Find a corresponding eigenvector.}
+\examplestep{Step 2. Find a corresponding eigenvector.}
 Substitute $\lambda=1+i$ into $(A-\lambda I)\mathbf{v}=\mathbf{0}$:
 \[
     \begin{pmatrix}
@@ -134,7 +134,7 @@ We are free to choose $w=1$. Then $u=-2+i$, so a candidate eigenvector is
 \section{Solving Initial Value Problems}
 
 \subsection{General Solution Formula}
-You are now ready for the formula. Suppose the matrix $A$ has a complex eigenvalue $\lambda$ with a corresponding complex eigenvector $\textbf{v}$ which has the cartesian form $\textbf{v} = \textbf{p}+i \textbf{q}.$
+Suppose the real $2\times 2$ matrix $A$ has an eigenvalue $\lambda=\alpha+i\beta$ with $\beta\ne0$. Write a corresponding eigenvector in Cartesian form $\mathbf v=\mathbf p+i\mathbf q$, where $\mathbf p$ and $\mathbf q$ are real vectors.
 Then the general solution to $\textbf{x}'=A\textbf{x}$ is
 $$
 \boxed{
@@ -176,7 +176,7 @@ Solve the initial value problem
 \]
 }
 
-\paragraph{Steps 1--2. Use the eigenpair from Example 1.}
+\examplestep{Steps 1--2. Use the eigenpair from Example 1.}
 Since $\lambda=1+i$, we have $\alpha=1$ and $\beta=1$.
 The real and imaginary parts of the eigenvector are
 \[
@@ -185,7 +185,7 @@ The real and imaginary parts of the eigenvector are
     \mathbf{q}=\begin{pmatrix}1\\0\end{pmatrix}.
 \]
 
-\paragraph{Step 3. Write the general solution.}
+\examplestep{Step 3. Write the general solution.}
 Substituting into the formula gives
 \begin{align*}
     \mathbf{x}
@@ -194,7 +194,7 @@ Substituting into the formula gives
       +c_2e^t\begin{pmatrix}-2\sin t+\cos t\\ \sin t\end{pmatrix}.
 \end{align*}
 
-\paragraph{Step 4. Apply the initial condition.}
+\examplestep{Step 4. Apply the initial condition.}
 At $t=0$, the two solution vectors reduce to $\mathbf{p}$ and
 $\mathbf{q}$, so
 \[
@@ -245,7 +245,7 @@ Using Euler's formula:
 \mathbf{z}(t)&=e^{(\alpha+i\beta) t}(\textbf{p}+i\textbf{q})\\
 &=e^{\alpha t}(\cos \beta t+i\sin \beta t)(\textbf{p}+i\textbf{q})\\
 &=e^{\alpha t}[(\textbf{p}\cos\beta t-\textbf{q}\sin\beta t)+\\
-&\phantom{=e{gt}]}i(\textbf{p}\sin \beta t+\textbf{q}\cos \beta t)]
+&\phantom{=e^{\alpha t}[}i(\textbf{p}\sin \beta t+\textbf{q}\cos \beta t)]
 \end{align*}
 Extracting the real and imaginary parts gives the formula.
 }
@@ -340,7 +340,7 @@ If $\lambda=\pm i\beta$, there can only be three types of loops: circle, ellipse
 \caption{Possible shapes of trajectories around a center.}
 \end{figure}
 
-The origin $\textbf{x}^*=(0,0)$ is the only equilibrium point since $\det(A)\ne0$. When $\alpha=0$, the equilibrium type is called a \textbf{center}. Centers are technically always stable since they never push nearby solutions away. You do not have to state the stability, but you do have to to specify the \textit{orientation}. Centers can be oriented clockwise (CW) or counterclockwise (CCW). When asked to classify the equilibrium, state the type and orientation.
+The origin $\textbf{x}^*=(0,0)$ is the only equilibrium point since $\det(A)\ne0$. When $\alpha=0$, the equilibrium type is called a \textbf{center}. A center is stable because nearby solutions stay on small closed ellipses around the origin. You do not have to state the stability, but you do have to specify the \textit{orientation}. Centers can be oriented clockwise (CW) or counterclockwise (CCW). When asked to classify the equilibrium, state the type and orientation.
 $$
 \boxed{\text{classification} \implies\text{orientation }+\text{ type}}
 $$
@@ -351,7 +351,7 @@ To determine the orientation, it helps to plot at least one sample velocity vect
 \]
 This vector is tangent to the trajectory and points in the direction of motion. My favorite is to choose $\textbf{x}=(1,0)$. Plot the velocity vector $\textbf{x}'$ with the tail positioned at $(1,0)$. Let's do an example.
 
-\begin{example}[4]{
+\begin{example}[3]{
 Classify the equilibrium and sketch the phase portrait:
 \[
 \mathbf{x}'=
@@ -383,7 +383,7 @@ x^2+y^2=C,
 \]
 so the trajectories are all circles centered at the origin. Draw a few circles of various radii. 
 
-Finally, we need to determnine the orientation. Pick a sample point such as $(1,0)$, and calculate the velocity vector
+Finally, we need to determine the orientation. Pick a sample point such as $(1,0)$, and calculate the velocity vector
 \[
 \mathbf{x}'=
 \begin{pmatrix}
@@ -447,7 +447,7 @@ where $a\ne0$ and $a^2+bc<0$, then sketch tilted ellipses.
 For each case, pick an easy sample velocity vector to determine the orientation. Let's do an example of Rule 3.
 
 
-\begin{example}[5]{
+\begin{example}[4]{
 Sketch the phase portrait and classify the equilibrium:
 \[
 \mathbf{x}'=
@@ -458,7 +458,7 @@ Sketch the phase portrait and classify the equilibrium:
 \]
 }
 
-\paragraph{Step 1. Check Eigenvalues.}
+\examplestep{Step 1. Check Eigenvalues.}
 First, make sure that this is a center. The characteristic equation is
 \[
 \begin{vmatrix}
@@ -469,7 +469,7 @@ First, make sure that this is a center. The characteristic equation is
 \]
 Since the eigenvalues, $\lambda=\pm i$, are purely imaginary, the origin must be a center.
 
-\paragraph{Step 2. Follow the sketching rule.} According to the rule, we sketch tilted ellipses. Pick any simple point, like $\textbf{x}=(1,0)$. At $(1,0)$,
+\examplestep{Step 2. Follow the sketching rule.} According to the rule, we sketch tilted ellipses. Pick any simple point, like $\textbf{x}=(1,0)$. At $(1,0)$,
 \[
 \mathbf{x}'=
 \begin{pmatrix}
@@ -524,7 +524,7 @@ When the eigenvalues of the $A$ matrix are complex and
 \qquad \alpha\ne0,\quad 
 \]
 the solution contains oscillations multiplied by
-$e^{\alpha t}$. The trajectories no longer trace closed loops; they trace spirals. When $\alpha\ne0$, we name for the equilibrium type is the \textbf{spiral}. 
+$e^{\alpha t}$. The trajectories no longer trace closed loops; they trace spirals. When $\alpha\ne0$, the origin is a \textbf{spiral}.
 
 \subsection{Classification}
 
@@ -553,7 +553,7 @@ To sketch the phase portrait:
 The spirals need not be circular in shape. They can be oblique. Their
 precise shape depends on the matrix.
 
-\begin{example}[6]{
+\begin{example}[5]{
 Classify the equilibrium and sketch the phase portrait:
 \[
 \mathbf{x}'=
@@ -564,7 +564,7 @@ Classify the equilibrium and sketch the phase portrait:
 \]
 }
 
-\paragraph{Step 1. Find eigenvalues.}
+\examplestep{Step 1. Find eigenvalues.}
 The characteristic equation is
 \[
 \begin{vmatrix}
@@ -579,7 +579,7 @@ Therefore,
 \]
 Since $\alpha=-1< 0$, this is a stable spiral.
 
-\paragraph{Step 2. Sketch a velocity vector.}
+\examplestep{Step 2. Sketch a velocity vector.}
 At $(1,0)$,
 \[
 \mathbf{x}'=
@@ -598,7 +598,7 @@ Therefore, the origin is a
 \boxed{\text{stable counterclockwise spiral}.}
 \]
 
-\paragraph{Step 3. Sketch the spiral.}
+\examplestep{Step 3. Sketch the spiral.}
 Draw counterclockwise spirals approaching the origin.
 
 \begin{center}
@@ -614,8 +614,9 @@ Draw counterclockwise spirals approaching the origin.
              {0.5*\r*exp(-\x)*sin(deg(2*\x))});
 
         \foreach \t in {-0.6,0.4,1.5}{
+            \pgfmathsetmacro{\arrowend}{\t+0.15}
             \draw[blue,thick,->,
-                  domain=\t:{\t+0.15},samples=20]
+                  domain=\t:\arrowend,samples=20]
                 plot
                 ({\r*exp(-\x)*cos(deg(2*\x))},
                  {0.5*\r*exp(-\x)*sin(deg(2*\x))});
@@ -645,10 +646,11 @@ The five types are
     \item Centers
     \item Spirals
 \end{enumerate}
-We distinguish between the types entirely based on the eigenvalues of $A$. The last remaining case is when the eigenvalues are real and repeated. The last two types of equilibria are
+For these five cases, the eigenvalues determine the type. For a repeated nonzero real eigenvalue, we also need to count the independent eigenvectors. The two remaining types are
 \begin{enumerate}
-    \item[7.] Stars
-    \item[8.] Degenerate nodes
+    \setcounter{enumi}{5}
+    \item Stars
+    \item Degenerate nodes
 \end{enumerate}
 We will learn how to find the general solution and sketch the phase portraits for repeated eigenvalues in the next lecture.
 

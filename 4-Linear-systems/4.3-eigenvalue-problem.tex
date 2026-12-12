@@ -172,11 +172,11 @@ Find one non-trivial solution to
 \begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}0\\0\end{pmatrix}.
 \]
 }
-First, notice that coefficient matrix has a zero determinant. The second equation is three times the first, so they impose the same condition:
+First, notice that the coefficient matrix has a zero determinant. The second equation is three times the first, so they impose the same condition:
 \[
 x+2y=0,\qquad 3x+6y=0.
 \]
-Any point on the line $y=-\tfrac{1}{2}x$ is a valid answer. We can choose any value of $x$, except $x=0$. We can choose $x=2$, for example, then we get
+Any nonzero point on the line $y=-\tfrac12x$ gives a valid answer. For example, choosing $x=2$ gives
 \[
 \begin{pmatrix}
     x\\y
@@ -215,7 +215,7 @@ In order to find the eigenvalues $\lambda$ for a matrix $A$, you must first set 
 $$
 \det(A-\lambda I)=0
 $$
-and then solve for $\lambda$. Since this is a quadratic equation, we expect \textit{two values}. Let's call them
+and then solve for $\lambda$. The quadratic has two roots counting multiplicity. They may be real or complex. Denote them by
 $$
 \lambda_1  \quad \text{and} \quad \lambda_2.
 $$
@@ -232,7 +232,7 @@ A=
 \]
 }
 
-\paragraph{Step 1. Form the matrix $A-\lambda I$.}
+\examplestep{Step 1. Form the matrix $A-\lambda I$.}
 Subtract $\lambda$ from each diagonal entry:
 \[
 M=A-\lambda I
@@ -251,7 +251,7 @@ M=A-\lambda I
 \end{pmatrix}.
 \]
 
-\paragraph{Step 2. Compute the determinant.} Calculate $\det(M)$. It is standard to rearrange the terms in the form $a\lambda^2 + b\lambda + c$
+\examplestep{Step 2. Compute the determinant.} Calculate $\det(M)$. It is standard to rearrange the terms in the form $a\lambda^2 + b\lambda + c$
 \begin{align*}
 \det(A-\lambda I)
 &=(4-\lambda)(3-\lambda)-2\\
@@ -259,7 +259,7 @@ M=A-\lambda I
 &=\lambda^2-7\lambda+10.
 \end{align*}
 
-\paragraph{Step 3. Solve the characteristic equation.} Sometimes, we need the quadratic formula to solve $a\lambda^2 + b\lambda + c=0$. But here, it is easier to factor the polynomial
+\examplestep{Step 3. Solve the characteristic equation.} Sometimes, we need the quadratic formula to solve $a\lambda^2 + b\lambda + c=0$. But here, it is easier to factor the polynomial
 \[
 \lambda^2-7\lambda+10
 =(\lambda-5)(\lambda-2)=0.
@@ -303,7 +303,7 @@ A=
 \]
 }
 
-\paragraph{Step 1. Form $\lambda I-A$.}
+\examplestep{Step 1. Form $\lambda I-A$.}
 \[
 \lambda I-A=
 \begin{pmatrix}
@@ -312,14 +312,14 @@ A=
 \end{pmatrix}.
 \]
 
-\paragraph{Step 2. Compute the determinant.}
+\examplestep{Step 2. Compute the determinant.}
 \[
 \det(\lambda I-A)
 =\lambda(\lambda+3)+2
 =\lambda^2+3\lambda+2.
 \]
 
-\paragraph{Step 3. Solve the characteristic equation.}
+\examplestep{Step 3. Solve the characteristic equation.}
 \[
 \lambda^2+3\lambda+2
 =(\lambda+1)(\lambda+2)=0.
@@ -350,7 +350,7 @@ find an eigenvector corresponding to each eigenvalue
 $\lambda_1=5$ and $\lambda_2=2$.
 }
 
-\paragraph{1. Substitute $\lambda_1=5$ into $A-\lambda I$.}
+\examplestep{1. Substitute $\lambda_1=5$ into $A-\lambda I$.}
 Substituting $\lambda = 5$ into $\begin{pmatrix}
 4-\lambda&1\\
 2&3-\lambda
@@ -366,7 +366,7 @@ A-5I=
 2&-2
 \end{pmatrix}.
 \]
-\paragraph{2. Set up and solve $(A-5 I)\textbf{v}=\textbf{0}$.}
+\examplestep{2. Set up and solve $(A-5 I)\textbf{v}=\textbf{0}$.}
 We can let $\mathbf{v}=\begin{pmatrix}u\\w\end{pmatrix}$. Then
 the equation $(A-5I)\mathbf{v}=\mathbf{0}$ becomes
 \[
@@ -384,7 +384,7 @@ Both equations say $w=u$. There are infinitely many answers. The easiest is to c
 }
 \]
 
-\paragraph{3. Substitute $\lambda_2=2$ into $A-\lambda I$.}
+\examplestep{3. Substitute $\lambda_2=2$ into $A-\lambda I$.}
 Substitution yields 
 \[
 A-2I=\begin{pmatrix}
@@ -396,7 +396,7 @@ A-2I=\begin{pmatrix}
 2&1
 \end{pmatrix}.
 \]
-\paragraph{4. Set up and solve $(A-2 I)\textbf{v}=\textbf{0}$.}
+\examplestep{4. Set up and solve $(A-2 I)\textbf{v}=\textbf{0}$.}
 The equation $(A-2I)\mathbf{v}=\mathbf{0}$ becomes
 \[
 \begin{dcases}
@@ -454,7 +454,7 @@ Here is a tip: suppose you want to find the eigenvector satisfying
     0\\0
 \end{pmatrix}
 \]
-You may choose your eigenvector to be 
+If $a=b=0$, any nonzero vector works. Otherwise, one convenient choice is
 \[
 \boxed{\mathbf{v}=\begin{pmatrix}b\\-a\end{pmatrix}.}
 \]
@@ -466,9 +466,9 @@ nonzero vector $\mathbf{v}$ such that
 \[
 A\mathbf{v}=\lambda\mathbf{v}.
 \]
-There will be two values  of $\lambda$ which are called the \textbf{eigenvalue} of $A$. Each $\lambda$ has a vector $\mathbf{v}\ne\mathbf{0}$ is its \textbf{eigenvector}. Together, $(\lambda,\mathbf{v})$ form an \textbf{eigenpair}.
+The roots of the characteristic polynomial are the \textbf{eigenvalues} of $A$. For each root $\lambda$, any nonzero vector satisfying the equation above is an \textbf{eigenvector}. Together, $(\lambda,\mathbf{v})$ form an \textbf{eigenpair}.
 We exclude the zero vector because $A\mathbf{0}=\lambda\mathbf{0}$ holds for every
-$\lambda$ and tells us nothing about $A$. To find the two values of $\lambda$, you must solve the quadratic equation
+$\lambda$ and tells us nothing about $A$. To find the eigenvalues, you must solve the quadratic equation
 $$
     \det(A-\lambda I)=0 \quad \text{or} \quad \det(\lambda I-A)=0.
 $$
@@ -500,7 +500,7 @@ Your task is to find a parametric solution $\textbf{x}(t)=(x(t),y(t))$ that sati
 
 \subsection{General Solution Formula}
 
-Here is the formula for the general solution to \eqref{2}:
+If $A$ has two linearly independent real eigenvectors $\mathbf v_1$ and $\mathbf v_2$, the general solution to \eqref{2} is
 \[
 \boxed{
 \mathbf{x}(t)
@@ -508,7 +508,7 @@ Here is the formula for the general solution to \eqref{2}:
 +c_2e^{\lambda_2t}\mathbf{v}_2.
 }
 \]
-In this formula, $\lambda_1, \textbf{v}_1$ and $\lambda_2, \textbf{v}_2$ are the two eigenpairs of the matrix $A$. The constant coefficients $c_1$ and $c_2$ are arbitrary. Notice how similar this formula is to the solution
+In this formula, $\lambda_1, \textbf{v}_1$ and $\lambda_2, \textbf{v}_2$ are two eigenpairs of the matrix $A$. The constant coefficients $c_1$ and $c_2$ are arbitrary. Notice how similar this formula is to the solution
 $$
     x(t) = c_1 e^{\lambda_1 t}+c_2 e^{\lambda_2 t}.
 $$
@@ -526,7 +526,7 @@ Find the general solution to
 \]
 }
 
-\paragraph{Step 1. Find both eigenpairs.}
+\examplestep{Step 1. Find both eigenpairs.}
 We have already found the two eigenpairs for the matrix $A$. From Examples 1 and 3, we have
 \[
 \lambda_1=5,\qquad
@@ -538,7 +538,7 @@ and
 \mathbf{v}_2=\begin{pmatrix}1\\-2\end{pmatrix}.
 \]
 
-\paragraph{Step 2. Write the general solution.} Next, you write down the formula which you have memorized, and then substitute the corresponding values.
+\examplestep{Step 2. Write the general solution.} Next, you write down the formula which you have memorized, and then substitute the corresponding values.
 \begin{align*}    
 \mathbf{x}(t)&=c_1e^{\lambda_1t}\mathbf{v}_1 +c_2e^{\lambda_2t}\mathbf{v}_2\\
 &=
@@ -593,7 +593,7 @@ Solve the IVP:
 \]
 }
 
-\paragraph{Step 1. Write the general solution.}
+\examplestep{Step 1. Write the general solution.}
 From Example 4,
 \[
 \mathbf{x}(t)
@@ -601,7 +601,7 @@ From Example 4,
 +c_2e^{2t}\begin{pmatrix}1\\-2\end{pmatrix}.
 \]
 
-\paragraph{Step 2. Apply the initial condition.}
+\examplestep{Step 2. Apply the initial condition.}
 At $t=0$,
 \[
 c_1\begin{pmatrix}1\\1\end{pmatrix}
@@ -622,7 +622,7 @@ Subtracting the second equation from the first,
 \]
 Then $c_1=7-2=5$.
 
-\paragraph{Step 3. State the solution.}
+\examplestep{Step 3. State the solution.}
 \[
 \boxed{
 \mathbf{x}(t)
@@ -649,7 +649,7 @@ Solve the IVP:
 \]
 }
 
-\paragraph{Step 1. Find the eigenvalues.}
+\examplestep{Step 1. Find the eigenvalues.}
 The characteristic equation is
 \[
 \det(\lambda I-A)
@@ -665,7 +665,7 @@ Therefore,
 \lambda_1=3,\qquad \lambda_2=2.
 \]
 
-\paragraph{Step 2. Find the eigenvectors.}
+\examplestep{Step 2. Find the eigenvectors.}
 For $\lambda_1=3$,
 \[
 (A-3I)\mathbf{v}=\mathbf{0}
@@ -698,14 +698,14 @@ Thus, $u+w=0$. We have freedom over $u$ or $w$. If we force $u=1$, then $w$ must
 \mathbf{v}_2=\begin{pmatrix}1\\-1\end{pmatrix}.
 \]
 
-\paragraph{Step 3. Write the general solution.} Just memorize the formula and substitute
+\examplestep{Step 3. Write the general solution.} Just memorize the formula and substitute
 \[
 \mathbf{x}(t)=c_1e^{\lambda_1t}\mathbf{v}_1 +c_2e^{\lambda_2t}\mathbf{v}_2
 =c_1e^{3t}\begin{pmatrix}1\\0\end{pmatrix}
 +c_2e^{2t}\begin{pmatrix}1\\-1\end{pmatrix}.
 \]
 
-\paragraph{Step 4. Apply the initial condition.}
+\examplestep{Step 4. Apply the initial condition.}
 At $t=0$,
 \[
 c_1\begin{pmatrix}1\\0\end{pmatrix}
@@ -735,6 +735,6 @@ $$
 =c_1e^{\lambda_1t}\mathbf{v}_1
 +c_2e^{\lambda_2t}\mathbf{v}_2.
 $$
-holds for when $A$ has 2 \textit{distinct, real} eigenvalues. There are two other formulas you will need for when the eigenvalues are repeated or when they are complex.
+works whenever $A$ has two independent real eigenvectors. Distinct real eigenvalues guarantee this. A repeated eigenvalue also works if it has two independent eigenvectors. We will treat complex eigenvalues and the case of only one independent eigenvector later.
 
 \end{document}

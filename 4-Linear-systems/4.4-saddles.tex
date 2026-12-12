@@ -198,7 +198,7 @@ Applying the initial condition gives us the solution
 \implies 
 \mathbf{x}(t)=\begin{pmatrix}e^{2t}\\0\end{pmatrix}.
 \]
-Since $x(t)>0$ and $y(t)=0$, the trajectory is the positive $x$-axis, excluding the origin. As $t$ increases, the particle moves to the right. As $t\to-\infty$ approaches $x\to 0$, the trajectory traces back to the origin. Notice that the trajectory passes through the point $(1,0)$.
+Since $x(t)>0$ and $y(t)=0$, the trajectory is the positive $x$-axis, excluding the origin. As $t$ increases, the particle moves to the right. As $t\to-\infty$, the particle approaches the origin without reaching it. Notice that the trajectory passes through the point $(1,0)$.
 
 \begin{center}
 \begin{tikzpicture}[scale=.7]
@@ -279,7 +279,7 @@ $\mathbf{x}(t)=\mathbf{x}^*$. Since its derivative is zero, you may find $\textb
 \]
 Notice that the origin $\textbf{x}^*=(0,0)$ is always an equilibrium. If $\det(A)\ne0$, it is the only one. We mark it with a point, without a motion arrow. 
 
-Graphically, the equilibrium $\textbf{x}^*$ is just a point on the phase portrait. It is the central focus of phase portraits. The family of trajectories have a certain structure that revolves around the equilibrium.
+Graphically, the equilibrium $\textbf{x}^*$ is just a point on the phase portrait. It is the central focus of phase portraits. The family of trajectories has a certain structure that revolves around the equilibrium.
 
 % SIDE NOTE: Direction field -- brief preview
 % a) A x is the velocity at x.
@@ -332,15 +332,17 @@ Suppose $A$ has two distinct, real, nonzero eigenvalues. Its general solution is
 \[
 \mathbf{x}(t)=c_1e^{\lambda_1t}\mathbf v_1+c_2e^{\lambda_2t}\mathbf v_2.
 \]
-By setting either $c_2=0$ or $c_1=0$, we to obtain one of two \textbf{linear orbits}
-$$
-\mathbf{x}_1(t)=c_1e^{\lambda_1t}\mathbf v_1 \quad\text{ or }\quad 
-\mathbf{x}_2(t)=c_2e^{\lambda_2t}\mathbf v_2
-$$
-Recall that linear orbits trace out a \textit{ray} in the phase plane. The rays may point toward the origin or off to infinity.
-
-The constant coefficients $c_1$ and $c_2$ can be positive or negative, which can flip the direction of the rays. 
-Because there are \textbf{two linear orbits} with arbitrary constants, we have a total of \textbf{four rays} altogether. The first step is to plot the four rays. Let's return to our diagonal example.
+Setting one coefficient equal to zero gives a solution along an eigenvector line,
+\[
+\mathbf{x}_1(t)=c_1e^{\lambda_1t}\mathbf v_1
+\qquad\text{or}\qquad
+\mathbf{x}_2(t)=c_2e^{\lambda_2t}\mathbf v_2.
+\]
+For two distinct nonzero real eigenvalues, the two lines give \textbf{four linear orbits}.
+Each orbit is a ray excluding the origin. The sign of $c_i$ selects the side of the line
+because $e^{\lambda_i t}$ is always positive. The sign of $\lambda_i$ determines the arrow
+on that ray. Positive eigenvalues point outward and negative eigenvalues point inward.
+If both coefficients vanish, the solution stays at the origin. Let's sketch the four rays in our diagonal example.
 
 \begin{example}[2]{
 Sketch the linear orbits for 
@@ -349,13 +351,13 @@ Sketch the linear orbits for
 +c_2e^{-t}\begin{pmatrix}0\\1\end{pmatrix}.
 \]
 }
-\paragraph{Step 1. Draw the first eigenvector line.}
+\examplestep{Step 1. Draw the first eigenvector line.}
 The vectors $\pm(1,0)^T$ lie on the $x$-axis. Draw the line through them.
 Since 
 $\lim_{t\to\infty} e^{2t}=\infty$
 both rays point away from the origin: right on the positive ray and left on the negative ray.
 
-\paragraph{Step 2. Draw the second eigenvector line.}
+\examplestep{Step 2. Draw the second eigenvector line.}
 The vectors $\pm(0,1)^T$ lie on the $y$-axis. Since
 $\lim_{t\to\infty} e^{-t}=0$
 both rays point toward the origin: down on the positive ray and up on the negative ray.
@@ -391,7 +393,7 @@ No two trajectories on a phase plane are allowed to intersect. This means that
 \textbf{solution curves are restricted to one region}.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{The Saddle Node}
+\section{Saddle Points}
 
 % SIDE NOTE: 9:21 | One curve, then the family
 % a) Start at (1,1).
@@ -408,17 +410,17 @@ Find the solution to
 \]
 Then plot its trajectory on the phase plane.
 }
-\paragraph{Step 1. Apply the initial condition.}
+\examplestep{Step 1. Apply the initial condition.}
 At $t=0$, we obtain $c_1=c_2=1$. Therefore,
 \[
 x(t)=e^{2t},\qquad y(t)=e^{-t}.
 \]
-\paragraph{Step 2. Find the shape.}
+\examplestep{Step 2. Find the shape.}
 Since $\sqrt{x}=e^t$, we can eliminate $t$ by substituting it into  $y=(e^{t})^{-1}$:
 \[
 \boxed{y=\frac{1}{\sqrt{x}},\qquad x>0.}
 \]
-\paragraph{Step 3. Determine orientation and limits.}
+\examplestep{Step 3. Determine orientation and limits.}
 As $t$ increases, $x$ increases and $y$ decreases. The particle moves
 right and down through $(1,1)$, consistent with the velocity $(2,-1)^T$.
 \[
@@ -459,9 +461,9 @@ of the curve. Draw one or two representative curves in each region. The curves m
 
 
 
-The equilibrium point $\textbf{x}^*=(0,0)$ is an important part of phase portraits. They can be classified as one of 7 types. When the eigenvalues of $A$ are real and have opposite signs, we say that $\textbf{x}^*$ is a \textbf{saddle node}. 
+When the eigenvalues of $A$ are real and have opposite signs, the origin $\mathbf{x}^*=(0,0)$ is a \textbf{saddle point}.
 
-The shape of this phase portrait is called a \textbf{saddle structure}. Whenever you have opposite-sign real eigenvalues, the phase portrait will have this similar overall shape. The trajectories are not exactly hyperbolas. The curves are "hyperbola-like" in the sense that the trajectories head toward the origin and then bend away. We will see this in the next saddle example.
+The curved trajectories are \textbf{hyperbola-like}. They come in along the attracting direction, bend, and head out along the repelling direction. Their precise shape depends on the eigenvalues and eigenvectors.
 
 
 \subsection{A Saddle with Tilted Eigenvector Lines}
@@ -482,7 +484,7 @@ Sketch the phase portrait for
 \]
 Mark the trajectory through $(2,2)$.
 }
-\paragraph{Step 1. Draw and orient the linear orbits.} You know how to sketch unshifted rays. The eigenvectors determines the direction and the eigenvalue determines the orientation.  
+\examplestep{Step 1. Draw and orient the linear orbits.} You know how to sketch unshifted rays. Each eigenvector determines a line, and its eigenvalue determines the orientation of the rays.
 \[
 \begin{array}{c|c|c}
 \text{Eigenvector}&\text{Line}&\text{Orientation}\\\hline
@@ -490,14 +492,14 @@ Mark the trajectory through $(2,2)$.
 (2,-1)^T&y=-x/2&\lambda_2=-1:\ \text{inward (attracting)} 
 \end{array}
 \]
-\paragraph{Step 2. Add curves in each region.}
+\examplestep{Step 2. Add curves in each region.}
 Draw curves coming in towards the origin along the attracting ray, and bending away along the neighboring repelling ray. Keep each curve in its region. Do not intersect trajectories.
 
 The exponentials explain the motion: as $t$ increases, $e^{-t}$ decays
 and $e^{2t}$ grows. Eventually, the trajectory heads outward in the
 direction determined by the $\mathbf v_1$ term.
 
-\paragraph{Step 3. Mark the initial point.}
+\examplestep{Step 3. Mark the initial point.}
 Plot $(2,2)$ and draw a curve through it in its region. A qualitative sketch
 does not require solving for $c_1$ and $c_2$.
 
@@ -558,11 +560,11 @@ The general solution is
 \mathbf{x}(t)=c_1e^{-t}\begin{pmatrix}1\\0\end{pmatrix}
 +c_2e^{-2t}\begin{pmatrix}0\\1\end{pmatrix}.
 \]
-\paragraph{Step 1. Draw the linear orbits.}
+\examplestep{Step 1. Draw the linear orbits.}
 The eigenvector lines are the coordinate axes. Both eigenvalues are negative,
 so all four rays point toward the origin.
 
-\paragraph{Step 2. Find one curved trajectory.}
+\examplestep{Step 2. Find one curved trajectory.}
 The initial condition gives $c_1=c_2=1$, so
 \[
 \mathbf{x}(t)=\begin{pmatrix}e^{-t}\\e^{-2t}\end{pmatrix},
@@ -589,7 +591,7 @@ It never reaches the origin at a finite time.
 \small Then: one curved trajectory.
 \end{minipage}
 \end{center}
-\paragraph{Step 3. Add curves in the other regions.}
+\examplestep{Step 3. Add curves in the other regions.}
 For $c_1c_2\ne0$, eliminating $t$ gives
 \[
  y=\frac{c_2}{c_1^2}x^2.
@@ -724,7 +726,7 @@ axis as they approach the origin.
 \small Trajectories follow the field.
 \end{minipage}
 \end{center}
-A Matlab code that generates direction fields for $\textbf{x}'=A\textbf{x}$ will be provided on Canvas. The code may be useful for determining the shape of the solutions curves in the regions between the linear orbits.
+A Matlab code that generates direction fields for $\textbf{x}'=A\textbf{x}$ will be provided on Canvas. The code may be useful for determining the shape of the solution curves in the regions between the linear orbits.
 
 \subsection{Classification}
 % SIDE NOTE: 9:46 | Reverse time
@@ -757,8 +759,10 @@ Even though the solution curves have the same shape, the orientations are comple
 \end{center}
 
 \subsection{Saddles versus Nodes}
-Saddles have \textbf{hyperbola-like} trajectories  $ y= \frac{C}{x}.$
-Nodes have \textbf{parabola-like} trajectories  $y = Cx^2.$  We can compare them side-by-side. 
+Compare the \textbf{hyperbola-like} curves of a saddle with the
+\textbf{parabola-like} curves of a node. The sketches below use
+$y=C/x$ and $y=Cx^2$ as representative shapes. Other eigenvalue
+ratios give different powers, and the eigenvector lines can be tilted.
 \begin{center}
 %-------------------- Saddle --------------------
 \begin{minipage}[t]{0.48\linewidth}
@@ -818,7 +822,7 @@ Curves move toward the origin and then bend away.
 \end{tikzpicture}
 
 \small
-Curves meet at the origin tangentially.
+Curves approach the origin tangent to the same line.
 \end{minipage}
 \end{center}
 
