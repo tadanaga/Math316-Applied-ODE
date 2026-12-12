@@ -9,7 +9,7 @@
   pdfstandard=ua-2,
   lang=en-US
 }
-\documentclass[11pt,letterpaper]{article}
+\documentclass[10pt,letterpaper]{article}
 \usepackage{notes}
 % \usepackage[widemargin]{notes}
 
@@ -33,10 +33,22 @@
 
 \subsection{What We Can Solve}
 
-\begin{center}
+\begin{minipage}[t]{0.60\linewidth}
+Our goal is to use Laplace transforms to solve more
+types of second-order DEs. Our current table lets us
+recover constants, polynomials, exponentials,
+sines, and cosines.
 
-
-\renewcommand{\arraystretch}{1.6}
+If the solution to the DE is a sum of exponentials
+$$
+    x=c_1e^{\lambda_1t}+c_2 e^{\lambda_2t} \implies X=\frac{As+B}{(s-\lambda_1)(s-\lambda_2)}
+$$
+then we can use partial fraction decomposition on $X(s)$. Doing so will yield sums of formulas that appear in the right column of the transform table. 
+\end{minipage}\hfill
+\begin{minipage}[t]{0.36\linewidth}
+\vspace{0pt}
+\centering
+\renewcommand{\arraystretch}{1.4}
 \begin{tabular}{|c|c|c|}
 \hline
 \multicolumn{3}{|c|}{%
@@ -52,18 +64,9 @@
 6&$\sin(\beta t)$ & $\tfrac{\beta}{s^2+\beta^2}$\\
 \hline
 \end{tabular}
-\end{center}
-
-Our goal is to use Laplace transforms to solve more
-types of second-order DEs. Our current table lets us
-recover constants, polynomials, exponentials,
-sines, and cosines.
-
-If the solution to the DE is a sum of exponentials
-$$
-    x=c_1e^{\lambda_1t}+c_2 e^{\lambda_2t} \implies X=\frac{As+B}{(s-\lambda_1)(s-\lambda_2)}
-$$
-then we can use partial fraction decomposition on $X(s)$. Doing so will yield sums of formulas that appear in the right column of the transform table. 
+\par
+\end{minipage}
+\par\medskip
 
 The same is true for purely imaginary eigenvalues $\lambda=\pm \beta i$. The solution is a sum
 of sine and cosine terms
@@ -73,10 +76,26 @@ $$
 The transforms of these terms also appear in the table. However, other root types produce functions
 that our table does not yet include.
 
+% -----------------
+
 \subsection{What We Cannot Solve Yet}
 
-\begin{center}
-
+\begin{minipage}[t]{0.3\linewidth}
+\vspace{0pt}
+Now consider an equation with a repeated root:
+\[
+x''+4x'+4x=0.
+\]
+which has the general solution
+\[
+x(t)=c_1e^{-2t}+c_2te^{-2t}.
+\]
+We know the transforms of $t$ and $e^{-2t}$ separately,
+but our table does not yet include their product $te^{-2t}$. 
+\end{minipage}\hfill
+\begin{minipage}[t]{0.55\linewidth}
+\vspace{0pt}
+\centering
 \renewcommand{\arraystretch}{1.4}
 \setlength{\tabcolsep}{5pt}
 \begin{tabular}{|l|c|c|}
@@ -94,15 +113,9 @@ Repeated real & $x''+4x'+4x=0$ & \\
 Complex ($\alpha\ne0$) & $x''+2x'+5x=0$ & \\
 \hline
 \end{tabular}
-\end{center}
-Now consider an equation with a repeated root:
-\[
-x''+4x'+4x=0.
-\]
-which has the general solution
-\[
-x(t)=c_1e^{-2t}+c_2te^{-2t}.
-\]
+\par
+\end{minipage}
+
 We know the transforms of $t$ and $e^{-2t}$ separately,
 but our table does not yet include their product $te^{-2t}$. 
 Similarly, consider an equation with complex roots

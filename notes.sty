@@ -268,11 +268,20 @@
     borderline south={0.6pt}{0pt}{notesrule},
     title={Example\enspace\IfBlankTF{#1}{\theexample}{#1}},
     segmentation style={solid,notesrule}]
-    #2
-    \tcblower
-    \ifthenelse{\boolean{showanswer}}{%
-      \textcolor{notesteal}{\textbf{Solution.}} #3
-    }{\textcolor{notesmuted}{\small Work space}\par\vspace{\solutionheight}}
+    % #2
+    % \tcblower
+    % \ifthenelse{\boolean{showanswer}}{%
+    %   \textcolor{notesteal}{\textbf{Solution.}} #3
+    % }{\textcolor{notesmuted}{\small Work space}\par\vspace{\solutionheight}}
+    #2\par
+\tcblower
+\ifthenelse{\boolean{showanswer}}{%
+  \noindent\textcolor{notesteal}{\textbf{Solution.}}\par
+  #3\par
+}{%
+  \textcolor{notesmuted}{\small Work space}\par
+  \vspace{\solutionheight}%
+}
   \end{tcolorbox}
 }{}
 
